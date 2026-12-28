@@ -38,18 +38,89 @@
     }
   });
 
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        const link = navLinks.find((a) => a.hash === "#" + entry.target.id);
-        if (!link) return;
-        if (entry.isIntersecting) link.setAttribute("aria-current", "true");
-        else link.removeAttribute("aria-current");
+  const sections = [...document.querySelectorAll("main section[id]")];
+
+  function updateCurrentLink() {
+    const atBottom = window.innerHeight + window.scrollY >= root.scrollHeight - 2;
+    const line = window.innerHeight * 0.25;
+    const current = atBottom
+      ? sections.at(-1)
+      : sections.findLast((section) => section.getBoundingClientRect().top <= line);
+    navLinks.forEach((link) => {
+      if (current && link.hash === "#" + current.id) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    });
+  }
+
+  document.addEventListener("scroll", updateCurrentLink, { passive: true });
+  window.addEventListener("resize", updateCurrentLink);
+  updateCurrentLink();
+
+  const form = document.querySelector(".contact-form");
+  const sendButton = form.querySelector("button");
+  const formStatus = form.querySelector(".form-status");
+  const endpoint = form.dataset.endpoint;
+
+  if (endpoint) {
+    sendButton.disabled = false;
+    form.querySelector(".form-note").hidden = true;
+  }
+
+  function findErrors(message) {
+    return {
+      name: message.name ? "" : "Enter your name.",
+      email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(message.email)
+        ? ""
+        : "Enter an email address like name@example.com.",
+      subject: message.subject ? "" : "Enter a subject.",
+      message: message.message.length >= 10 ? "" : "Write a message of at least 10 characters.",
+    };
+  }
+
+  function showStatus(text, failed = false) {
+    formStatus.textContent = text;
+    formStatus.classList.toggle("failed", failed);
+  }
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!endpoint || sendButton.disabled) return;
+
+    const message = Object.fromEntries(
+      [...new FormData(form)].map(([name, value]) => [name, value.trim()])
+    );
+    const errors = findErrors(message);
+    Object.entries(errors).forEach(([name, text]) => {
+      form.elements[name].setAttribute("aria-invalid", String(Boolean(text)));
+      form.querySelector("#" + name + "-error").textContent = text;
+    });
+    showStatus("");
+
+    const firstInvalid = Object.keys(errors).find((name) => errors[name]);
+    if (firstInvalid) {
+      form.elements[firstInvalid].focus();
+      return;
+    }
+
+    sendButton.disabled = true;
+    sendButton.textContent = "Sending…";
+    try {
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(message),
+        signal: AbortSignal.timeout(20000),
       });
-    },
-    { rootMargin: "-45% 0px -50% 0px" }
-  );
-  document.querySelectorAll("main section[id]").forEach((section) => observer.observe(section));
+      if (!response.ok) throw new Error("Contact request failed: " + response.status);
+      form.reset();
+      showStatus("Message sent. Thank you.");
+    } catch {
+      showStatus("The message was not sent. Try again, or contact me on LinkedIn.", true);
+    } finally {
+      sendButton.disabled = false;
+      sendButton.textContent = "Send message";
+    }
+  });
 
   document.querySelector("#year").textContent = new Date().getFullYear();
 })();
