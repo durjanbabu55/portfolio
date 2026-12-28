@@ -156,6 +156,7 @@ main:focus {
 }
 
 .brand {
+  padding-block: 0.6rem;
   margin-right: auto;
   color: var(--text);
   font-size: 1.125rem;
@@ -247,6 +248,10 @@ html:not(.js) .contact-form {
   line-height: 1.35;
 }
 
+.role span {
+  white-space: nowrap;
+}
+
 .lead {
   max-width: 34rem;
   margin-top: 1rem;
@@ -334,7 +339,7 @@ html:not(.js) .contact-form {
 
 .facts {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.5rem 2.5rem;
   margin-top: clamp(2.5rem, 5vw, 4rem);
   padding-block: 1.75rem;
@@ -540,6 +545,8 @@ html:not(.js) .contact-form {
 }
 
 .contact-list a {
+  display: inline-block;
+  padding-block: 0.3rem;
   font-weight: 500;
   overflow-wrap: anywhere;
 }
@@ -605,11 +612,26 @@ html:not(.js) .contact-form {
   color: var(--muted);
 }
 
+.footer-inner a {
+  padding-block: 0.5rem;
+}
+
 .footer-inner {
+  align-items: center;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 0.5rem 2rem;
+}
+
+@media (max-width: 72rem) {
+  .role > :first-child {
+    display: block;
+  }
+
+  .role > :nth-child(2) {
+    display: none;
+  }
 }
 
 @media (max-width: 60rem) {
@@ -619,10 +641,6 @@ html:not(.js) .contact-form {
 
   .more > li > :last-child {
     grid-column: 2;
-  }
-
-  .facts {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .split,
@@ -641,7 +659,10 @@ html:not(.js) .contact-form {
     position: absolute;
     inset: 100% 0 auto;
     margin: 0;
+    max-height: calc(100vh - 4rem);
+    max-height: calc(100dvh - 4rem);
     padding: 0.5rem 1.25rem 1rem;
+    overflow-y: auto;
     border-bottom: 1px solid var(--line);
     background: var(--bg);
   }
@@ -678,6 +699,14 @@ html:not(.js) .contact-form {
     max-width: 24rem;
   }
 
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .facts > :last-child {
+    grid-column: 1 / -1;
+  }
+
   .project-main,
   .build {
     padding: 1.5rem;
@@ -712,6 +741,17 @@ html:not(.js) .contact-form {
 }
 
 @media print {
+  :root[data-theme="dark"] {
+    color-scheme: light;
+    --bg: #ffffff;
+    --tint: #ffffff;
+    --surface: #ffffff;
+    --text: #141d2b;
+    --muted: #546172;
+    --line: #d9dfe7;
+    --accent: #1c3d6e;
+  }
+
   .site-header,
   .actions,
   .contact-form {
