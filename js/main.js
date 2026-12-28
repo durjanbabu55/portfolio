@@ -115,7 +115,7 @@
       form.reset();
       showStatus("Message sent. Thank you.");
     } catch {
-      showStatus("The message was not sent. Try again, or contact me on LinkedIn.", true);
+      showStatus("The message was not sent. Try again, or contact me by email or LinkedIn.", true);
     } finally {
       sendButton.disabled = false;
       sendButton.textContent = "Send message";
