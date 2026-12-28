@@ -48,9 +48,11 @@
   function updateCurrentLink() {
     const atBottom = window.innerHeight + window.scrollY >= root.scrollHeight - 2;
     const line = window.innerHeight * 0.25;
-    const current = atBottom
-      ? sections.at(-1)
-      : sections.findLast((section) => section.getBoundingClientRect().top <= line);
+    let current = null;
+    for (const section of sections) {
+      if (section.getBoundingClientRect().top <= line) current = section;
+    }
+    if (atBottom) current = sections[sections.length - 1];
     navLinks.forEach((link) => {
       if (current && link.hash === "#" + current.id) link.setAttribute("aria-current", "true");
       else link.removeAttribute("aria-current");
@@ -66,6 +68,7 @@
   const formStatus = form.querySelector(".form-status");
   const emailField = form.querySelector(".service-only");
   const { endpoint, email: ownerEmail } = form.dataset;
+  const MAX_MAILTO_LENGTH = 1800;
 
   if (endpoint) {
     sendButton.textContent = "Send message";
@@ -93,21 +96,28 @@
     formStatus.classList.toggle("failed", failed);
   }
 
+  function copyLongMessage(text) {
+    showStatus("Your message is long. Copy it from here and paste it into the email.");
+    if (!navigator.clipboard) return;
+    navigator.clipboard.writeText(text).then(
+      () => showStatus("Your message is long, so it was copied. Paste it into the email."),
+      () => {}
+    );
+  }
+
   function openEmailApp(message) {
     const link = document.createElement("a");
     const body = message.message + "\r\n\r\n" + message.name;
-    link.href =
-      "mailto:" +
-      ownerEmail +
-      "?subject=" +
-      encodeURIComponent(message.subject) +
-      "&body=" +
-      encodeURIComponent(body);
+    const start = "mailto:" + ownerEmail + "?subject=" + encodeURIComponent(message.subject);
+    const full = start + "&body=" + encodeURIComponent(body);
+    const tooLong = full.length > MAX_MAILTO_LENGTH;
+    link.href = tooLong ? start : full;
+    if (tooLong) copyLongMessage(body);
+    else showStatus("If your email app did not open, write to " + ownerEmail + ".");
     link.hidden = true;
     form.append(link);
     link.click();
     link.remove();
-    showStatus("If your email app did not open, write to " + ownerEmail + ".");
   }
 
   async function sendToService(message) {
@@ -130,6 +140,12 @@
       sendButton.textContent = "Send message";
     }
   }
+
+  form.addEventListener("input", (event) => {
+    const { name } = event.target;
+    event.target.removeAttribute("aria-invalid");
+    form.querySelector("#" + name + "-error").textContent = "";
+  });
 
   form.addEventListener("submit", (event) => {
     event.preventDefault();
