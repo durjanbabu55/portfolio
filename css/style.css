@@ -191,12 +191,22 @@ main:focus {
   gap: 3rem;
 }
 
+.hero-side {
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--accent-soft);
+}
+
+.photo {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .facts {
   display: grid;
   gap: 1.25rem;
   padding: 1.75rem;
-  border-radius: 8px;
-  background: var(--accent-soft);
 }
 
 .facts dt {
@@ -474,6 +484,10 @@ button.button:disabled {
 @media (max-width: 64rem) {
   .hero-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-side {
+    max-width: 24rem;
   }
 }
 
