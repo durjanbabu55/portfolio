@@ -17,6 +17,7 @@
   --accent: #1c3d6e;
   --accent-hover: #122b50;
   --accent-text: #ffffff;
+  --diagram: #eaeff6;
   --portrait: #dbe4ef;
   --danger: #b3261e;
   --font: "Hanken Grotesk", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
@@ -34,6 +35,7 @@
   --accent: #a3c2ee;
   --accent-hover: #c3d8f6;
   --accent-text: #10203a;
+  --diagram: #151c27;
   --portrait: #c9d6e6;
   --danger: #ffb4ab;
 }
@@ -346,8 +348,7 @@ html:not(.js) .contact-form {
   border-top: 1px solid var(--line);
 }
 
-.facts dt,
-.build dt {
+.facts dt {
   color: var(--muted);
   font-size: 0.9375rem;
 }
@@ -397,7 +398,7 @@ html:not(.js) .contact-form {
 
 .project {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 20rem;
+  grid-template-columns: minmax(0, 1fr) 25rem;
   border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--surface);
@@ -438,14 +439,65 @@ html:not(.js) .contact-form {
 .build {
   display: grid;
   align-content: center;
-  gap: 1rem;
-  padding: 2rem;
+  padding: 1.75rem;
   border-left: 1px solid var(--line);
+  border-radius: 0 7px 7px 0;
+  background: var(--diagram);
 }
 
-.build dd {
+.build h4 {
+  margin-bottom: 0.85rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
   font-weight: 500;
-  line-height: 1.4;
+}
+
+.build ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.build ol > li + li::before {
+  content: "";
+  display: block;
+  width: 0.6rem;
+  height: 0.6rem;
+  margin: 0.2rem auto 0.55rem;
+  border: solid var(--accent);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.build ul {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.build ul > li {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  line-height: 1.3;
+  text-align: center;
+}
+
+.build strong,
+.build span {
+  display: block;
+}
+
+.build strong {
+  font-weight: 600;
+}
+
+.build span {
+  margin-top: 0.15rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
 }
 
 .more-title {
@@ -470,27 +522,31 @@ html:not(.js) .contact-form {
   line-height: 1.4;
 }
 
-.skills > div {
+.skills {
   display: grid;
-  grid-template-columns: 9rem minmax(0, 1fr);
-  gap: 0.35rem 1.5rem;
-  padding-block: 1.1rem;
-  border-top: 1px solid var(--line);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2.25rem 2.5rem;
+  margin-top: 2rem;
 }
 
-.skills > div:first-child {
-  padding-top: 0;
-  border-top: 0;
+.skills > div {
+  padding-top: 0.9rem;
+  border-top: 2px solid var(--line);
+}
+
+.skills > div:nth-child(-n + 4) {
+  border-color: var(--accent);
 }
 
 .skills dt {
-  font-weight: 600;
+  font-size: 1.125rem;
+  font-weight: 700;
 }
 
 .skills ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1.5rem;
+  display: grid;
+  gap: 0.2rem;
+  margin-top: 0.5rem;
 }
 
 .entries li {
@@ -635,6 +691,15 @@ html:not(.js) .contact-form {
 }
 
 @media (max-width: 60rem) {
+  .project {
+    grid-template-columns: minmax(0, 1fr) 21rem;
+  }
+
+  .project-main,
+  .build {
+    padding: 1.5rem;
+  }
+
   .more > li {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
   }
@@ -707,20 +772,24 @@ html:not(.js) .contact-form {
     grid-column: 1 / -1;
   }
 
-  .project-main,
-  .build {
-    padding: 1.5rem;
-  }
-
   .build {
     border-top: 1px solid var(--line);
     border-left: 0;
+    border-radius: 0 0 7px 7px;
+  }
+
+  .skills {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem 1.5rem;
+  }
+
+  .section {
+    padding-block: 3rem;
   }
 }
 
 @media (max-width: 36rem) {
   .more > li,
-  .skills > div,
   .entries li {
     grid-template-columns: minmax(0, 1fr);
   }
