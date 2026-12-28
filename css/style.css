@@ -169,7 +169,7 @@ main:focus {
 
 .nav ul {
   display: flex;
-  gap: 1.75rem;
+  gap: 1.5rem;
 }
 
 .nav a {
@@ -408,6 +408,15 @@ html:not(.js) .contact-form {
   letter-spacing: -0.01em;
 }
 
+.state {
+  margin-left: 0.5rem;
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
 .project-main p {
   max-width: 38rem;
 }
@@ -451,8 +460,7 @@ html:not(.js) .contact-form {
   border-top: 1px solid var(--line);
 }
 
-.more h4,
-.history h4 {
+.more h4 {
   font-size: 1.0625rem;
   line-height: 1.4;
 }
@@ -480,25 +488,22 @@ html:not(.js) .contact-form {
   gap: 0.25rem 1.5rem;
 }
 
-.history {
+.entries li {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 2.5rem 4rem;
-  margin-top: 2rem;
-}
-
-.history h3 {
-  padding-bottom: 0.85rem;
-  border-bottom: 2px solid var(--accent);
-  font-size: 1.25rem;
-}
-
-.history li {
+  grid-template-columns: minmax(0, 1fr) 6rem;
+  gap: 0.25rem 1.5rem;
   padding-block: 1.25rem;
+  border-top: 1px solid var(--line);
 }
 
-.history li + li {
-  border-top: 1px solid var(--line);
+.entries li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.entries h3 {
+  font-size: 1.1875rem;
+  line-height: 1.4;
 }
 
 .contact-grid {
@@ -665,8 +670,7 @@ html:not(.js) .contact-form {
   }
 
   .hero-grid,
-  .project,
-  .history {
+  .project {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -687,7 +691,8 @@ html:not(.js) .contact-form {
 
 @media (max-width: 36rem) {
   .more > li,
-  .skills > div {
+  .skills > div,
+  .entries li {
     grid-template-columns: minmax(0, 1fr);
   }
 
