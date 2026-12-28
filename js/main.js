@@ -6,7 +6,8 @@
   const navLinks = [...nav.querySelectorAll("a")];
 
   function updateThemeLabel() {
-    themeButton.textContent = root.dataset.theme === "dark" ? "Light mode" : "Dark mode";
+    const next = root.dataset.theme === "dark" ? "light" : "dark";
+    themeButton.setAttribute("aria-label", "Use " + next + " theme");
   }
 
   themeButton.addEventListener("click", () => {
@@ -29,6 +30,10 @@
 
   nav.addEventListener("click", (event) => {
     if (event.target.closest("a")) setMenu(false);
+  });
+
+  document.addEventListener("click", (event) => {
+    if (!event.target.closest(".site-header")) setMenu(false);
   });
 
   document.addEventListener("keydown", (event) => {
@@ -59,22 +64,28 @@
   const form = document.querySelector(".contact-form");
   const sendButton = form.querySelector("button");
   const formStatus = form.querySelector(".form-status");
-  const endpoint = form.dataset.endpoint;
+  const emailField = form.querySelector(".service-only");
+  const { endpoint, email: ownerEmail } = form.dataset;
 
   if (endpoint) {
-    sendButton.disabled = false;
-    form.querySelector(".form-note").hidden = true;
+    sendButton.textContent = "Send message";
+    form.querySelector(".form-note").textContent =
+      "Your details are used only to reply to your message.";
+  } else {
+    emailField.hidden = true;
   }
 
   function findErrors(message) {
-    return {
+    const errors = {
       name: message.name ? "" : "Enter your name.",
-      email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(message.email)
-        ? ""
-        : "Enter an email address like name@example.com.",
       subject: message.subject ? "" : "Enter a subject.",
       message: message.message.length >= 10 ? "" : "Write a message of at least 10 characters.",
     };
+    if (!endpoint) return errors;
+    const email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(message.email)
+      ? ""
+      : "Enter an email address like name@example.com.";
+    return { name: errors.name, email, subject: errors.subject, message: errors.message };
   }
 
   function showStatus(text, failed = false) {
@@ -82,9 +93,47 @@
     formStatus.classList.toggle("failed", failed);
   }
 
-  form.addEventListener("submit", async (event) => {
+  function openEmailApp(message) {
+    const link = document.createElement("a");
+    const body = message.message + "\r\n\r\n" + message.name;
+    link.href =
+      "mailto:" +
+      ownerEmail +
+      "?subject=" +
+      encodeURIComponent(message.subject) +
+      "&body=" +
+      encodeURIComponent(body);
+    link.hidden = true;
+    form.append(link);
+    link.click();
+    link.remove();
+    showStatus("If your email app did not open, write to " + ownerEmail + ".");
+  }
+
+  async function sendToService(message) {
+    sendButton.disabled = true;
+    sendButton.textContent = "Sending…";
+    try {
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(message),
+        signal: AbortSignal.timeout(20000),
+      });
+      if (!response.ok) throw new Error("Contact request failed: " + response.status);
+      form.reset();
+      showStatus("Message sent. Thank you.");
+    } catch {
+      showStatus("The message was not sent. Try again, or write to " + ownerEmail + ".", true);
+    } finally {
+      sendButton.disabled = false;
+      sendButton.textContent = "Send message";
+    }
+  }
+
+  form.addEventListener("submit", (event) => {
     event.preventDefault();
-    if (!endpoint || sendButton.disabled) return;
+    if (sendButton.disabled) return;
 
     const message = Object.fromEntries(
       [...new FormData(form)].map(([name, value]) => [name, value.trim()])
@@ -102,24 +151,8 @@
       return;
     }
 
-    sendButton.disabled = true;
-    sendButton.textContent = "Sending…";
-    try {
-      const response = await fetch(endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(message),
-        signal: AbortSignal.timeout(20000),
-      });
-      if (!response.ok) throw new Error("Contact request failed: " + response.status);
-      form.reset();
-      showStatus("Message sent. Thank you.");
-    } catch {
-      showStatus("The message was not sent. Try again, or contact me by email or LinkedIn.", true);
-    } finally {
-      sendButton.disabled = false;
-      sendButton.textContent = "Send message";
-    }
+    if (endpoint) sendToService(message);
+    else openEmailApp(message);
   });
 
   document.querySelector("#year").textContent = new Date().getFullYear();

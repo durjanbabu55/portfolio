@@ -21,6 +21,7 @@
       root.classList.add("js");
     })();
   </script>
+  <link rel="preload" href="fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -31,226 +32,282 @@
       <a class="brand" href="#home">Md. Durjan Babu</a>
       <nav class="nav" id="nav" aria-label="Main">
         <ul>
-          <li><a href="#home">Home</a></li>
           <li><a href="#about">About</a></li>
-          <li><a href="#skills">Skills</a></li>
           <li><a href="#projects">Projects</a></li>
+          <li><a href="#skills">Skills</a></li>
           <li><a href="#experience">Experience</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
-      <button class="icon-button theme-toggle" type="button">Dark mode</button>
-      <button class="icon-button nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+      <button class="icon-button theme-toggle" type="button" aria-label="Use dark theme"><svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg><svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg></button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="icon icon-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
     </div>
   </header>
 
   <main id="main" tabindex="-1">
     <section class="hero" id="home">
       <div class="container hero-grid">
-        <div>
+        <div class="hero-text">
           <h1>Md. Durjan Babu</h1>
-          <p class="role">Software Developer | .NET and Web</p>
-          <p class="lead">Computer science and engineering graduate of DUET, with projects in web, Android and Arduino.</p>
+          <p class="role">Software Developer, .NET and Web</p>
+          <p class="lead">I build web and mobile applications with C# and .NET, from the database and API to the interface people use.</p>
           <div class="actions">
-            <a class="button primary" href="#projects">View my projects</a>
+            <a class="button primary" href="#projects">View projects</a>
             <a class="button" href="#contact">Contact me</a>
           </div>
+          <ul class="profiles">
+            <li><a href="https://www.linkedin.com/in/durjanbabu55" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7.500 10.500v6M7.500 7.500v.01M11.500 16.500v-6M11.500 13c0-1.500 1-2.500 2.500-2.500s2.500 1 2.500 2.500v3.500"/></svg>LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a href="https://github.com/durjanbabu55" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.500 5l-3 14"/></svg>GitHub<span class="sr-only"> (opens in a new tab)</span></a></li>
+          </ul>
         </div>
-        <div class="hero-side">
-          <img class="photo" src="images/durjan-babu.jpg" width="720" height="688" alt="Portrait of Md. Durjan Babu in a dark suit and tie">
-          <dl class="facts">
-            <div><dt>Location</dt><dd>Gazipur, Bangladesh</dd></div>
-            <div><dt>Degree</dt><dd>B.Sc. in Computer Science and Engineering</dd></div>
-            <div><dt>Interests</dt><dd>Web development, networking and cyber security</dd></div>
-          </dl>
+        <div class="portrait">
+          <img src="images/durjan-babu.jpg" width="720" height="688" alt="Portrait of Md. Durjan Babu in a dark suit and tie">
         </div>
+      </div>
+      <div class="container">
+        <dl class="facts">
+          <div><dt>Location</dt><dd>Gazipur, Bangladesh</dd></div>
+          <div><dt>Degree</dt><dd>B.Sc. in Computer Science and Engineering, DUET</dd></div>
+          <div><dt>Main tools</dt><dd>C#, ASP.NET Core, Blazor</dd></div>
+          <div><dt>Interests</dt><dd>Networking and cyber security</dd></div>
+        </dl>
       </div>
     </section>
 
     <section class="section" id="about">
-      <div class="container section-grid">
+      <div class="container split">
         <h2>About</h2>
         <div class="prose">
-          <p>I studied Computer Science and Engineering at Dhaka University of Engineering &amp; Technology (DUET), Gazipur. My main interests are networking and web development.</p>
+          <p class="large">I am a software developer with a degree in Computer Science and Engineering from Dhaka University of Engineering &amp; Technology (DUET), Gazipur. I work mostly with C# and .NET, and I also have a background in networking.</p>
           <p>I enjoy working in a team. At DUET I was an executive member of the Robotics Club and a volunteer at CSE Fest, Techfest and ICPC DUET. I also taught at a DUET admission coaching centre for two years.</p>
           <p>Outside work I like football, cricket, travelling and organising events.</p>
         </div>
       </div>
     </section>
 
-    <section class="section" id="skills">
-      <div class="container section-grid">
-        <h2>Skills</h2>
-        <div class="skill-groups">
-          <div>
-            <h3>Programming</h3>
-            <ul class="tags"><li>C#</li><li>TypeScript</li><li>C</li><li>C++</li><li>Python</li></ul>
-          </div>
-          <div>
-            <h3>Frameworks</h3>
-            <ul class="tags"><li>.NET</li><li>ASP.NET Core</li><li>Blazor</li></ul>
-          </div>
-          <div>
-            <h3>Databases</h3>
-            <ul class="tags"><li>SQL</li><li>SQL Server</li><li>PostgreSQL</li><li>MySQL</li></ul>
-          </div>
-          <div>
-            <h3>Web basics</h3>
-            <ul class="tags"><li>HTML</li><li>CSS</li><li>PHP</li></ul>
-          </div>
-          <div>
-            <h3>Networking</h3>
-            <ul class="tags"><li>CCNA</li><li>LAN</li><li>VLAN</li><li>WAN</li><li>Routing</li><li>Switching</li><li>CCTV</li><li>Cable management</li></ul>
-          </div>
+    <section class="section tinted" id="projects">
+      <div class="container">
+        <h2>Projects</h2>
+        <div class="featured">
+          <article class="project">
+            <div class="project-main">
+              <h3>LifeHub</h3>
+              <p>One place for tasks, events, reminders, notes and household spending, on the web, Android and iOS.</p>
+              <ul>
+                <li>Family spaces where members share tasks and events</li>
+                <li>Expenses with budgets, bills, warranties and documents</li>
+                <li>Reminders in the app and by email, with quiet hours</li>
+              </ul>
+            </div>
+            <dl class="build">
+              <div><dt>Apps</dt><dd>Blazor web app, .NET MAUI mobile app</dd></div>
+              <div><dt>Server</dt><dd>C# HTTP API and background worker</dd></div>
+              <div><dt>Data</dt><dd>PostgreSQL</dd></div>
+            </dl>
+          </article>
+          <article class="project">
+            <div class="project-main">
+              <h3>All-in-One Workspace</h3>
+              <p>A block-based workspace for notes, to-dos and tables that several people can edit at the same time.</p>
+              <ul>
+                <li>Live editing with each person’s cursor visible</li>
+                <li>Opened pages stay editable without a connection</li>
+                <li>Phonetic Bangla typing and voice typing</li>
+              </ul>
+            </div>
+            <dl class="build">
+              <div><dt>App</dt><dd>Next.js</dd></div>
+              <div><dt>Language</dt><dd>TypeScript</dd></div>
+              <div><dt>Data</dt><dd>PostgreSQL</dd></div>
+            </dl>
+          </article>
+          <article class="project">
+            <div class="project-main">
+              <h3>Notes</h3>
+              <p>A notes app for text and images, organised by date. One shared interface runs on Android, iOS and the web.</p>
+              <ul>
+                <li>Images are resized and stored with the note</li>
+                <li>Optional copies of notes in the user’s Google Drive</li>
+                <li>Mobile notes are stored on the device</li>
+              </ul>
+            </div>
+            <dl class="build">
+              <div><dt>Apps</dt><dd>.NET MAUI Blazor Hybrid, Blazor web app</dd></div>
+              <div><dt>Language</dt><dd>C#</dd></div>
+              <div><dt>Data</dt><dd>SQLite with EF Core</dd></div>
+            </dl>
+          </article>
         </div>
+        <h3 class="more-title">More projects</h3>
+        <ul class="more">
+          <li>
+            <div class="more-name">
+              <h4>Bazar Sathi</h4>
+              <p class="muted">In progress</p>
+            </div>
+            <p>Shared shopping lists, spending and monthly budgets for households in Bangladesh. The API with user accounts comes first.</p>
+            <p class="muted">C#, ASP.NET Core, SQL Server</p>
+          </li>
+          <li>
+            <div class="more-name">
+              <h4>Orphanage Management System</h4>
+              <p class="muted">Web</p>
+            </div>
+            <p>A web application for managing an orphanage and its records.</p>
+            <p class="muted">HTML, CSS, JavaScript, PHP, MySQL</p>
+          </li>
+          <li>
+            <div class="more-name">
+              <h4>Online Doctor Appointment and Live Chat</h4>
+              <p class="muted">Android</p>
+            </div>
+            <p>An app where patients book doctor appointments and chat live.</p>
+            <p class="muted">Java, Android Studio, Firebase</p>
+          </li>
+          <li>
+            <div class="more-name">
+              <h4>Stock Market Price Prediction</h4>
+              <p class="muted">B.Sc. thesis</p>
+            </div>
+            <p>A study of how a neural network can be used to predict stock market prices.</p>
+            <p class="muted">Neural network</p>
+          </li>
+          <li>
+            <div class="more-name">
+              <h4>Automatic Solar Tracking System</h4>
+              <p class="muted">Hardware</p>
+            </div>
+            <p>A solar panel system that turns to follow the sun, using sensors and actuators.</p>
+            <p class="muted">Arduino, C++</p>
+          </li>
+          <li>
+            <div class="more-name">
+              <h4>Intruder Security Alarm System</h4>
+              <p class="muted">Hardware</p>
+            </div>
+            <p>An alarm that detects intruders with an ultrasonic sensor.</p>
+            <p class="muted">Arduino Uno, ultrasonic sensor, servo motor</p>
+          </li>
+          <li>
+            <div class="more-name">
+              <h4>Mini Photoshop</h4>
+              <p class="muted">Console</p>
+            </div>
+            <p>A console app that calculates the area of rectangles, squares, circles and ellipses.</p>
+            <p class="muted">C#, .NET</p>
+          </li>
+        </ul>
       </div>
     </section>
 
-    <section class="section" id="projects">
-      <div class="container">
-        <h2>Projects</h2>
-        <div class="projects">
-          <article class="project">
-            <h3>LifeHub</h3>
-            <p class="muted">Keeps tasks, events, reminders, notes and expenses in one place. It has a web app, a mobile app for Android and iOS, and a shared API.</p>
-            <ul class="tags"><li>C#</li><li>.NET</li><li>Blazor</li><li>.NET MAUI</li><li>PostgreSQL</li></ul>
-          </article>
-          <article class="project">
-            <h3>All-in-One Workspace</h3>
-            <p class="muted">A workspace for notes, to-dos and tables that several people can edit at the same time. It also works offline and supports phonetic Bangla typing.</p>
-            <ul class="tags"><li>TypeScript</li><li>Next.js</li><li>PostgreSQL</li></ul>
-          </article>
-          <article class="project">
-            <h3>Notes</h3>
-            <p class="muted">A notes app for text and images, organised by date, on Android, iOS and the web. Users can save copies of their notes to Google Drive.</p>
-            <ul class="tags"><li>C#</li><li>.NET MAUI</li><li>Blazor</li><li>SQLite</li></ul>
-          </article>
-          <article class="project">
-            <h3>Bazar Sathi</h3>
-            <p class="muted">Shared shopping lists, spending and monthly budgets for households in Bangladesh. In progress: the API with user accounts comes first.</p>
-            <ul class="tags"><li>C#</li><li>ASP.NET Core</li><li>SQL Server</li></ul>
-          </article>
-          <article class="project">
-            <h3>Orphanage Management System</h3>
-            <p class="muted">A web application for managing an orphanage and its records. I built the pages with HTML, CSS and JavaScript, and the server side with PHP and MySQL.</p>
-            <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>PHP</li><li>MySQL</li></ul>
-          </article>
-          <article class="project">
-            <h3>Online Doctor Appointment and Live Chat</h3>
-            <p class="muted">An Android app where patients book doctor appointments and chat live. I wrote it in Java with Android Studio and used Firebase as the database.</p>
-            <ul class="tags"><li>Java</li><li>Android Studio</li><li>Firebase</li></ul>
-          </article>
-          <article class="project">
-            <h3>Stock Market Price Prediction</h3>
-            <p class="muted">My B.Sc. thesis at DUET. It studies how a neural network can be used to predict stock market prices.</p>
-            <ul class="tags"><li>Neural network</li></ul>
-          </article>
-          <article class="project">
-            <h3>Automatic Solar Tracking System</h3>
-            <p class="muted">A solar panel system that turns to follow the sun. It runs on an Arduino programmed in C++, with sensors to find the light and actuators to move.</p>
-            <ul class="tags"><li>Arduino</li><li>C++</li><li>Sensors</li></ul>
-          </article>
-          <article class="project">
-            <h3>Intruder Security Alarm System</h3>
-            <p class="muted">A security alarm that detects intruders with an ultrasonic sensor. It is built on an Arduino Uno and also uses a servo motor.</p>
-            <ul class="tags"><li>Arduino Uno</li><li>Ultrasonic sensor</li><li>Servo motor</li></ul>
-          </article>
-          <article class="project">
-            <h3>Mini Photoshop</h3>
-            <p class="muted">A console app that calculates the area of rectangles, squares, circles and ellipses. I built it with a separate class for each shape.</p>
-            <ul class="tags"><li>C#</li><li>.NET</li></ul>
-          </article>
-        </div>
+    <section class="section" id="skills">
+      <div class="container split">
+        <h2>Skills</h2>
+        <dl class="skills">
+          <div>
+            <dt>Programming</dt>
+            <dd><ul><li>C#</li><li>TypeScript</li><li>C</li><li>C++</li><li>Python</li></ul></dd>
+          </div>
+          <div>
+            <dt>Frameworks</dt>
+            <dd><ul><li>.NET</li><li>ASP.NET Core</li><li>Blazor</li></ul></dd>
+          </div>
+          <div>
+            <dt>Databases</dt>
+            <dd><ul><li>SQL</li><li>SQL Server</li><li>PostgreSQL</li><li>MySQL</li></ul></dd>
+          </div>
+          <div>
+            <dt>Web basics</dt>
+            <dd><ul><li>HTML</li><li>CSS</li><li>PHP</li></ul></dd>
+          </div>
+          <div>
+            <dt>Networking</dt>
+            <dd><ul><li>CCNA</li><li>LAN</li><li>VLAN</li><li>WAN</li><li>Routing</li><li>Switching</li><li>CCTV</li><li>Cable management</li></ul></dd>
+          </div>
+        </dl>
       </div>
     </section>
 
     <section class="section" id="experience">
-      <div class="container section-grid">
+      <div class="container">
         <h2>Experience and education</h2>
-        <div class="timelines">
+        <div class="history">
           <div>
             <h3>Experience</h3>
-            <ul class="timeline">
-              <li>
-                <p class="period">2 years</p>
-                <div>
-                  <p class="position">Director of Student Welfare, Nursing Director and Teacher</p>
-                  <p>Confident Coaching Centre, DUET Admission Coaching</p>
-                </div>
-              </li>
-              <li>
-                <p class="period">4 weeks</p>
-                <div>
-                  <p class="position">Web Design and Development Intern</p>
-                  <p>Xubisoft Ltd.</p>
-                </div>
-              </li>
+            <ul>
+            <li>
+              <h4>Director of Student Welfare, Nursing Director and Teacher</h4>
+              <p>Confident Coaching Centre, DUET Admission Coaching</p>
+              <p class="muted">2 years</p>
+            </li>
+            <li>
+              <h4>Web Design and Development Intern</h4>
+              <p>Xubisoft Ltd.</p>
+              <p class="muted">4 weeks</p>
+            </li>
             </ul>
           </div>
           <div>
             <h3>Education</h3>
-            <ul class="timeline">
-              <li>
-                <p class="period">B.Sc.</p>
-                <div>
-                  <p class="position">Computer Science and Engineering</p>
-                  <p>Dhaka University of Engineering &amp; Technology, Gazipur</p>
-                </div>
-              </li>
-              <li>
-                <p class="period">Diploma</p>
-                <div>
-                  <p class="position">Computer Technology</p>
-                  <p>Chapainawabganj Polytechnic Institute</p>
-                </div>
-              </li>
-              <li>
-                <p class="period">SSC</p>
-                <div>
-                  <p class="position">Science</p>
-                  <p>Huzrapur Model Academy</p>
-                </div>
-              </li>
+            <ul>
+            <li>
+              <h4>B.Sc. in Computer Science and Engineering</h4>
+              <p>Dhaka University of Engineering &amp; Technology, Gazipur</p>
+              <p class="muted">Thesis on stock market price prediction</p>
+            </li>
+            <li>
+              <h4>Diploma in Computer Technology</h4>
+              <p>Chapainawabganj Polytechnic Institute</p>
+            </li>
+            <li>
+              <h4>Secondary School Certificate, Science</h4>
+              <p>Huzrapur Model Academy</p>
+            </li>
             </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="contact">
-      <div class="container section-grid">
-        <h2>Contact</h2>
+    <section class="section tinted" id="contact">
+      <div class="container contact-grid">
         <div>
-          <p class="contact-links"><a href="mailto:durjan.cse@gmail.com">durjan.cse@gmail.com</a> <a href="tel:+8801516574153">01516574153</a> <a href="https://www.linkedin.com/in/durjanbabu55" target="_blank" rel="noopener noreferrer">LinkedIn profile<span class="sr-only"> (opens in a new tab)</span></a> <a href="https://github.com/durjanbabu55" target="_blank" rel="noopener noreferrer">GitHub profile<span class="sr-only"> (opens in a new tab)</span></a></p>
-          <form class="contact-form" data-endpoint="" novalidate>
-              <div class="field">
-                <label for="name">Name</label>
-                <input id="name" name="name" type="text" maxlength="150" autocomplete="name" required aria-describedby="name-error">
-                <p class="error" id="name-error"></p>
-              </div>
-              <div class="field">
-                <label for="email">Email</label>
-                <input id="email" name="email" type="email" maxlength="150" autocomplete="email" required aria-describedby="email-error">
-                <p class="error" id="email-error"></p>
-              </div>
-              <div class="field wide">
-                <label for="subject">Subject</label>
-                <input id="subject" name="subject" type="text" maxlength="150" autocomplete="off" required aria-describedby="subject-error">
-                <p class="error" id="subject-error"></p>
-              </div>
-              <div class="field wide">
-                <label for="message">Message</label>
-                <textarea id="message" name="message" rows="5" maxlength="2000" autocomplete="off" required aria-describedby="message-error"></textarea>
-                <p class="error" id="message-error"></p>
-              </div>
-            <div class="field wide">
-              <p class="muted">Your details are used only to reply to your message.</p>
-              <button class="button primary" type="submit" disabled>Send message</button>
-              <p class="form-note">The form is not connected yet. Please use email or phone for now.</p>
-              <p class="form-status" role="status"></p>
-            </div>
-          </form>
+          <h2>Contact</h2>
+          <p class="large">Have a role or a project in mind? Send me a message, or use any of these.</p>
+          <ul class="contact-list">
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.500 6 8.500-6"/></svg><div><span class="muted">Email</span><a href="mailto:durjan.cse@gmail.com">durjan.cse@gmail.com</a></div></li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.500" width="10" height="19" rx="2"/><path d="M11 18.500h2"/></svg><div><span class="muted">Phone</span><a href="tel:+8801516574153">01516574153</a></div></li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7.500 10.500v6M7.500 7.500v.01M11.500 16.500v-6M11.500 13c0-1.500 1-2.500 2.500-2.500s2.500 1 2.500 2.500v3.500"/></svg><div><span class="muted">LinkedIn</span><a href="https://www.linkedin.com/in/durjanbabu55" target="_blank" rel="noopener noreferrer">linkedin.com/in/durjanbabu55<span class="sr-only"> (opens in a new tab)</span></a></div></li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.500 5l-3 14"/></svg><div><span class="muted">GitHub</span><a href="https://github.com/durjanbabu55" target="_blank" rel="noopener noreferrer">github.com/durjanbabu55<span class="sr-only"> (opens in a new tab)</span></a></div></li>
+          </ul>
         </div>
+        <form class="contact-form" data-endpoint="" data-email="durjan.cse@gmail.com" novalidate>
+            <div class="field">
+              <label for="name">Your name</label>
+              <input id="name" name="name" type="text" maxlength="100" autocomplete="name" required aria-describedby="name-error">
+              <p class="error" id="name-error"></p>
+            </div>
+            <div class="field service-only">
+              <label for="email">Your email</label>
+              <input id="email" name="email" type="email" maxlength="200" autocomplete="email" required aria-describedby="email-error">
+              <p class="error" id="email-error"></p>
+            </div>
+            <div class="field">
+              <label for="subject">Subject</label>
+              <input id="subject" name="subject" type="text" maxlength="150" autocomplete="off" required aria-describedby="subject-error">
+              <p class="error" id="subject-error"></p>
+            </div>
+            <div class="field">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="6" maxlength="1500" autocomplete="off" required aria-describedby="message-error"></textarea>
+              <p class="error" id="message-error"></p>
+            </div>
+          <div class="form-end">
+            <button class="button primary" type="submit">Continue in email app</button>
+            <p class="muted form-note">This opens your email app with the message filled in. You send it from there.</p>
+            <p class="form-status" role="status"></p>
+          </div>
+        </form>
       </div>
     </section>
   </main>
@@ -258,17 +315,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <p>© <span id="year">2026</span> Md. Durjan Babu</p>
-      <nav aria-label="Footer">
-        <ul>
-          <li><a href="#home">Home</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </nav>
-      <p class="footer-links"><a href="https://www.linkedin.com/in/durjanbabu55" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a> <a href="https://github.com/durjanbabu55" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in a new tab)</span></a></p>
+      <a href="#home">Back to top</a>
     </div>
   </footer>
 
