@@ -8,6 +8,9 @@
   function updateThemeLabel() {
     const next = root.dataset.theme === "dark" ? "light" : "dark";
     themeButton.setAttribute("aria-label", "Use " + next + " theme");
+    document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => {
+      meta.content = next === "light" ? "#10161f" : "#ffffff";
+    });
   }
 
   themeButton.addEventListener("click", () => {
@@ -25,7 +28,9 @@
   }
 
   navButton.addEventListener("click", () => {
-    setMenu(!nav.classList.contains("open"));
+    const open = !nav.classList.contains("open");
+    setMenu(open);
+    if (open) navLinks[0].focus();
   });
 
   nav.addEventListener("click", (event) => {
