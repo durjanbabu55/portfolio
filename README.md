@@ -26,7 +26,8 @@ Clone the repository and open `index.html` in a browser.
 | `index.html` | All text and sections |
 | `css/style.css` | Layout, colours and both themes |
 | `js/main.js` | Menu, theme switch and contact form |
-| `images/` | Photo |
+| `404.html` | Page shown for a wrong address |
+| `images/` | Photo and link-preview image |
 | `fonts/` | Hanken Grotesk, under the SIL Open Font License |
 
 GitHub Pages publishes the `main` branch.
