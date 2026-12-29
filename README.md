@@ -24,9 +24,11 @@ Clone the repository and open `index.html` in a browser.
 | Path | Contents |
 | --- | --- |
 | `index.html` | All text and sections |
+| `resume.html` | Résumé, laid out to print on one page |
 | `projects/` | One page about how each main project is built |
 | `css/style.css` | Layout, colours and both themes |
 | `js/main.js` | Menu, theme switch and contact form |
+| `sitemap.xml` | List of pages for search engines |
 | `404.html` | Page shown for a wrong address |
 | `images/` | Photo and link-preview image |
 | `fonts/` | Hanken Grotesk, under the SIL Open Font License |

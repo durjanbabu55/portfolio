@@ -22,6 +22,21 @@
   });
   updateThemeLabel();
 
+  function applySavedTheme() {
+    let saved = null;
+    try {
+      saved = localStorage.getItem("theme");
+    } catch {}
+    if (saved !== "dark" && saved !== "light") return;
+    root.dataset.theme = saved;
+    updateThemeLabel();
+  }
+
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) applySavedTheme();
+  });
+  window.addEventListener("storage", applySavedTheme);
+
   function setMenu(open) {
     nav.classList.toggle("open", open);
     navButton.setAttribute("aria-expanded", String(open));
@@ -71,6 +86,29 @@
   }
 
   document.querySelector("#year").textContent = new Date().getFullYear();
+
+  const printButton = document.querySelector(".print-button");
+  if (printButton) printButton.addEventListener("click", () => window.print());
+
+  const copyButton = document.querySelector(".copy-button");
+  if (copyButton) {
+    const copyStatus = document.querySelector(".copy-status");
+    copyButton.hidden = !navigator.clipboard;
+    copyButton.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(copyButton.dataset.copy);
+        copyButton.textContent = "Copied";
+        copyStatus.textContent = "Email address copied";
+      } catch {
+        copyButton.textContent = "Not copied";
+        copyStatus.textContent = "The email address was not copied";
+      }
+      setTimeout(() => {
+        copyButton.textContent = "Copy";
+        copyStatus.textContent = "";
+      }, 2500);
+    });
+  }
 
   const form = document.querySelector(".contact-form");
   if (!form) return;
