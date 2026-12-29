@@ -215,7 +215,9 @@ main:focus {
 [data-theme="dark"] .icon-moon,
 [aria-expanded="true"] .icon-open,
 html:not(.js) .theme-toggle,
-html:not(.js) .contact-form {
+html:not(.js) .contact-form,
+html:not(.js) .copy-button,
+html:not(.js) .print-button {
   display: none;
 }
 
@@ -786,6 +788,113 @@ html:not(.js) .contact-form {
   border-radius: 8px;
 }
 
+.copy-button {
+  min-height: 2.25rem;
+  margin-left: auto;
+  padding: 0.25rem 0.8rem;
+  border: 1px solid var(--field);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+
+.copy-button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.contact-list {
+  max-width: 24rem;
+}
+
+.resume {
+  padding-block: clamp(2rem, 5vw, 3.5rem);
+}
+
+.resume .container {
+  max-width: 52rem;
+}
+
+.resume-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+}
+
+.resume h1 {
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  letter-spacing: -0.025em;
+}
+
+.resume .role {
+  margin-top: 0.5rem;
+  font-size: 1.1875rem;
+}
+
+.resume .role,
+.resume-contact {
+  text-wrap: pretty;
+}
+
+.resume-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.5rem;
+  margin-top: 1.25rem;
+}
+
+.resume section {
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.resume h2 {
+  margin-bottom: 0.75rem;
+  color: var(--accent);
+  font-size: 1.25rem;
+}
+
+.resume h3 {
+  font-size: 1.0625rem;
+  line-height: 1.45;
+}
+
+.resume-skills {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.resume-skills > div {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  gap: 0 1rem;
+}
+
+.resume-skills dt {
+  font-weight: 600;
+}
+
+.resume-list {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.resume-list.dated li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.resume-list.dated .muted {
+  flex: none;
+}
+
 @media (max-width: 72rem) {
   .role > :first-child {
     display: block;
@@ -797,6 +906,11 @@ html:not(.js) .contact-form {
 }
 
 @media (max-width: 60rem) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr) 16rem;
+    gap: 2.5rem 2rem;
+  }
+
   .case-built {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -912,6 +1026,23 @@ html:not(.js) .contact-form {
 }
 
 @media (max-width: 36rem) {
+  .actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .actions .button {
+    justify-content: center;
+  }
+
+  .actions .primary {
+    grid-column: 1 / -1;
+  }
+
+  .resume-skills > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .build ul > li {
     padding-inline: 0.35rem;
   }
@@ -960,7 +1091,70 @@ html:not(.js) .contact-form {
 
   .site-header,
   .actions,
-  .contact-form {
+  .contact-form,
+  .copy-button,
+  .print-button,
+  .case-end,
+  .back,
+  .site-footer {
     display: none;
   }
+
+  .project,
+  .resume li,
+  .case-details > div {
+    break-inside: avoid;
+  }
+
+  .resume {
+    padding: 0;
+    font-size: 9.25pt;
+    line-height: 1.32;
+  }
+
+  .resume .container {
+    width: 100%;
+    max-width: none;
+  }
+
+  .resume h1 {
+    font-size: 20pt;
+  }
+
+  .resume h2 {
+    margin-bottom: 0.3rem;
+    font-size: 12pt;
+  }
+
+  .resume h3,
+  .resume .role {
+    font-size: 10pt;
+    line-height: 1.32;
+  }
+
+  .resume-contact {
+    gap: 0 1rem;
+    margin-top: 0.4rem;
+  }
+
+  .resume section {
+    margin-top: 0.5rem;
+    padding-top: 0.4rem;
+  }
+
+  .resume-list {
+    gap: 0.25rem;
+  }
+
+  .resume-skills {
+    gap: 0.1rem;
+  }
+
+  .resume-skills > div {
+    grid-template-columns: 9rem minmax(0, 1fr);
+  }
+}
+
+@page {
+  margin: 12mm;
 }
