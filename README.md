@@ -1,6 +1,6 @@
 # Md. Durjan Babu: portfolio
 
-A one-page developer portfolio with my projects, skills, experience and contact details.
+A developer portfolio with my projects, skills, experience and contact details.
 
 Live site: https://durjanbabu55.github.io/portfolio/
 
