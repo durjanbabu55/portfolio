@@ -487,6 +487,7 @@ html:not(.js) .contact-form {
 
 .build strong,
 .build span {
+  text-wrap: balance;
   display: block;
 }
 
@@ -560,6 +561,10 @@ html:not(.js) .contact-form {
 .entries li:first-child {
   padding-top: 0;
   border-top: 0;
+}
+
+.entries li > .muted {
+  text-align: right;
 }
 
 .entries h3 {
@@ -820,6 +825,10 @@ html:not(.js) .contact-form {
 }
 
 @media (max-width: 36rem) {
+  .build ul > li {
+    padding-inline: 0.35rem;
+  }
+
   .more > li,
   .entries li {
     grid-template-columns: minmax(0, 1fr);
@@ -827,6 +836,10 @@ html:not(.js) .contact-form {
 
   .more > li > :last-child {
     grid-column: auto;
+  }
+
+  .entries li > .muted {
+    text-align: left;
   }
 }
 
