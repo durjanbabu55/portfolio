@@ -609,7 +609,15 @@ html:not(.js) .contact-form {
 
 .contact-form {
   display: grid;
-  gap: 1.25rem;
+  align-self: start;
+  justify-self: end;
+  gap: 1rem;
+  width: 100%;
+  max-width: 27rem;
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
 }
 
 .field {
@@ -618,21 +626,26 @@ html:not(.js) .contact-form {
 }
 
 .field label {
+  font-size: 0.9375rem;
   font-weight: 600;
+  line-height: 1.4;
 }
 
 .field input,
 .field textarea {
   width: 100%;
-  padding: 0.7rem 0.85rem;
+  padding: 0.55rem 0.75rem;
   border: 1px solid var(--field);
   border-radius: 6px;
   background: var(--surface);
   color: var(--text);
   font: inherit;
+  font-size: 1rem;
+  line-height: 1.5;
 }
 
 .field textarea {
+  min-height: 6.5rem;
   resize: vertical;
 }
 
@@ -646,6 +659,13 @@ html:not(.js) .contact-form {
   color: var(--danger);
 }
 
+.error,
+.form-note,
+.form-status {
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
 .error:empty,
 .form-status:empty,
 [hidden] {
@@ -654,8 +674,14 @@ html:not(.js) .contact-form {
 
 .form-end {
   display: grid;
-  justify-items: start;
   gap: 0.75rem;
+}
+
+.form-end .button {
+  justify-content: center;
+  text-align: center;
+  width: 100%;
+  font-size: 1rem;
 }
 
 .form-status {
@@ -711,6 +737,11 @@ html:not(.js) .contact-form {
   .split,
   .contact-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contact-form {
+    justify-self: start;
+    max-width: 34rem;
   }
 }
 
