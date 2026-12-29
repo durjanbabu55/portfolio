@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notes | Md. Durjan Babu</title>
+  <meta name="description" content="How Notes is built: one shared Blazor interface for .NET MAUI and the web, with SQLite and optional Google Drive copies.">
+  <meta property="og:title" content="Notes | Md. Durjan Babu">
+  <meta property="og:description" content="How Notes is built: one shared Blazor interface for .NET MAUI and the web, with SQLite and optional Google Drive copies.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://durjanbabu55.github.io/portfolio/projects/notes.html">
+  <meta property="og:image" content="https://durjanbabu55.github.io/portfolio/images/share-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Md. Durjan Babu, Software Developer, C#, .NET, ASP.NET Core">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#10161f" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://durjanbabu55.github.io/portfolio/projects/notes.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      const root = document.documentElement;
+      let theme = null;
+      try { theme = localStorage.getItem("theme"); } catch {}
+      if (theme !== "dark" && theme !== "light") {
+        theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      root.dataset.theme = theme;
+      root.classList.add("js");
+    })();
+  </script>
+  <link rel="preload" href="../fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">Md. Durjan Babu</a>
+      <nav class="nav" id="nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#projects">Projects</a></li>
+          <li><a href="../index.html#skills">Skills</a></li>
+          <li><a href="../index.html#experience">Experience</a></li>
+          <li><a href="../index.html#education">Education</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <button class="icon-button theme-toggle" type="button" aria-label="Use dark theme"><svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg><svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg></button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="icon icon-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="case-head">
+      <div class="container">
+        <a class="back" href="../index.html#projects">All projects</a>
+        <h1>Notes</h1>
+        <p class="lead">A notes app for text and images, organised by date, with one shared interface for Android, iOS and the web.</p>
+        <dl class="facts">
+          <div><dt>Platforms</dt><dd>Android, iOS and the web</dd></div>
+          <div><dt>Main tools</dt><dd>C#, .NET MAUI, Blazor, EF Core, SQLite</dd></div>
+          <div><dt>Storage</dt><dd>SQLite, with optional copies in Google Drive</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <section class="section tinted">
+      <div class="container case-built">
+        <div class="prose">
+          <h2>How it is built</h2>
+          <p>The screens, the models and the SQLite data layer are in one shared project. The .NET MAUI app shows those screens on a phone, and a Blazor web app shows the same ones in a browser.</p>
+          <p>The mobile app keeps its notes in a database on the device. The web app keeps them in a database on the server.</p>
+        </div>
+        <div class="build">
+          <ol>
+            <li><ul><li><strong>.NET MAUI</strong><span>Android and iOS app</span></li><li><strong>Blazor</strong><span>Web app</span></li></ul></li>
+            <li><ul><li><strong>Shared Blazor UI</strong><span>One interface in C#</span></li></ul></li>
+            <li><ul><li><strong>SQLite</strong><span>Database with EF Core</span></li><li><strong>Google Drive</strong><span>Optional copies</span></li></ul></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container split">
+        <h2>Design decisions</h2>
+        <div class="case-details">
+          <div>
+            <h3>One interface for two apps</h3>
+            <p>Each screen is written once as a Razor component and used by both the mobile app and the web app.</p>
+          </div>
+          <div>
+            <h3>Images</h3>
+            <p>Images are resized to 1600 pixels at most and stored in the database with the note.</p>
+          </div>
+          <div>
+            <h3>Limited access to Google Drive</h3>
+            <p>The app asks only for permission to files it created, so it cannot see anything else in the user’s Drive.</p>
+          </div>
+          <div>
+            <h3>Keeping copies up to date</h3>
+            <p>Editing a note replaces its copy in Drive. Deleting a note moves its copy to the Drive trash.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container split">
+        <h2>Current limits</h2>
+        <ul class="case-limits">
+          <li>The web app has no user accounts, and one Google Drive is connected for the whole server.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section tinted">
+      <div class="container case-end">
+        <p class="large">Questions about this project? <a href="../index.html#contact">Contact me</a></p>
+        <a class="button" href="lifehub.html">Next project: LifeHub</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year">2026</span> Md. Durjan Babu</p>
+      <a href="#main">Back to top</a>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>
