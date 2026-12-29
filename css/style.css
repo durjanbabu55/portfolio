@@ -437,10 +437,15 @@ html:not(.js) .contact-form {
 }
 
 .case-link {
-  display: inline-block;
+  min-height: 2.75rem;
+  margin-top: 1.5rem;
+  padding-inline: 1.1rem;
+}
+
+.project-main .tech {
+  display: none;
   margin-top: 1rem;
-  padding-block: 0.35rem;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .case-head {
@@ -886,6 +891,14 @@ html:not(.js) .contact-form {
     border-top: 1px solid var(--line);
     border-left: 0;
     border-radius: 0 0 7px 7px;
+  }
+
+  .project:has(.case-link) .build {
+    display: none;
+  }
+
+  .project-main .tech {
+    display: block;
   }
 
   .skills {

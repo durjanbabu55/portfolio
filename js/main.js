@@ -64,9 +64,11 @@
     });
   }
 
-  document.addEventListener("scroll", updateCurrentLink, { passive: true });
-  window.addEventListener("resize", updateCurrentLink);
-  updateCurrentLink();
+  if (sections.length) {
+    document.addEventListener("scroll", updateCurrentLink, { passive: true });
+    window.addEventListener("resize", updateCurrentLink);
+    updateCurrentLink();
+  }
 
   document.querySelector("#year").textContent = new Date().getFullYear();
 
