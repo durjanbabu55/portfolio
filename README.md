@@ -24,6 +24,7 @@ Clone the repository and open `index.html` in a browser.
 | Path | Contents |
 | --- | --- |
 | `index.html` | All text and sections |
+| `projects/` | One page about how each main project is built |
 | `css/style.css` | Layout, colours and both themes |
 | `js/main.js` | Menu, theme switch and contact form |
 | `404.html` | Page shown for a wrong address |

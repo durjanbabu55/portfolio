@@ -68,7 +68,11 @@
   window.addEventListener("resize", updateCurrentLink);
   updateCurrentLink();
 
+  document.querySelector("#year").textContent = new Date().getFullYear();
+
   const form = document.querySelector(".contact-form");
+  if (!form) return;
+
   const sendButton = form.querySelector("button");
   const formStatus = form.querySelector(".form-status");
   const emailField = form.querySelector(".service-only");
@@ -175,6 +179,4 @@
     if (endpoint) sendToService(message);
     else openEmailApp(message);
   });
-
-  document.querySelector("#year").textContent = new Date().getFullYear();
 })();

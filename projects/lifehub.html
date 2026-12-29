@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LifeHub | Md. Durjan Babu</title>
+  <meta name="description" content="How LifeHub is built: an ASP.NET Core API, a Blazor web app, a .NET MAUI mobile app and PostgreSQL.">
+  <meta property="og:title" content="LifeHub | Md. Durjan Babu">
+  <meta property="og:description" content="How LifeHub is built: an ASP.NET Core API, a Blazor web app, a .NET MAUI mobile app and PostgreSQL.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://durjanbabu55.github.io/portfolio/projects/lifehub.html">
+  <meta property="og:image" content="https://durjanbabu55.github.io/portfolio/images/share-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Md. Durjan Babu, Software Developer, C#, .NET, ASP.NET Core">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#10161f" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://durjanbabu55.github.io/portfolio/projects/lifehub.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      const root = document.documentElement;
+      let theme = null;
+      try { theme = localStorage.getItem("theme"); } catch {}
+      if (theme !== "dark" && theme !== "light") {
+        theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      root.dataset.theme = theme;
+      root.classList.add("js");
+    })();
+  </script>
+  <link rel="preload" href="../fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">Md. Durjan Babu</a>
+      <nav class="nav" id="nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#projects">Projects</a></li>
+          <li><a href="../index.html#skills">Skills</a></li>
+          <li><a href="../index.html#experience">Experience</a></li>
+          <li><a href="../index.html#education">Education</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <button class="icon-button theme-toggle" type="button" aria-label="Use dark theme"><svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg><svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg></button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="icon icon-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="case-head">
+      <div class="container">
+        <a class="back" href="../index.html#projects">All projects</a>
+        <h1>LifeHub</h1>
+        <p class="lead">A household organiser for tasks, calendar, reminders, notes, expenses, bills, warranties and documents.</p>
+        <dl class="facts">
+          <div><dt>Platforms</dt><dd>Web, Android and iOS</dd></div>
+          <div><dt>Main tools</dt><dd>C#, ASP.NET Core, Blazor, .NET MAUI, EF Core, PostgreSQL</dd></div>
+          <div><dt>Tests</dt><dd>Unit, integration, API and architecture tests with xUnit</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <section class="section tinted">
+      <div class="container case-built">
+        <div class="prose">
+          <h2>How it is built</h2>
+          <p>The server is split into domain, application and infrastructure projects. Business rules do not depend on the database or the web framework, and architecture tests fail if that changes.</p>
+          <p>The web and mobile apps share one API client and the same form logic. A separate worker service delivers reminders.</p>
+        </div>
+        <div class="build">
+          <ol>
+            <li><ul><li><strong>Blazor</strong><span>Web app</span></li><li><strong>.NET MAUI</strong><span>Android and iOS app</span></li></ul></li>
+            <li><ul><li><strong>ASP.NET Core</strong><span>HTTP API</span></li><li><strong>Worker</strong><span>Sends reminders</span></li></ul></li>
+            <li><ul><li><strong>PostgreSQL</strong><span>Database with EF Core</span></li></ul></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container split">
+        <h2>Design decisions</h2>
+        <div class="case-details">
+          <div>
+            <h3>Reminders that fail</h3>
+            <p>A failed reminder is tried five times over about 15 minutes, then marked as failed. During quiet hours it still appears in the app on time, and the email waits until the period ends.</p>
+          </div>
+          <div>
+            <h3>Working without a connection</h3>
+            <p>The mobile app keeps an encrypted copy of recent data. Tasks can be added, edited and completed offline, and are sent when the connection returns. If a task also changed somewhere else, the user chooses which version to keep.</p>
+          </div>
+          <div>
+            <h3>Dates at the end of a month</h3>
+            <p>A monthly bill due on 31 January is next due on 28 February, then on 31 March. It keeps its original day instead of moving to the 28th.</p>
+          </div>
+          <div>
+            <h3>Imports that are safe to repeat</h3>
+            <p>A CSV import first shows what will be added, what already exists and what cannot be read. It never changes an existing item, and sending the same request twice adds nothing.</p>
+          </div>
+          <div>
+            <h3>Private documents</h3>
+            <p>Files are stored under random names, and their content must match the file type. A download link works for five minutes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container split">
+        <h2>Current limits</h2>
+        <ul class="case-limits">
+          <li>Push notifications are planned and not built yet.</li>
+          <li>Family spaces can share tasks and events only.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section tinted">
+      <div class="container case-end">
+        <p class="large">Questions about this project? <a href="../index.html#contact">Contact me</a></p>
+        <a class="button" href="workspace.html">Next project: All-in-One Workspace</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year">2026</span> Md. Durjan Babu</p>
+      <a href="#main">Back to top</a>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>
