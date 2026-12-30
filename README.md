@@ -13,24 +13,36 @@ Live site: https://durjanbabu55.github.io/portfolio/
 
 ## Built with
 
-HTML, CSS and JavaScript, with no framework and no build step.
+HTML, CSS and JavaScript, with no framework. A small Node script fills the pages from the files in `data/`.
 
 ## Run it
 
 Clone the repository and open `index.html` in a browser.
 
+## Change the content
+
+Sign in at https://app.pagescms.org with the GitHub account that owns the repository, open `portfolio`, edit a form and save. GitHub then builds and publishes the site.
+
+To change it by hand, edit a file in `data/` and run `node build.mjs` to see the result. Text between `<!-- data:... -->` comments in the HTML is replaced by the build, so edit it in `data/`.
+
+If a required field is empty, the build stops and the published site stays as it was. The Actions tab shows which field to fill in.
+
 ## Files
 
 | Path | Contents |
 | --- | --- |
-| `index.html` | All text and sections |
+| `index.html` | Home page |
+| `data/` | Profile, skills, projects, experience and education |
+| `build.mjs` | Fills the pages from `data/` and copies the site to `_site/` |
+| `.pages.yml` | Forms shown in Pages CMS |
+| `.github/workflows/site.yml` | Builds every push and publishes `main` |
 | `resume.html` | Résumé, laid out to print on one page |
 | `projects/` | One page about how each main project is built |
 | `css/style.css` | Layout, colours and both themes |
-| `js/main.js` | Menu, theme switch and contact form |
+| `js/main.js` | Menu, theme switch, copy and print buttons, and contact form |
 | `sitemap.xml` | List of pages for search engines |
 | `404.html` | Page shown for a wrong address |
 | `images/` | Photo and link-preview image |
 | `fonts/` | Hanken Grotesk, under the SIL Open Font License |
 
-GitHub Pages publishes the `main` branch.
+GitHub Pages publishes the site from the `main` branch.

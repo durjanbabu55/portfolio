@@ -1,0 +1,95 @@
+settings:
+  content:
+    merge: true
+
+content:
+  - name: profile
+    label: Profile
+    type: file
+    path: data/profile.json
+    fields:
+      - { name: headline, label: Line under your name, type: string, required: true }
+      - { name: location, label: Location, type: string, required: true, description: "City first, for example: Rajshahi, Bangladesh" }
+      - { name: degree, label: Degree, type: string, required: true }
+      - { name: looking_for, label: Looking for, type: string, required: true }
+      - { name: about, label: About paragraphs, type: text, list: true, required: true }
+      - { name: resume_summary, label: Résumé summary, type: text, required: true }
+      - { name: activities, label: Résumé activities, type: text, required: true }
+
+  - name: skills
+    label: Skills
+    type: file
+    path: data/skills.json
+    list: true
+    fields:
+      - { name: group, label: Group, type: string, required: true }
+      - { name: items, label: Skills, type: string, list: true, required: true }
+
+  - name: experience
+    label: Experience
+    type: file
+    path: data/experience.json
+    list: true
+    fields:
+      - { name: title, label: Job title, type: string, required: true }
+      - { name: organisation, label: Company, type: string, required: true }
+      - { name: period, label: Time, type: string, description: "For example: Jan 2025 to Mar 2025" }
+      - { name: description, label: What you did, type: text, description: One or two short sentences }
+
+  - name: education
+    label: Education
+    type: file
+    path: data/education.json
+    list: true
+    fields:
+      - { name: title, label: Degree, type: string, required: true }
+      - { name: organisation, label: Institution, type: string, required: true }
+      - { name: period, label: Year, type: string }
+
+  - name: main-projects
+    label: Main projects
+    type: file
+    path: data/main-projects.json
+    list: true
+    fields:
+      - { name: title, label: Name, type: string, required: true }
+      - { name: in_progress, label: In progress, type: boolean, default: false }
+      - { name: summary, label: Summary on the home page, type: text, required: true }
+      - { name: points, label: Main points, type: string, list: true }
+      - { name: tools, label: Tools, type: string, required: true }
+      - { name: resume_summary, label: Summary on the résumé, type: text, required: true }
+      - name: page
+        label: Project page
+        type: select
+        description: Leave empty if the project has no page of its own
+        options:
+          values: [lifehub, workspace, notes]
+      - { name: page_link_text, label: Text on the project page button, type: string }
+      - name: diagram
+        label: How it is built
+        type: object
+        description: Rows of the diagram, from top to bottom
+        list: true
+        fields:
+          - name: boxes
+            label: Boxes in this row
+            type: object
+            list:
+              min: 1
+              max: 2
+              collapsible:
+                summary: "{name}"
+            fields:
+              - { name: name, label: Name, type: string, required: true }
+              - { name: note, label: Note, type: string }
+
+  - name: more-projects
+    label: More projects
+    type: file
+    path: data/more-projects.json
+    list: true
+    fields:
+      - { name: title, label: Name, type: string, required: true }
+      - { name: kind, label: Type, type: string, description: "For example: Web, Android" }
+      - { name: summary, label: Summary, type: text, required: true }
+      - { name: tools, label: Tools, type: string }

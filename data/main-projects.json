@@ -1,0 +1,80 @@
+[
+  {
+    "title": "LifeHub",
+    "in_progress": false,
+    "summary": "One place for tasks, events, reminders, notes and household spending, on the web, Android and iOS.",
+    "points": [
+      "Family spaces where members share tasks and events",
+      "Expenses with budgets, bills, warranties and documents",
+      "Reminders in the app and by email, with quiet hours",
+      "Calendar, and CSV import for tasks and expenses",
+      "Unit, integration, API and architecture tests with xUnit"
+    ],
+    "tools": "C#, ASP.NET Core, Blazor, .NET MAUI, EF Core, PostgreSQL",
+    "resume_summary": "A household organiser for the web, Android and iOS, with offline tasks on mobile, reminders by email, and unit, integration, API and architecture tests.",
+    "page": "lifehub",
+    "page_link_text": "How LifeHub works",
+    "diagram": [
+      { "boxes": [{ "name": "Blazor", "note": "Web app" }, { "name": ".NET MAUI", "note": "Android and iOS app" }] },
+      { "boxes": [{ "name": "ASP.NET Core", "note": "HTTP API" }, { "name": "Worker", "note": "Sends reminders" }] },
+      { "boxes": [{ "name": "PostgreSQL", "note": "Database with EF Core" }] }
+    ]
+  },
+  {
+    "title": "All-in-One Workspace",
+    "in_progress": false,
+    "summary": "A block-based workspace for notes, to-dos and tables that several people can edit at the same time.",
+    "points": [
+      "Live editing with each person’s cursor visible",
+      "Opened pages stay editable without a connection",
+      "Tables that also show as a board, calendar or chart",
+      "Phonetic Bangla typing and voice typing"
+    ],
+    "tools": "TypeScript, Next.js, Yjs, WebSocket, PostgreSQL",
+    "resume_summary": "A block-based workspace that several people can edit at the same time. Opened pages stay editable without a connection.",
+    "page": "workspace",
+    "page_link_text": "How the workspace works",
+    "diagram": [
+      { "boxes": [{ "name": "Next.js", "note": "Web app in TypeScript" }] },
+      { "boxes": [{ "name": "Yjs", "note": "Live editing over WebSocket" }, { "name": "IndexedDB", "note": "Offline copy" }] },
+      { "boxes": [{ "name": "PostgreSQL", "note": "Database" }] }
+    ]
+  },
+  {
+    "title": "Notes",
+    "in_progress": false,
+    "summary": "A notes app for text and images, organised by date. One shared interface runs on Android, iOS and the web.",
+    "points": [
+      "Images are resized and stored with the note",
+      "Optional copies of notes in Google Drive",
+      "Mobile notes are stored on the device"
+    ],
+    "tools": "C#, .NET MAUI, Blazor, EF Core, SQLite",
+    "resume_summary": "A notes app for text and images, with one shared interface for Android, iOS and the web.",
+    "page": "notes",
+    "page_link_text": "How Notes works",
+    "diagram": [
+      { "boxes": [{ "name": ".NET MAUI", "note": "Android and iOS app" }, { "name": "Blazor", "note": "Web app" }] },
+      { "boxes": [{ "name": "Shared Blazor UI", "note": "One interface in C#" }] },
+      { "boxes": [{ "name": "SQLite", "note": "Database with EF Core" }, { "name": "Google Drive", "note": "Optional copies" }] }
+    ]
+  },
+  {
+    "title": "Bazar Sathi",
+    "in_progress": true,
+    "summary": "An app for shared shopping lists, spending and monthly budgets for households in Bangladesh. The API is being built first.",
+    "points": [
+      "Built so far: the API for accounts and sign-in",
+      "Business rules, data access and API kept in separate projects",
+      "Unit and integration tests with xUnit"
+    ],
+    "tools": "C#, ASP.NET Core, EF Core, SQL Server",
+    "resume_summary": "Shared shopping lists and budgets for households in Bangladesh. The API for accounts and sign-in is built.",
+    "page": "",
+    "page_link_text": "",
+    "diagram": [
+      { "boxes": [{ "name": "ASP.NET Core", "note": "API in C#" }] },
+      { "boxes": [{ "name": "SQL Server", "note": "Database with EF Core" }] }
+    ]
+  }
+]
