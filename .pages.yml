@@ -2,6 +2,13 @@ settings:
   content:
     merge: true
 
+media:
+  input: images
+  output: /images
+  extensions: [jpg, jpeg, png]
+  rename: safe
+  maxsize: 2MB
+
 content:
   - name: profile
     label: Profile
@@ -15,6 +22,17 @@ content:
       - { name: about, label: About paragraphs, type: text, list: true, required: true }
       - { name: resume_summary, label: Résumé summary, type: text, required: true }
       - { name: activities, label: Résumé activities, type: text, required: true }
+
+  - name: contact
+    label: Contact and photo
+    type: file
+    path: data/contact.json
+    fields:
+      - { name: email, label: Email, type: string, required: true }
+      - { name: linkedin, label: LinkedIn address, type: string, required: true, description: "Starts with https://" }
+      - { name: github, label: GitHub address, type: string, required: true, description: "Starts with https://" }
+      - { name: photo, label: Photo, type: image, required: true, description: "JPG or PNG, up to 2 MB. Almost square works best." }
+      - { name: photo_text, label: Photo description, type: string, required: true, description: Read aloud to people who cannot see the photo }
 
   - name: skills
     label: Skills
@@ -60,10 +78,13 @@ content:
       - { name: resume_summary, label: Summary on the résumé, type: text, required: true }
       - name: page
         label: Project page
-        type: select
+        type: reference
         description: Leave empty if the project has no page of its own
         options:
-          values: [lifehub, workspace, notes]
+          collection: project-pages
+          value: "{basename}"
+          label: "{fields.title}"
+          search: fields.title
       - { name: page_link_text, label: Text on the project page button, type: string }
       - name: diagram
         label: How it is built
@@ -82,6 +103,40 @@ content:
             fields:
               - { name: name, label: Name, type: string, required: true }
               - { name: note, label: Note, type: string }
+
+  - name: project-pages
+    label: Project pages
+    type: collection
+    path: data/project-pages
+    format: json
+    filename: "{primary}.json"
+    subfolders: false
+    view:
+      primary: title
+      fields: [title]
+    fields:
+      - { name: title, label: Name, type: string, required: true }
+      - { name: lead, label: Introduction, type: text, required: true }
+      - { name: description, label: Description for Google and link previews, type: text, required: true }
+      - name: facts
+        label: Key facts
+        type: object
+        description: "Three work best, for example: Platforms, Main tools, Tests"
+        list: true
+        fields:
+          - { name: label, label: Label, type: string, required: true }
+          - { name: text, label: Text, type: string, required: true }
+      - { name: screenshot, label: Screenshot, type: image, description: "JPG or PNG, up to 2 MB. Use demo data, not real personal data." }
+      - { name: screenshot_text, label: Screenshot description, type: string }
+      - { name: how_it_is_built, label: How it is built, type: text, list: true, required: true }
+      - name: decisions
+        label: Design decisions
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Title, type: string, required: true }
+          - { name: text, label: Text, type: text, required: true }
+      - { name: limits, label: Current limits, type: text, list: true }
 
   - name: more-projects
     label: More projects

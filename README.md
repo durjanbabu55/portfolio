@@ -32,15 +32,16 @@ If a required field is empty, the build stops and the published site stays as it
 | Path | Contents |
 | --- | --- |
 | `index.html` | Home page |
-| `data/` | Profile, skills, projects, experience and education |
+| `data/` | Profile, contact details, skills, projects, experience and education |
 | `build.mjs` | Fills the pages from `data/` and copies the site to `_site/` |
 | `.pages.yml` | Forms shown in Pages CMS |
 | `.github/workflows/site.yml` | Builds every push and publishes `main` |
 | `resume.html` | Résumé, laid out to print on one page |
-| `projects/` | One page about how each main project is built |
+| `projects/` | Project pages, written by the build from `data/project-pages/` |
+| `templates/project.html` | Layout of the project pages |
 | `css/style.css` | Layout, colours and both themes |
 | `js/main.js` | Menu, theme switch, copy and print buttons, and contact form |
-| `sitemap.xml` | List of pages for search engines |
+| `sitemap.xml` | List of pages for search engines, written by the build |
 | `404.html` | Page shown for a wrong address |
 | `images/` | Photo and link-preview image |
 | `fonts/` | Hanken Grotesk, under the SIL Open Font License |
