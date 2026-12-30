@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{name}} | {{role_line}}</title>
+  <meta name="description" content="{{texts.google.home}}">
+  <meta property="og:title" content="{{name}} | {{role_line}}">
+  <meta property="og:description" content="{{texts.google.home}}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{site_url}}">
+  <meta property="og:image" content="{{share_url}}">
+  <meta property="og:image:width" content="{{share_width}}">
+  <meta property="og:image:height" content="{{share_height}}">
+  <meta property="og:image:alt" content="{{share_text}}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#10161f" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="{{site_url}}">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      const root = document.documentElement;
+      let theme = null;
+      try { theme = localStorage.getItem("theme"); } catch {}
+      if (theme !== "dark" && theme !== "light") {
+        theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      root.dataset.theme = theme;
+      root.classList.add("js");
+    })();
+  </script>
+  <link rel="preload" href="fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+{{person}}</head>
+<body>
+  <a class="skip-link" href="#main">{{texts.menu.skip}}</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#home">{{name}}</a>
+      <nav class="nav" id="nav" aria-label="Main">
+        <ul>
+{{nav}}        </ul>
+      </nav>
+      <button class="icon-button theme-toggle" type="button" aria-label="Use dark theme"><svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg><svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg></button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="icon icon-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <h1>{{name}}</h1>
+          <p class="role">{{roles}}</p>
+{{headline}}          <div class="actions">
+{{hero_buttons}}          </div>
+          <ul class="profiles">
+{{profiles}}          </ul>
+        </div>
+        <div class="portrait">
+{{photo}}        </div>
+      </div>
+      <div class="container">
+        <dl class="facts">
+{{facts}}        </dl>
+      </div>
+    </section>
+
+<!-- section:about -->
+    <section class="section" id="about">
+      <div class="container split">
+        <h2>{{texts.home.about}}</h2>
+        <div class="prose">
+{{about}}        </div>
+      </div>
+    </section>
+<!-- /section:about -->
+<!-- section:projects -->
+    <section class="section tinted" id="projects">
+      <div class="container">
+        <h2>{{texts.home.projects}}</h2>
+        <p class="section-note muted">{{texts.home.projects_note}}</p>
+        <div class="featured">
+{{main_projects}}        </div>
+{{more_projects}}      </div>
+    </section>
+<!-- /section:projects -->
+<!-- section:skills -->
+    <section class="section" id="skills">
+      <div class="container split">
+        <h2>{{texts.home.skills}}</h2>
+        <dl class="resume-skills">
+{{skills}}        </dl>
+      </div>
+    </section>
+<!-- /section:skills -->
+<!-- section:experience -->
+    <section class="section" id="experience">
+      <div class="container">
+        <h2>{{texts.home.experience_and_education}}</h2>
+        <div class="background">
+          <div>
+            <h3>{{texts.home.experience}}</h3>
+            <ul class="entries">
+{{experience}}            </ul>
+          </div>
+          <div id="education">
+            <h3>{{texts.home.education}}</h3>
+            <ul class="entries">
+{{education}}            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+<!-- /section:experience -->
+<!-- section:contact -->
+    <section class="section tinted" id="contact">
+      <div class="container contact-grid">
+        <div>
+          <h2>{{texts.home.contact}}</h2>
+          <p class="large">{{texts.home.contact_intro}}</p>
+          <ul class="contact-list">
+{{contact_list}}          </ul>
+        </div>
+{{form}}            <div class="field">
+              <label for="name">{{texts.contact_form.name}}</label>
+              <input id="name" name="name" type="text" maxlength="100" autocomplete="name" required aria-describedby="name-error">
+              <p class="error" id="name-error"></p>
+            </div>
+            <div class="field service-only">
+              <label for="email">{{texts.contact_form.email}}</label>
+              <input id="email" name="email" type="email" maxlength="200" autocomplete="email" required aria-describedby="email-error">
+              <p class="error" id="email-error"></p>
+            </div>
+            <div class="field">
+              <label for="subject">{{texts.contact_form.subject}}</label>
+              <input id="subject" name="subject" type="text" maxlength="150" autocomplete="off" required aria-describedby="subject-error">
+              <p class="error" id="subject-error"></p>
+            </div>
+            <div class="field">
+              <label for="message">{{texts.contact_form.message}}</label>
+              <textarea id="message" name="message" rows="4" maxlength="1500" autocomplete="off" required aria-describedby="message-error"></textarea>
+              <p class="error" id="message-error"></p>
+            </div>
+          <div class="form-end">
+            <button class="button primary" type="submit">{{texts.contact_form.button}}</button>
+            <p class="muted form-note">{{texts.contact_form.note}}</p>
+            <p class="form-status" role="status"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+<!-- /section:contact -->
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year">2026</span> {{name}}</p>
+      <a href="#home">{{texts.menu.top}}</a>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

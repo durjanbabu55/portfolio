@@ -15,7 +15,9 @@ content:
     type: file
     path: data/profile.json
     fields:
-      - { name: headline, label: Line under your name, type: string, required: true }
+      - { name: name, label: Your name, type: string, required: true }
+      - { name: roles, label: Title under your name, type: string, list: true, required: true, description: "First your job title, then your main skills" }
+      - { name: headline, label: Sentence under your title, type: string, required: true }
       - { name: location, label: Location, type: string, required: true, description: "City first, for example: Rajshahi, Bangladesh" }
       - { name: degree, label: Degree, type: string, required: true }
       - { name: looking_for, label: Looking for, type: string, required: true }
@@ -148,3 +150,144 @@ content:
       - { name: kind, label: Type, type: string, description: "For example: Web, Android" }
       - { name: summary, label: Summary, type: text, required: true }
       - { name: tools, label: Tools, type: string }
+
+  - name: design
+    label: Design
+    type: file
+    path: data/design.json
+    fields:
+      - name: colour
+        label: Main colour, light theme
+        type: color
+        required: true
+        description: A dark colour, so that text and buttons are easy to read
+        options:
+          presets: ["#1c3d6e", "#0f5c55", "#1f5f3a", "#5b2a6e", "#7a2230", "#374151"]
+      - name: colour_dark
+        label: Main colour, dark theme
+        type: color
+        required: true
+        description: A light colour, so that text and buttons are easy to read
+        options:
+          presets: ["#a3c2ee", "#8fd6cc", "#9fd8b0", "#d9b3ea", "#f0aab4", "#c5ccd6"]
+      - name: corners
+        label: Corners of boxes and buttons
+        type: select
+        required: true
+        options:
+          values: [square, slightly rounded, round]
+      - name: sections
+        label: Home page sections
+        type: select
+        list: true
+        required: true
+        description: Move a section to change the order. Remove a section to hide it.
+        options:
+          values:
+            - { value: about, label: About }
+            - { value: projects, label: Projects }
+            - { value: skills, label: Skills }
+            - { value: experience, label: Experience and education }
+            - { value: contact, label: Contact }
+      - { name: share_image, label: Link preview image, type: image, required: true, description: "Shown when the link is shared. 1200 by 630 pixels works best. Your name and title are part of the current picture." }
+      - { name: share_text, label: Link preview image description, type: string, required: true }
+
+  - name: texts
+    label: Headings and buttons
+    type: file
+    path: data/texts.json
+    fields:
+      - name: menu
+        label: Menu
+        type: object
+        collapsible: { collapsed: true }
+        fields:
+          - { name: about, label: About, type: string, required: true }
+          - { name: projects, label: Projects, type: string, required: true }
+          - { name: skills, label: Skills, type: string, required: true }
+          - { name: experience, label: Experience, type: string, required: true }
+          - { name: resume, label: Résumé, type: string, required: true }
+          - { name: contact, label: Contact, type: string, required: true }
+          - { name: skip, label: Skip, type: string, required: true }
+          - { name: top, label: Top, type: string, required: true }
+      - name: buttons
+        label: Buttons and links
+        type: object
+        collapsible: { collapsed: true }
+        fields:
+          - { name: projects, label: Projects, type: string, required: true }
+          - { name: resume, label: Résumé, type: string, required: true }
+          - { name: contact, label: Contact, type: string, required: true }
+          - { name: email, label: Email, type: string, required: true }
+          - { name: linkedin, label: LinkedIn, type: string, required: true }
+          - { name: github, label: GitHub, type: string, required: true }
+          - { name: copy, label: Copy, type: string, required: true }
+      - name: home
+        label: Home page
+        type: object
+        collapsible: { collapsed: true }
+        fields:
+          - { name: location, label: Location, type: string, required: true }
+          - { name: degree, label: Degree, type: string, required: true }
+          - { name: looking_for, label: Looking for, type: string, required: true }
+          - { name: about, label: About, type: string, required: true }
+          - { name: projects, label: Projects, type: string, required: true }
+          - { name: projects_note, label: Projects note, type: text, required: true }
+          - { name: in_progress, label: In progress, type: string, required: true }
+          - { name: how_it_is_built, label: How it is built, type: string, required: true }
+          - { name: more_projects, label: More projects, type: string, required: true }
+          - { name: skills, label: Skills, type: string, required: true }
+          - { name: experience_and_education, label: Experience and education, type: string, required: true }
+          - { name: experience, label: Experience, type: string, required: true }
+          - { name: education, label: Education, type: string, required: true }
+          - { name: contact, label: Contact, type: string, required: true }
+          - { name: contact_intro, label: Contact intro, type: text, required: true }
+      - name: contact_form
+        label: Contact form
+        type: object
+        collapsible: { collapsed: true }
+        fields:
+          - { name: name, label: Name, type: string, required: true }
+          - { name: email, label: Email, type: string, required: true }
+          - { name: subject, label: Subject, type: string, required: true }
+          - { name: message, label: Message, type: string, required: true }
+          - { name: button, label: Button, type: string, required: true }
+          - { name: note, label: Note, type: text, required: true }
+      - name: project_page
+        label: Project pages
+        type: object
+        collapsible: { collapsed: true }
+        fields:
+          - { name: all_projects, label: All projects, type: string, required: true }
+          - { name: how_it_is_built, label: How it is built, type: string, required: true }
+          - { name: decisions, label: Decisions, type: string, required: true }
+          - { name: limits, label: Limits, type: string, required: true }
+          - { name: question, label: Question, type: string, required: true }
+          - { name: next, label: Next, type: string, required: true }
+      - name: resume
+        label: Résumé
+        type: object
+        collapsible: { collapsed: true }
+        fields:
+          - { name: print, label: Print, type: string, required: true }
+          - { name: summary, label: Summary, type: string, required: true }
+          - { name: skills, label: Skills, type: string, required: true }
+          - { name: projects, label: Projects, type: string, required: true }
+          - { name: experience, label: Experience, type: string, required: true }
+          - { name: education, label: Education, type: string, required: true }
+          - { name: activities, label: Activities, type: string, required: true }
+      - name: not_found
+        label: Page for a wrong address
+        type: object
+        collapsible: { collapsed: true }
+        fields:
+          - { name: title, label: Title, type: string, required: true }
+          - { name: text, label: Text, type: string, required: true }
+          - { name: link, label: Link, type: string, required: true }
+      - name: google
+        label: Descriptions for Google and link previews
+        type: object
+        collapsible: { collapsed: true }
+        fields:
+          - { name: home, label: Home, type: text, required: true }
+          - { name: resume, label: Résumé, type: text, required: true }

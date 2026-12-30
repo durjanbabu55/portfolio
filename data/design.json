@@ -1,0 +1,14 @@
+{
+  "colour": "#1c3d6e",
+  "colour_dark": "#a3c2ee",
+  "corners": "slightly rounded",
+  "sections": [
+    "about",
+    "projects",
+    "skills",
+    "experience",
+    "contact"
+  ],
+  "share_image": "/images/share-card.jpg",
+  "share_text": "Md. Durjan Babu, Software Developer, C#, .NET, ASP.NET Core"
+}

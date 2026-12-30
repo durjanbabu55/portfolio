@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{texts.menu.resume}} | {{name}}</title>
+  <meta name="description" content="{{texts.google.resume}}">
+  <meta property="og:title" content="{{texts.menu.resume}} | {{name}}">
+  <meta property="og:description" content="{{texts.google.resume}}">
+  <meta property="og:type" content="profile">
+  <meta property="og:url" content="{{site_url}}resume.html">
+  <meta property="og:image" content="{{share_url}}">
+  <meta property="og:image:width" content="{{share_width}}">
+  <meta property="og:image:height" content="{{share_height}}">
+  <meta property="og:image:alt" content="{{share_text}}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#10161f" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="{{site_url}}resume.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      const root = document.documentElement;
+      let theme = null;
+      try { theme = localStorage.getItem("theme"); } catch {}
+      if (theme !== "dark" && theme !== "light") {
+        theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      root.dataset.theme = theme;
+      root.classList.add("js");
+    })();
+  </script>
+  <link rel="preload" href="fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">{{texts.menu.skip}}</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">{{name}}</a>
+      <nav class="nav" id="nav" aria-label="Main">
+        <ul>
+{{nav}}        </ul>
+      </nav>
+      <button class="icon-button theme-toggle" type="button" aria-label="Use dark theme"><svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg><svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg></button>
+      <button class="icon-button nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="icon icon-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </div>
+  </header>
+
+  <main id="main" class="resume" tabindex="-1">
+    <div class="container">
+      <div class="resume-head">
+        <div>
+          <h1>{{name}}</h1>
+          <p class="role">{{role_line}}</p>
+        </div>
+        <button class="button primary print-button" type="button">{{texts.resume.print}}</button>
+      </div>
+      <ul class="resume-contact">
+{{contact}}        <li><a href="{{site_url}}">{{site_text}}</a></li>
+      </ul>
+
+      <section>
+        <h2>{{texts.resume.summary}}</h2>
+{{summary}}      </section>
+
+      <section>
+        <h2>{{texts.resume.skills}}</h2>
+        <dl class="resume-skills">
+{{skills}}        </dl>
+      </section>
+
+      <section>
+        <h2>{{texts.resume.projects}}</h2>
+        <ul class="resume-list">
+{{main_projects}}        </ul>
+      </section>
+
+      <section>
+        <h2>{{texts.resume.experience}}</h2>
+        <ul class="resume-list dated">
+{{experience}}        </ul>
+      </section>
+
+      <section>
+        <h2>{{texts.resume.education}}</h2>
+        <ul class="resume-list dated">
+{{education}}        </ul>
+      </section>
+
+      <section>
+        <h2>{{texts.resume.activities}}</h2>
+{{activities}}      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year">2026</span> {{name}}</p>
+      <a href="#main">{{texts.menu.top}}</a>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

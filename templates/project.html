@@ -3,20 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{title}} | Md. Durjan Babu</title>
+  <title>{{title}} | {{name}}</title>
   <meta name="description" content="{{description}}">
-  <meta property="og:title" content="{{title}} | Md. Durjan Babu">
+  <meta property="og:title" content="{{title}} | {{name}}">
   <meta property="og:description" content="{{description}}">
   <meta property="og:type" content="article">
-  <meta property="og:url" content="https://durjanbabu55.github.io/portfolio/projects/{{slug}}.html">
-  <meta property="og:image" content="https://durjanbabu55.github.io/portfolio/images/share-card.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Md. Durjan Babu, Software Developer, C#, .NET, ASP.NET Core">
+  <meta property="og:url" content="{{site_url}}projects/{{slug}}.html">
+  <meta property="og:image" content="{{share_url}}">
+  <meta property="og:image:width" content="{{share_width}}">
+  <meta property="og:image:height" content="{{share_height}}">
+  <meta property="og:image:alt" content="{{share_text}}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#10161f" media="(prefers-color-scheme: dark)">
-  <link rel="canonical" href="https://durjanbabu55.github.io/portfolio/projects/{{slug}}.html">
+  <link rel="canonical" href="{{site_url}}projects/{{slug}}.html">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <script>
     (function () {
@@ -34,20 +34,14 @@
   <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main">{{texts.menu.skip}}</a>
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="../index.html">Md. Durjan Babu</a>
+      <a class="brand" href="../index.html">{{name}}</a>
       <nav class="nav" id="nav" aria-label="Main">
         <ul>
-          <li><a href="../index.html#about">About</a></li>
-          <li><a href="../index.html#projects" aria-current="true">Projects</a></li>
-          <li><a href="../index.html#skills">Skills</a></li>
-          <li><a href="../index.html#experience">Experience</a></li>
-          <li><a href="../resume.html">Résumé</a></li>
-          <li><a href="../index.html#contact">Contact</a></li>
-        </ul>
+{{nav}}        </ul>
       </nav>
       <button class="icon-button theme-toggle" type="button" aria-label="Use dark theme"><svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg><svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg></button>
       <button class="icon-button nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="icon icon-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
@@ -57,7 +51,7 @@
   <main id="main" tabindex="-1">
     <div class="case-head">
       <div class="container">
-        <a class="back" href="../index.html#projects">All projects</a>
+        <a class="back" href="{{all_projects}}">{{texts.project_page.all_projects}}</a>
         <h1>{{title}}</h1>
         <p class="lead">{{lead}}</p>
 {{facts}}{{screenshot}}      </div>
@@ -66,22 +60,22 @@
     <section class="section tinted">
       <div class="container case-built">
         <div class="prose">
-          <h2>How it is built</h2>
+          <h2>{{texts.project_page.how_it_is_built}}</h2>
 {{built}}        </div>
 {{diagram}}      </div>
     </section>
 
 {{decisions}}{{limits}}    <section class="section tinted">
       <div class="container case-end">
-        <p class="large">Questions about this project? <a href="../index.html#contact">Contact me</a></p>
+        <p class="large">{{texts.project_page.question}} <a href="{{contact_link}}">{{texts.buttons.contact}}</a></p>
 {{next}}      </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>© <span id="year">2026</span> Md. Durjan Babu</p>
-      <a href="#main">Back to top</a>
+      <p>© <span id="year">2026</span> {{name}}</p>
+      <a href="#main">{{texts.menu.top}}</a>
     </div>
   </footer>
 

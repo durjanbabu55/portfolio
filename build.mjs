@@ -3,11 +3,9 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = dirname(fileURLToPath(import.meta.url));
-const SITE_FILES = [
-  "index.html", "resume.html", "404.html", "sitemap.xml", "favicon.svg",
-  "css", "fonts", "images", "js",
-];
-
+const SITE_FOLDERS = ["css", "fonts", "images", "js"];
+const SECTIONS = ["about", "projects", "skills", "experience", "contact"];
+const CORNERS = { square: [0, 0, 0], "slightly rounded": [8, 6, 7], round: [16, 12, 15] };
 const SITE_URL = "https://durjanbabu55.github.io/portfolio/";
 
 const problems = [];
@@ -45,12 +43,26 @@ function requireText(item, names, place) {
 
 const texts = (list) => (Array.isArray(list) ? list.map(clean).filter(Boolean) : []);
 
+function stopOnProblems() {
+  if (!problems.length) return;
+  console.error("The site was not built:\n- " + [...new Set(problems)].join("\n- "));
+  process.exit(1);
+}
+
+const siteTexts = load("texts") ?? {};
+function siteText(path) {
+  const value = path.split(".").reduce((item, key) => item?.[key], siteTexts);
+  if (!clean(value)) problems.push(`data/texts.json: "${path}" is empty`);
+  return html(value);
+}
+
 const profile = load("profile") ?? {};
 requireText(
   profile,
-  ["headline", "location", "degree", "looking_for", "resume_summary", "activities"],
+  ["name", "headline", "location", "degree", "looking_for", "resume_summary", "activities"],
   "data/profile.json"
 );
+if (!texts(profile.roles).length) problems.push('data/profile.json: "roles" is empty');
 if (!texts(profile.about).length) problems.push('data/profile.json: "about" is empty');
 
 const contact = load("contact") ?? {};
@@ -130,7 +142,46 @@ function loadImage(value, place) {
 }
 
 const photo = loadImage(contact.photo, "data/contact.json, photo");
-if (!existsSync(join(root, "images", "share-card.jpg"))) problems.push("images/share-card.jpg does not exist");
+
+const design = load("design") ?? {};
+requireText(design, ["colour", "colour_dark", "corners", "share_image", "share_text"], "data/design.json");
+const shareImage = loadImage(design.share_image, "data/design.json, share_image");
+const sections = texts(design.sections);
+if (!sections.length) problems.push('data/design.json: "sections" is empty');
+if (new Set(sections).size !== sections.length) problems.push('data/design.json: a section is listed twice');
+sections.forEach((section) => {
+  if (!SECTIONS.includes(section)) problems.push(`data/design.json: there is no section "${section}"`);
+});
+if (clean(design.corners) && !Object.hasOwn(CORNERS, clean(design.corners))) {
+  problems.push(`data/design.json: "corners" must be one of: ${Object.keys(CORNERS).join(", ")}`);
+}
+
+const channels = (colour) => [1, 3, 5].map((at) => parseInt(colour.slice(at, at + 2), 16));
+const mix = (colour, other, share) =>
+  "#" + channels(colour).map((value, index) => Math.round(value * (1 - share) + channels(other)[index] * share).toString(16).padStart(2, "0")).join("");
+function brightness(colour) {
+  const [r, g, b] = channels(colour).map((value) => {
+    const part = value / 255;
+    return part <= 0.04045 ? part / 12.92 : ((part + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+function contrast(first, second) {
+  const [light, dark] = [brightness(first), brightness(second)].sort((x, y) => y - x);
+  return (light + 0.05) / (dark + 0.05);
+}
+function readColour(name, background, advice) {
+  const colour = clean(design[name]).toLowerCase();
+  if (!colour) return "#000000";
+  if (!/^#[0-9a-f]{6}$/.test(colour)) {
+    problems.push(`data/design.json: "${name}" must look like #1c3d6e`);
+    return "#000000";
+  }
+  if (contrast(colour, background) < 4.5) problems.push(`data/design.json: "${name}" is hard to read, choose a ${advice} colour`);
+  return colour;
+}
+const colour = readColour("colour", "#f3f5f8", "darker");
+const colourDark = readColour("colour_dark", "#1c2634", "lighter");
 
 const projectPages = readdirSync(join(root, "data", "project-pages"))
   .filter((file) => file.endsWith(".json"))
@@ -158,10 +209,7 @@ mainProjects.forEach((project) => {
   }
 });
 
-if (problems.length) {
-  console.error("The site was not built:\n- " + problems.join("\n- "));
-  process.exit(1);
-}
+stopOnProblems();
 
 function diagramRows(rows, indent) {
   return (Array.isArray(rows) ? rows : [])
@@ -180,7 +228,7 @@ function diagram(rows) {
   const items = diagramRows(rows, " ".repeat(16));
   if (!items) return "";
   return `            <div class="build">
-              <h4>How it is built</h4>
+              <h4>${siteText("home.how_it_is_built")}</h4>
               <ol>
 ${items}              </ol>
             </div>
@@ -197,7 +245,7 @@ ${points.map((point) => `                <li>${html(point)}</li>\n`).join("")}  
 `;
   return `          <article class="project${when(!build, " no-diagram")}">
             <div class="project-main">
-              <h3>${html(project.title)}${when(project.in_progress === true, ' <span class="state">In progress</span>')}</h3>
+              <h3>${html(project.title)}${when(project.in_progress === true, ` <span class="state">${siteText("home.in_progress")}</span>`)}</h3>
               <p>${html(project.summary)}</p>
 ${when(points.length, list)}${when(page || !build, `              <p class="tech">${html(project.tools)}</p>\n`)}${when(page, `              <a class="button case-link" href="projects/${page}.html">${html(linkText)}</a>\n`)}            </div>
 ${build}          </article>
@@ -225,7 +273,7 @@ const resumeEntry = (item) =>
 
 function resumeProject(project) {
   const page = clean(project.page);
-  const title = html(project.title) + when(project.in_progress === true, " (in progress)");
+  const title = html(project.title) + when(project.in_progress === true, ` (${siteText("home.in_progress").toLowerCase()})`);
   const heading = page ? `<a href="projects/${page}.html">${title}</a>` : title;
   return `          <li><h3>${heading}</h3><p>${html(project.resume_summary)}</p><p class="muted">${html(project.tools)}</p></li>\n`;
 }
@@ -248,48 +296,82 @@ const shortUrl = (url) => html(clean(url).replace(/^https:\/\/(www\.)?/, "").rep
 const person = {
   "@context": "https://schema.org",
   "@type": "Person",
-  name: "Md. Durjan Babu",
+  name: clean(profile.name),
   url: SITE_URL,
   image: SITE_URL + photo.path,
-  jobTitle: "Software Developer",
+  jobTitle: texts(profile.roles)[0],
   address: {
     "@type": "PostalAddress",
     addressLocality: clean(profile.location).split(",")[0],
     addressCountry: "BD",
   },
-  alumniOf: {
-    "@type": "CollegeOrUniversity",
-    name: "Dhaka University of Engineering & Technology (DUET), Gazipur",
-  },
+  ...(education.length && {
+    alumniOf: { "@type": "CollegeOrUniversity", name: clean(education[0].organisation) },
+  }),
   sameAs: [clean(contact.linkedin), clean(contact.github)],
 };
 const personJson = JSON.stringify(person, null, 2).replace(/</g, "\\u003c").replace(/^/gm, "  ");
 
+const name = html(profile.name);
+const roles = texts(profile.roles).map(html);
+const shared = {
+  name,
+  role_line: roles.join(", "),
+  site_url: SITE_URL,
+  site_text: shortUrl(SITE_URL),
+  share_url: SITE_URL + shareImage.path,
+  share_width: shareImage.width,
+  share_height: shareImage.height,
+  share_text: html(design.share_text),
+  colour,
+  colour_dark: colourDark,
+};
+
+function navigation(home, resume, current) {
+  const links = sections.map((section) => ({ id: section, href: `${home}#${section}` }));
+  const contactAt = links.findIndex((link) => link.id === "contact");
+  links.splice(contactAt < 0 ? links.length : contactAt, 0, { id: "resume", href: resume });
+  const mark = { resume: ' aria-current="page"', projects: ' aria-current="true"' };
+  return links
+    .map(({ id, href }) => `          <li><a href="${href}"${when(id === current, mark[id])}>${siteText("menu." + id)}</a></li>\n`)
+    .join("");
+}
+
+const button = (href, text, first) => `            <a class="button${when(first, " primary")}" href="${href}">${text}</a>\n`;
+const heroButtons = [
+  sections.includes("projects") && ["#projects", siteText("buttons.projects")],
+  ["resume.html", siteText("buttons.resume")],
+  sections.includes("contact") && ["#contact", siteText("buttons.contact")],
+].filter(Boolean);
+
 const pages = {
   "index.html": {
+    nav: navigation("", "resume.html"),
+    roles: roles.map((role) => `<span>${role}</span>`).join(' <span aria-hidden="true">|</span> '),
+    hero_buttons: heroButtons.map(([href, text], index) => button(href, text, index === 0)).join(""),
     person: `  <script type="application/ld+json">\n${personJson}\n  </script>\n`,
-    profiles: `            <li><a href="mailto:${email}">${icons.email}Email</a></li>
-            <li><a href="${html(contact.linkedin)}" ${newTab}>${icons.linkedin}LinkedIn${newTabNote}</a></li>
-            <li><a href="${html(contact.github)}" ${newTab}>${icons.github}GitHub${newTabNote}</a></li>
+    profiles: `            <li><a href="mailto:${email}">${icons.email}${siteText("buttons.email")}</a></li>
+            <li><a href="${html(contact.linkedin)}" ${newTab}>${icons.linkedin}${siteText("buttons.linkedin")}${newTabNote}</a></li>
+            <li><a href="${html(contact.github)}" ${newTab}>${icons.github}${siteText("buttons.github")}${newTabNote}</a></li>
 `,
     photo: `          <img src="${photo.path}" width="${photo.width}" height="${photo.height}" alt="${html(contact.photo_text)}">\n`,
-    "contact-list": `            <li>${icons.email}<div><span class="muted">Email</span><a href="mailto:${email}">${email}</a></div><button class="copy-button" type="button" data-copy="${email}" aria-label="Copy email address">Copy</button><span class="sr-only copy-status" role="status"></span></li>
-            <li>${icons.linkedin}<div><span class="muted">LinkedIn</span><a href="${html(contact.linkedin)}" ${newTab}>${shortUrl(contact.linkedin)}${newTabNote}</a></div></li>
-            <li>${icons.github}<div><span class="muted">GitHub</span><a href="${html(contact.github)}" ${newTab}>${shortUrl(contact.github)}${newTabNote}</a></div></li>
+    contact_list: `            <li>${icons.email}<div><span class="muted">${siteText("buttons.email")}</span><a href="mailto:${email}">${email}</a></div><button class="copy-button" type="button" data-copy="${email}" aria-label="Copy email address">${siteText("buttons.copy")}</button><span class="sr-only copy-status" role="status"></span></li>
+            <li>${icons.linkedin}<div><span class="muted">${siteText("buttons.linkedin")}</span><a href="${html(contact.linkedin)}" ${newTab}>${shortUrl(contact.linkedin)}${newTabNote}</a></div></li>
+            <li>${icons.github}<div><span class="muted">${siteText("buttons.github")}</span><a href="${html(contact.github)}" ${newTab}>${shortUrl(contact.github)}${newTabNote}</a></div></li>
 `,
     form: `        <form class="contact-form" data-endpoint="" data-email="${email}" novalidate>\n`,
     headline: `          <p class="lead">${html(profile.headline)}</p>\n`,
-    facts: `          <div><dt>Location</dt><dd>${html(profile.location)}</dd></div>
-          <div><dt>Degree</dt><dd>${html(profile.degree)}</dd></div>
-          <div><dt>Looking for</dt><dd>${html(profile.looking_for)}</dd></div>
+    facts: `          <div><dt>${siteText("home.location")}</dt><dd>${html(profile.location)}</dd></div>
+          <div><dt>${siteText("home.degree")}</dt><dd>${html(profile.degree)}</dd></div>
+          <div><dt>${siteText("home.looking_for")}</dt><dd>${html(profile.looking_for)}</dd></div>
 `,
     about: texts(profile.about)
       .map((text, index) => `          <p${when(index === 0, ' class="large"')}>${html(text)}</p>\n`)
       .join(""),
-    "main-projects": mainProjects.map(mainProject).join(""),
-    "more-projects": when(
+    main_projects: mainProjects.map(mainProject).join(""),
+    more_projects: when(
       moreProjects.length,
-      `        <h3 class="more-title">More projects</h3>
+      `        <h3 class="more-title">${siteText("home.more_projects")}</h3>
         <ul class="more">
 ${moreProjects.map(moreProject).join("")}        </ul>
 `
@@ -299,6 +381,7 @@ ${moreProjects.map(moreProject).join("")}        </ul>
     education: education.map(entry).join(""),
   },
   "resume.html": {
+    nav: navigation("index.html", "resume.html", "resume"),
     contact: `        <li>${html(profile.location)}</li>
         <li><a href="mailto:${email}">${email}</a></li>
         <li><a href="${html(contact.linkedin)}">${shortUrl(contact.linkedin)}</a></li>
@@ -306,25 +389,40 @@ ${moreProjects.map(moreProject).join("")}        </ul>
 `,
     summary: `        <p>${html(profile.resume_summary)}</p>\n`,
     skills: skillRows,
-    "main-projects": mainProjects.map(resumeProject).join(""),
+    main_projects: mainProjects.map(resumeProject).join(""),
     experience: experience.map(resumeEntry).join(""),
     education: education.map(resumeEntry).join(""),
     activities: `        <p>${html(profile.activities)}</p>\n`,
   },
 };
 
-function fill(file, parts) {
-  let text = readFileSync(join(root, file), "utf8").replace(/\r\n/g, "\n");
-  for (const [name, content] of Object.entries(parts)) {
-    const pattern = new RegExp(`(<!-- data:${name} -->\\n)[\\s\\S]*?([ \\t]*<!-- /data:${name} -->)`, "g");
-    const count = (text.match(pattern) ?? []).length;
-    if (count !== 1) throw new Error(`${file}: expected one "data:${name}" block, found ${count}`);
-    text = text.replace(pattern, (_, start, end) => start + content + end);
-  }
-  writeFileSync(join(root, file), text);
+function render(file, values) {
+  const text = readFileSync(join(root, "templates", file), "utf8").replace(/\r\n/g, "\n");
+  return text.replace(/\{\{([\w.]+)\}\}/g, (_, key) => {
+    if (key.startsWith("texts.")) return siteText(key.slice(6));
+    const value = values[key] ?? shared[key];
+    if (value === undefined) throw new Error(`templates/${file}: unknown value "${key}"`);
+    return value;
+  });
 }
 
-for (const [file, parts] of Object.entries(pages)) fill(file, parts);
+function orderSections(page) {
+  const parts = {};
+  const pattern = /<!-- section:(\w+) -->\n([\s\S]*?)<!-- \/section:\1 -->\n/g;
+  let placed = false;
+  for (const [, id, content] of page.matchAll(pattern)) parts[id] = content;
+  return page.replace(pattern, () => {
+    if (placed) return "";
+    placed = true;
+    return sections.map((id) => parts[id]).join("\n");
+  });
+}
+
+const output = new Map();
+output.set("index.html", orderSections(render("home.html", pages["index.html"])));
+output.set("resume.html", render("resume.html", pages["resume.html"]));
+output.set("404.html", render("404.html", {}));
+output.set("favicon.svg", render("favicon.svg", {}));
 
 const linkedPages = mainProjects.map((project) => clean(project.page)).filter(Boolean);
 const orderedPages = [
@@ -341,6 +439,9 @@ function projectPage(page, index) {
   const limits = texts(page.limits);
   const imageText = clean(page.screenshot_text) || `Screenshot of ${clean(page.title)}`;
   const values = {
+    nav: navigation("../index.html", "../resume.html", "projects"),
+    all_projects: sections.includes("projects") ? "../index.html#projects" : "../index.html",
+    contact_link: sections.includes("contact") ? "../index.html#contact" : `mailto:${email}`,
     slug: page.slug,
     title: html(page.title),
     description: html(page.description),
@@ -361,7 +462,7 @@ ${facts.map((fact) => `          <div><dt>${html(fact.label)}</dt><dd>${rich(fac
       decisions.length,
       `    <section class="section">
       <div class="container split">
-        <h2>Design decisions</h2>
+        <h2>${siteText("project_page.decisions")}</h2>
         <div class="case-details">
 ${decisions
   .map((item) => `          <div>
@@ -379,7 +480,7 @@ ${decisions
       limits.length,
       `    <section class="section">
       <div class="container split">
-        <h2>Current limits</h2>
+        <h2>${siteText("project_page.limits")}</h2>
         <ul class="case-limits">
 ${limits.map((text) => `          <li>${rich(text)}</li>\n`).join("")}        </ul>
       </div>
@@ -389,32 +490,45 @@ ${limits.map((text) => `          <li>${rich(text)}</li>\n`).join("")}        </
     ),
     next: when(
       next !== page,
-      `        <a class="button" href="${next.slug}.html">Next project: ${html(next.title)}</a>\n`
+      `        <a class="button" href="${next.slug}.html">${siteText("project_page.next")}: ${html(next.title)}</a>\n`
     ),
   };
-  return template.replace(/\{\{(\w+)\}\}/g, (_, name) => {
-    if (!(name in values)) throw new Error(`templates/project.html: unknown value "${name}"`);
-    return values[name];
-  });
+  return render("project.html", values);
 }
 
-const template = readFileSync(join(root, "templates", "project.html"), "utf8").replace(/\r\n/g, "\n");
-const projectFolder = join(root, "projects");
-rmSync(projectFolder, { recursive: true, force: true });
-mkdirSync(projectFolder);
-orderedPages.forEach((page, index) => writeFileSync(join(projectFolder, page.slug + ".html"), projectPage(page, index)));
+orderedPages.forEach((page, index) => output.set(`projects/${page.slug}.html`, projectPage(page, index)));
 
 const addresses = ["", "resume.html", ...orderedPages.map((page) => `projects/${page.slug}.html`)];
-writeFileSync(
-  join(root, "sitemap.xml"),
+output.set(
+  "sitemap.xml",
   `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${addresses.map((address) => `  <url><loc>${SITE_URL}${address}</loc></url>\n`).join("")}</urlset>
 `
 );
 
-const output = join(root, "_site");
-rmSync(output, { recursive: true, force: true });
-mkdirSync(output);
-for (const name of [...SITE_FILES, "projects"]) cpSync(join(root, name), join(output, name), { recursive: true });
+function theme(selector, main, hover, text, diagram) {
+  return `${selector} { --accent: ${main}; --accent-hover: ${hover}; --accent-text: ${text}; --diagram: ${diagram}; }\n`;
+}
+const readable = (background) => (contrast("#ffffff", background) >= contrast("#10203a", background) ? "#ffffff" : "#10203a");
+let styles = "";
+if (colour !== "#1c3d6e") {
+  const values = [colour, mix(colour, "#000000", 0.25), readable(colour), mix(colour, "#ffffff", 0.92)];
+  styles += theme(":root", ...values) + `@media print { ${theme(':root[data-theme="dark"]', ...values).trim()} }\n`;
+}
+if (colourDark !== "#a3c2ee") {
+  const values = [colourDark, mix(colourDark, "#ffffff", 0.35), readable(colourDark), "#151c27"];
+  styles += `@media screen { ${theme(':root[data-theme="dark"]', ...values).trim()} }\n`;
+}
+const [radius, radiusSmall, radiusInner] = CORNERS[clean(design.corners)];
+if (radius !== 8) styles += `:root { --radius: ${radius}px; --radius-small: ${radiusSmall}px; --radius-inner: ${radiusInner}px; }\n`;
+
+stopOnProblems();
+
+const site = join(root, "_site");
+rmSync(site, { recursive: true, force: true });
+mkdirSync(join(site, "projects"), { recursive: true });
+for (const folder of SITE_FOLDERS) cpSync(join(root, folder), join(site, folder), { recursive: true });
+for (const [file, content] of output) writeFileSync(join(site, file), content);
+if (styles) writeFileSync(join(site, "css", "style.css"), readFileSync(join(root, "css", "style.css"), "utf8") + "\n" + styles);
 console.log(`Built the home page, the résumé and ${orderedPages.length} project pages in _site.`);

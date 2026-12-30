@@ -1,4 +1,11 @@
 {
+  "name": "Md. Durjan Babu",
+  "roles": [
+    "Software Developer",
+    "C#",
+    ".NET",
+    "ASP.NET Core"
+  ],
   "headline": "I build web applications, REST APIs, and Android and iOS apps.",
   "location": "Rajshahi, Bangladesh",
   "degree": "B.Sc. in Computer Science and Engineering, DUET",
