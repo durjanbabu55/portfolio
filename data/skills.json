@@ -1,9 +1,66 @@
 [
-  { "group": "Languages", "items": ["C#", "TypeScript", "JavaScript"] },
-  { "group": "Backend", "items": ["ASP.NET Core", "REST APIs", "Entity Framework Core"] },
-  { "group": "Frontend and mobile", "items": ["Blazor", ".NET MAUI", "Next.js", "HTML", "CSS"] },
-  { "group": "Databases", "items": ["SQL Server", "PostgreSQL", "SQLite", "MySQL"] },
-  { "group": "Tools", "items": ["Git", "GitHub", "Visual Studio", "xUnit"] },
-  { "group": "Also used", "items": ["C", "C++", "Python", "PHP"] },
-  { "group": "Networking", "items": ["LAN", "WAN", "VLAN", "routing", "switching"] }
+  {
+    "group": "Languages",
+    "items": [
+      "C#",
+      "TypeScript",
+      "JavaScript"
+    ]
+  },
+  {
+    "group": "Backend",
+    "items": [
+      "ASP.NET Core",
+      "REST APIs",
+      "Entity Framework Core"
+    ]
+  },
+  {
+    "group": "Frontend and mobile",
+    "items": [
+      "Blazor",
+      ".NET MAUI",
+      "Next.js",
+      "HTML",
+      "CSS"
+    ]
+  },
+  {
+    "group": "Databases",
+    "items": [
+      "SQL Server",
+      "PostgreSQL",
+      "SQLite",
+      "MySQL"
+    ]
+  },
+  {
+    "group": "Tools",
+    "items": [
+      "Git",
+      "GitHub",
+      "Visual Studio",
+      "xUnit"
+    ]
+  },
+  {
+    "group": "Also used",
+    "items": [
+      "C",
+      "C++",
+      "Python",
+      "PHP",
+      "Java"
+    ]
+  },
+  {
+    "group": "Networking",
+    "items": [
+      "LAN",
+      "WAN",
+      "VLAN",
+      "routing",
+      "switching"
+    ]
+  }
 ]
