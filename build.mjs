@@ -70,7 +70,7 @@ if (!texts(profile.about).length) problems.push('data/profile.json: "about" is e
 
 const contact = load("contact") ?? {};
 requireText(contact, ["email", "linkedin", "github", "photo", "photo_text"], "data/contact.json");
-if (clean(contact.email) && !/^[^\s@"<>]+@[^\s@"<>]+\.[^\s@"<>]+$/.test(clean(contact.email))) {
+if (clean(contact.email) && !/^[^\s@"<>:]+@[^\s@"<>]+\.[^\s@"<>]+$/.test(clean(contact.email))) {
   problems.push('data/contact.json: "email" is not an email address');
 }
 for (const name of ["linkedin", "github"]) {
@@ -149,10 +149,10 @@ const photo = loadImage(contact.photo, "data/contact.json, photo");
 const design = load("design") ?? {};
 requireText(design, ["colour", "colour_dark", "corners", "share_image", "share_text"], "data/design.json");
 const shareImage = loadImage(design.share_image, "data/design.json, share_image");
-const sections = texts(design.sections);
-if (!sections.length) problems.push('data/design.json: "sections" is empty');
-if (new Set(sections).size !== sections.length) problems.push('data/design.json: a section is listed twice');
-sections.forEach((section) => {
+const listedSections = texts(design.sections);
+if (!listedSections.length) problems.push('data/design.json: "sections" is empty');
+if (new Set(listedSections).size !== listedSections.length) problems.push('data/design.json: a section is listed twice');
+listedSections.forEach((section) => {
   if (!SECTIONS.includes(section)) problems.push(`data/design.json: there is no section "${section}"`);
 });
 if (clean(design.corners) && !Object.hasOwn(CORNERS, clean(design.corners))) {
@@ -304,17 +304,17 @@ const person = {
   url: SITE_URL,
   image: SITE_URL + photo.path,
   jobTitle: texts(profile.roles)[0],
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: clean(profile.location).split(",")[0],
-    addressCountry: "BD",
-  },
-  ...(education.length && {
-    alumniOf: { "@type": "CollegeOrUniversity", name: clean(education[0].organisation) },
-  }),
+  address: clean(profile.location),
   sameAs: [clean(contact.linkedin), clean(contact.github)],
 };
 const personJson = JSON.stringify(person, null, 2).replace(/</g, "\\u003c").replace(/^/gm, "  ");
+
+const emptySections = {
+  projects: !mainProjects.length && !moreProjects.length,
+  skills: !skills.length,
+  experience: !experience.length && !education.length,
+};
+const sections = listedSections.filter((section) => !emptySections[section]);
 
 const name = html(profile.name);
 const roles = texts(profile.roles).map(html);
@@ -402,7 +402,8 @@ ${moreProjects.map(moreProject).join("")}        </ul>
 
 function render(file, values) {
   const text = readFileSync(join(root, "templates", file), "utf8").replace(/\r\n/g, "\n");
-  return text.replace(/\{\{([\w.]+)\}\}/g, (_, key) => {
+  const shown = text.replace(/<!-- if:(\w+) -->\n([\s\S]*?)<!-- \/if:\1 -->\n/g, (_, key, part) => (values[key] ? part : ""));
+  return shown.replace(/\{\{([\w.]+)\}\}/g, (_, key) => {
     if (key.startsWith("texts.")) return siteText(key.slice(6));
     const value = values[key] ?? shared[key];
     if (value === undefined) throw new Error(`templates/${file}: unknown value "${key}"`);

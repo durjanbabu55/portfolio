@@ -81,9 +81,11 @@
     <section class="section tinted" id="projects">
       <div class="container">
         <h2>{{texts.home.projects}}</h2>
+<!-- if:main_projects -->
         <p class="section-note muted">{{texts.home.projects_note}}</p>
         <div class="featured">
 {{main_projects}}        </div>
+<!-- /if:main_projects -->
 {{more_projects}}      </div>
     </section>
 <!-- /section:projects -->
@@ -101,16 +103,20 @@
       <div class="container">
         <h2>{{texts.home.experience_and_education}}</h2>
         <div class="background">
+<!-- if:experience -->
           <div>
             <h3>{{texts.home.experience}}</h3>
             <ul class="entries">
 {{experience}}            </ul>
           </div>
+<!-- /if:experience -->
+<!-- if:education -->
           <div id="education">
             <h3>{{texts.home.education}}</h3>
             <ul class="entries">
 {{education}}            </ul>
           </div>
+<!-- /if:education -->
         </div>
       </div>
     </section>

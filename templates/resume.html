@@ -65,30 +65,38 @@
         <h2>{{texts.resume.summary}}</h2>
 {{summary}}      </section>
 
+<!-- if:skills -->
       <section>
         <h2>{{texts.resume.skills}}</h2>
         <dl class="resume-skills">
 {{skills}}        </dl>
       </section>
 
+<!-- /if:skills -->
+<!-- if:main_projects -->
       <section>
         <h2>{{texts.resume.projects}}</h2>
         <ul class="resume-list">
 {{main_projects}}        </ul>
       </section>
 
+<!-- /if:main_projects -->
+<!-- if:experience -->
       <section>
         <h2>{{texts.resume.experience}}</h2>
         <ul class="resume-list dated">
 {{experience}}        </ul>
       </section>
 
+<!-- /if:experience -->
+<!-- if:education -->
       <section>
         <h2>{{texts.resume.education}}</h2>
         <ul class="resume-list dated">
 {{education}}        </ul>
       </section>
 
+<!-- /if:education -->
       <section>
         <h2>{{texts.resume.activities}}</h2>
 {{activities}}      </section>

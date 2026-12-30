@@ -13,6 +13,7 @@ content:
   - name: profile
     label: Profile
     type: file
+    operations: { delete: false }
     path: data/profile.json
     fields:
       - { name: name, label: Your name, type: string, required: true }
@@ -28,17 +29,19 @@ content:
   - name: contact
     label: Contact and photo
     type: file
+    operations: { delete: false }
     path: data/contact.json
     fields:
-      - { name: email, label: Email, type: string, required: true }
-      - { name: linkedin, label: LinkedIn address, type: string, required: true, description: "Starts with https://" }
-      - { name: github, label: GitHub address, type: string, required: true, description: "Starts with https://" }
-      - { name: photo, label: Photo, type: image, required: true, description: "JPG or PNG, up to 2 MB. Almost square works best." }
+      - { name: email, label: Email, type: string, required: true, pattern: { regex: '^[^\s@"<>:]+@[^\s@"<>]+\.[^\s@"<>]+$', message: Use an address like name@example.com } }
+      - { name: linkedin, label: LinkedIn address, type: string, required: true, pattern: { regex: '^https://[^\s"<>]+$', message: "Start with https://" } }
+      - { name: github, label: GitHub address, type: string, required: true, pattern: { regex: '^https://[^\s"<>]+$', message: "Start with https://" } }
+      - { name: photo, label: Photo, type: image, required: true, description: "JPG or PNG, up to 2 MB. Almost square works best. Remove the location from phone photos first." }
       - { name: photo_text, label: Photo description, type: string, required: true, description: Read aloud to people who cannot see the photo }
 
   - name: skills
     label: Skills
     type: file
+    operations: { delete: false }
     path: data/skills.json
     list: true
     fields:
@@ -48,6 +51,7 @@ content:
   - name: experience
     label: Experience
     type: file
+    operations: { delete: false }
     path: data/experience.json
     list: true
     fields:
@@ -59,6 +63,7 @@ content:
   - name: education
     label: Education
     type: file
+    operations: { delete: false }
     path: data/education.json
     list: true
     fields:
@@ -69,6 +74,7 @@ content:
   - name: main-projects
     label: Main projects
     type: file
+    operations: { delete: false }
     path: data/main-projects.json
     list: true
     fields:
@@ -81,7 +87,7 @@ content:
       - name: page
         label: Project page
         type: reference
-        description: Leave empty if the project has no page of its own
+        description: Leave empty if the project has no page of its own. Clear this before you delete the page.
         options:
           collection: project-pages
           value: "{basename}"
@@ -111,13 +117,16 @@ content:
     type: collection
     path: data/project-pages
     format: json
-    filename: "{primary}.json"
+    filename:
+      template: "{primary}.json"
+      field: create
+    operations: { rename: false }
     subfolders: false
     view:
       primary: title
       fields: [title]
     fields:
-      - { name: title, label: Name, type: string, required: true }
+      - { name: title, label: Name, type: string, required: true, description: "For a new page, the file name must use only a-z, 0-9 and -, for example: my-project.json" }
       - { name: lead, label: Introduction, type: text, required: true }
       - { name: description, label: Description for Google and link previews, type: text, required: true }
       - name: facts
@@ -128,7 +137,7 @@ content:
         fields:
           - { name: label, label: Label, type: string, required: true }
           - { name: text, label: Text, type: string, required: true }
-      - { name: screenshot, label: Screenshot, type: image, description: "JPG or PNG, up to 2 MB. Use demo data, not real personal data." }
+      - { name: screenshot, label: Screenshot, type: image, description: "JPG or PNG, up to 2 MB. Use demo data, not real personal data. Remove the location from phone photos first." }
       - { name: screenshot_text, label: Screenshot description, type: string }
       - { name: how_it_is_built, label: How it is built, type: text, list: true, required: true }
       - name: decisions
@@ -143,6 +152,7 @@ content:
   - name: more-projects
     label: More projects
     type: file
+    operations: { delete: false }
     path: data/more-projects.json
     list: true
     fields:
@@ -154,6 +164,7 @@ content:
   - name: design
     label: Design
     type: file
+    operations: { delete: false }
     path: data/design.json
     fields:
       - name: colour
@@ -195,6 +206,7 @@ content:
   - name: texts
     label: Headings and buttons
     type: file
+    operations: { delete: false }
     path: data/texts.json
     fields:
       - name: menu
@@ -248,7 +260,7 @@ content:
         collapsible: { collapsed: true }
         fields:
           - { name: name, label: Name, type: string, required: true }
-          - { name: email, label: Email, type: string, required: true }
+          - { name: email, label: Email, type: string, hidden: true }
           - { name: subject, label: Subject, type: string, required: true }
           - { name: message, label: Message, type: string, required: true }
           - { name: button, label: Button, type: string, required: true }
