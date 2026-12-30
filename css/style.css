@@ -184,11 +184,11 @@ main:focus {
 }
 
 .nav a:hover,
-.nav a[aria-current="true"] {
+.nav a[aria-current] {
   color: var(--accent);
 }
 
-.nav a[aria-current="true"] {
+.nav a[aria-current] {
   box-shadow: inset 0 -2px var(--accent);
 }
 
@@ -406,6 +406,10 @@ html:not(.js) .print-button {
   background: var(--surface);
 }
 
+.project.no-diagram {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .project-main {
   padding: 2rem;
 }
@@ -448,6 +452,10 @@ html:not(.js) .print-button {
   display: none;
   margin-top: 1rem;
   font-weight: 500;
+}
+
+.no-diagram .tech {
+  display: block;
 }
 
 .case-head {
@@ -629,6 +637,10 @@ html:not(.js) .print-button {
 
 .entries li > .muted {
   text-align: right;
+}
+
+.entries .entry-note {
+  margin-top: 0.4rem;
 }
 
 .entries h4 {
@@ -966,7 +978,7 @@ html:not(.js) .print-button {
     padding-block: 0.75rem;
   }
 
-  .js .nav a[aria-current="true"] {
+  .js .nav a[aria-current] {
     box-shadow: none;
     font-weight: 700;
   }

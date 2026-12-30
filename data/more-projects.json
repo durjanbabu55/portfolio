@@ -1,0 +1,5 @@
+[
+  { "title": "Orphanage Management System", "kind": "Web", "summary": "A web application for managing an orphanage and its records.", "tools": "HTML, CSS, JavaScript, PHP, MySQL" },
+  { "title": "Online Doctor Appointment and Live Chat", "kind": "Android", "summary": "An app where patients book doctor appointments and chat live.", "tools": "Java, Android Studio, Firebase" },
+  { "title": "Stock Market Price Prediction", "kind": "B.Sc. thesis", "summary": "A study of how a neural network can be used to predict stock market prices.", "tools": "" }
+]
