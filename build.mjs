@@ -9,7 +9,8 @@ const CORNERS = { square: [0, 0, 0], "slightly rounded": [8, 6, 7], round: [16, 
 const SITE_URL = "https://durjanbabu55.github.io/portfolio/";
 
 const problems = [];
-const clean = (value) => (typeof value === "string" ? value.trim().replace(/\s+/g, " ") : "");
+const clean = (value) =>
+  typeof value === "string" || typeof value === "number" ? String(value).trim().replace(/\s+/g, " ") : "";
 const html = (value) =>
   clean(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const rich = (value) => html(value).replace(/[\u0980-\u09FF]+(?:\s+[\u0980-\u09FF]+)*/g, '<span lang="bn">$&</span>');
@@ -17,7 +18,9 @@ const when = (condition, text) => (condition ? text : "");
 
 function load(name) {
   try {
-    return JSON.parse(readFileSync(join(root, "data", name + ".json"), "utf8"));
+    const content = JSON.parse(readFileSync(join(root, "data", name + ".json"), "utf8"));
+    if (content === null) throw new Error("the file has no content");
+    return content;
   } catch (error) {
     problems.push(`data/${name}.json: ${error.message}`);
     return null;
@@ -183,7 +186,8 @@ function readColour(name, background, advice) {
 const colour = readColour("colour", "#f3f5f8", "darker");
 const colourDark = readColour("colour_dark", "#1c2634", "lighter");
 
-const projectPages = readdirSync(join(root, "data", "project-pages"))
+const pagesFolder = join(root, "data", "project-pages");
+const projectPages = (existsSync(pagesFolder) ? readdirSync(pagesFolder) : [])
   .filter((file) => file.endsWith(".json"))
   .map((file) => {
     const slug = file.slice(0, -5);
@@ -424,7 +428,7 @@ output.set("resume.html", render("resume.html", pages["resume.html"]));
 output.set("404.html", render("404.html", {}));
 output.set("favicon.svg", render("favicon.svg", {}));
 
-const linkedPages = mainProjects.map((project) => clean(project.page)).filter(Boolean);
+const linkedPages = [...new Set(mainProjects.map((project) => clean(project.page)).filter(Boolean))];
 const orderedPages = [
   ...linkedPages.map((slug) => projectPages.find((page) => page.slug === slug)),
   ...projectPages.filter((page) => !linkedPages.includes(page.slug)),
