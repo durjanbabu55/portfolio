@@ -141,9 +141,10 @@
     return { name: errors.name, email, subject: errors.subject, message: errors.message };
   }
 
-  function showStatus(text, failed = false) {
+  function showStatus(text, result) {
     formStatus.textContent = text;
-    formStatus.classList.toggle("failed", failed);
+    formStatus.classList.toggle("failed", result === "failed");
+    formStatus.classList.toggle("sent", result === "sent");
   }
 
   function copyLongMessage(text) {
@@ -182,9 +183,9 @@
       });
       if (!response.ok) throw new Error("Contact request failed: " + response.status);
       form.reset();
-      showStatus(messages.sent);
+      showStatus(messages.sent, "sent");
     } catch {
-      showStatus(messages.failed, true);
+      showStatus(messages.failed, "failed");
     } finally {
       sendButton.removeAttribute("aria-disabled");
       sendButton.textContent = sendText;

@@ -9,6 +9,7 @@ const RESUME_SECTIONS = ["summary", "experience", "projects", "skills", "educati
 const MESSAGES = ["name", "email", "subject", "message", "sending", "sent", "failed", "email_app", "long", "long_copied", "copied", "copied_spoken", "not_copied", "not_copied_spoken"];
 const CORNERS = { square: [0, 0, 0], "slightly rounded": [8, 6, 7], round: [16, 12, 15] };
 const SITE_URL = "https://durjanbabu55.github.io/portfolio/";
+const BASE = new URL(SITE_URL).pathname;
 
 const problems = [];
 const clean = (value) =>
@@ -275,7 +276,8 @@ ${points.map((point) => `                <li>${html(point)}</li>\n`).join("")}  
             <div class="project-main">
               <h3>${html(project.title)}${when(project.in_progress === true, ` <span class="state">${siteText("home.in_progress")}</span>`)}</h3>
               <p>${html(project.summary)}</p>
-${when(points.length, list)}${when(page || !build, `              <p class="tech">${html(project.tools)}</p>\n`)}${when(page, `              <a class="button case-link" href="projects/${page}.html">${html(linkText)}</a>\n`)}            </div>
+${when(points.length, list)}              <p class="tech">${html(project.tools)}</p>
+${when(page, `              <a class="button case-link" href="projects/${page}.html">${html(linkText)}</a>\n`)}            </div>
 ${build}          </article>
 `;
 }
@@ -374,6 +376,12 @@ function navigation(home, resume, current) {
     .join("");
 }
 
+const footerLinks = (resume) => `        <li><a href="mailto:${email}">${siteText("buttons.email")}</a></li>
+        <li><a href="${html(contact.linkedin)}" ${newTab}>${siteText("buttons.linkedin")}${newTabNote}</a></li>
+        <li><a href="${html(contact.github)}" ${newTab}>${siteText("buttons.github")}${newTabNote}</a></li>
+        <li><a href="${resume}">${siteText("buttons.resume")}</a></li>
+`;
+
 const button = (href, text, first) => `            <a class="button${when(first, " primary")}" href="${href}">${text}</a>\n`;
 const heroButtons = [
   sections.includes("projects") && ["#projects", siteText("buttons.projects")],
@@ -386,6 +394,7 @@ const portrait = `          <img src="${photo.path}" width="${photo.width}" heig
 const pages = {
   "index.html": {
     nav: navigation("", "resume.html"),
+    footer_links: footerLinks("resume.html"),
     roles: roles.map((role) => `<span>${role}</span>`).join(' <span aria-hidden="true">|</span> '),
     hero_buttons: heroButtons.map(([href, text], index) => button(href, text, index === 0)).join(""),
     person: `  <script type="application/ld+json">\n${personJson}\n  </script>\n`,
@@ -423,6 +432,7 @@ ${moreProjects.map(moreProject).join("")}        </ul>
   },
   "resume.html": {
     nav: navigation("index.html", "resume.html", "resume"),
+    footer_links: footerLinks("resume.html"),
     role: `<span class="role-title">${roles[0]}</span>${when(roles.length > 1, ` <span class="role-stack">${roles.slice(1).join(", ")}</span>`)}`,
     photo: portrait,
     pdf_name: `${html(clean(profile.name).replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, ""))}-Resume.pdf`,
@@ -435,6 +445,12 @@ ${moreProjects.map(moreProject).join("")}        </ul>
     experience: experience.map(resumeEntry).join(""),
     education: education.map(resumeEntry).join(""),
     activities: `        <p>${html(profile.activities)}</p>\n`,
+  },
+  "404.html": {
+    base: BASE,
+    nav: navigation(BASE, `${BASE}resume.html`),
+    footer_links: footerLinks(`${BASE}resume.html`),
+    projects_button: when(sections.includes("projects"), `      <a class="button" href="${BASE}#projects">${siteText("buttons.projects")}</a>\n`),
   },
 };
 
@@ -464,7 +480,7 @@ function orderSections(page, order) {
 const output = new Map();
 output.set("index.html", orderSections(render("home.html", pages["index.html"]), sections));
 output.set("resume.html", orderSections(render("resume.html", pages["resume.html"]), resumeSections));
-output.set("404.html", render("404.html", {}));
+output.set("404.html", render("404.html", pages["404.html"]));
 output.set("favicon.svg", render("favicon.svg", {}));
 
 const linkedPages = [...new Set(mainProjects.map((project) => clean(project.page)).filter(Boolean))];
@@ -483,6 +499,7 @@ function projectPage(page, index) {
   const imageText = clean(page.screenshot_text) || `Screenshot of ${clean(page.title)}`;
   const values = {
     nav: navigation("../index.html", "../resume.html", "projects"),
+    footer_links: footerLinks("../resume.html"),
     all_projects: sections.includes("projects") ? "../index.html#projects" : "../index.html",
     contact_link: sections.includes("contact") ? "../index.html#contact" : `mailto:${email}`,
     slug: page.slug,
