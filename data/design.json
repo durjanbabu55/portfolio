@@ -4,9 +4,9 @@
   "corners": "slightly rounded",
   "sections": [
     "about",
+    "experience",
     "projects",
     "skills",
-    "experience",
     "contact"
   ],
   "resume_sections": [

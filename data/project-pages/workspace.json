@@ -41,7 +41,7 @@
     },
     {
       "title": "Private items",
-      "text": "A vault encrypts private items in the browser with AES-256-GCM. The server never receives the passphrase, so a forgotten one cannot be reset."
+      "text": "A vault encrypts private items in the browser with AES-256-GCM, using a key made from the passphrase with PBKDF2. The server never receives the passphrase, so a forgotten one cannot be reset."
     },
     {
       "title": "Bangla typing",
