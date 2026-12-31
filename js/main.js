@@ -120,13 +120,9 @@
   const { endpoint, email: ownerEmail } = form.dataset;
   const MAX_MAILTO_LENGTH = 1800;
 
-  if (endpoint) {
-    sendButton.textContent = "Send message";
-    form.querySelector(".form-note").textContent =
-      "Your details are used only to reply to your message.";
-  } else {
-    emailField.hidden = true;
-  }
+  const sendText = sendButton.textContent;
+
+  emailField.hidden = !endpoint;
 
   function findErrors(message) {
     const errors = {
@@ -187,7 +183,7 @@
       showStatus("The message was not sent. Try again, or write to " + ownerEmail + ".", true);
     } finally {
       sendButton.disabled = false;
-      sendButton.textContent = "Send message";
+      sendButton.textContent = sendText;
     }
   }
 
