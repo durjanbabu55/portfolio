@@ -277,14 +277,22 @@ ${when(clean(item.description), `                  <p class="entry-note">${html(
 ${when(clean(item.period), `                <p class="muted">${html(item.period)}</p>\n`)}              </li>
 `;
 
-const resumeEntry = (item) =>
-  `          <li><div><h3>${html(item.title)}</h3><p>${html(item.organisation)}</p>${when(clean(item.description), `<p>${html(item.description)}</p>`)}</div>${when(clean(item.period), `<p class="muted">${html(item.period)}</p>`)}</li>\n`;
+const resumeEntry = (item) => `            <li class="resume-entry">
+              <h3>${html(item.title)}</h3>
+              <p>${html(item.organisation)}</p>
+${when(clean(item.period), `              <p class="entry-date">${html(item.period)}</p>\n`)}${when(clean(item.description), `              <p class="entry-detail">${html(item.description)}</p>\n`)}            </li>
+`;
 
 function resumeProject(project) {
   const page = clean(project.page);
-  const title = html(project.title) + when(project.in_progress === true, ` (${siteText("home.in_progress").toLowerCase()})`);
-  const heading = page ? `<a href="projects/${page}.html">${title}</a>` : title;
-  return `          <li><h3>${heading}</h3><p>${html(project.resume_summary)}</p><p class="muted">${html(project.tools)}</p></li>\n`;
+  const title = page ? `<a href="projects/${page}.html">${html(project.title)}</a>` : html(project.title);
+  const state = when(project.in_progress === true, ` <span class="state">(${siteText("home.in_progress").toLowerCase()})</span>`);
+  return `            <li class="resume-project">
+              <h3>${title}${state}</h3>
+              <p>${html(project.resume_summary)}</p>
+              <p class="project-tools">${html(project.tools)}</p>
+            </li>
+`;
 }
 
 const skillRows = skills
@@ -393,6 +401,7 @@ ${moreProjects.map(moreProject).join("")}        </ul>
   },
   "resume.html": {
     nav: navigation("index.html", "resume.html", "resume"),
+    role: `<span class="role-title">${roles[0]}</span>${when(roles.length > 1, ` <span class="role-stack">${roles.slice(1).join(", ")}</span>`)}`,
     contact: `        <li>${html(profile.location)}</li>
         <li><a href="mailto:${email}">${email}</a></li>
         <li><a href="${html(contact.linkedin)}">${shortUrl(contact.linkedin)}</a></li>
