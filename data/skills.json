@@ -12,7 +12,9 @@
     "items": [
       "ASP.NET Core",
       "REST APIs",
-      "Entity Framework Core"
+      "Entity Framework Core",
+      "ASP.NET Core Identity",
+      "JWT"
     ]
   },
   {
@@ -39,6 +41,8 @@
     "items": [
       "Git",
       "GitHub",
+      "GitHub Actions",
+      "Docker",
       "Visual Studio",
       "xUnit",
       "Vitest",

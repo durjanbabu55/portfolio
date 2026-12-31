@@ -19,10 +19,15 @@
   "screenshot": "",
   "screenshot_text": "",
   "how_it_is_built": [
-    "The server is split into domain, application and infrastructure projects. Business rules do not depend on the database or the web framework, and architecture tests fail if that changes.",
-    "The web and mobile apps share one API client and the same form logic. A separate worker service delivers reminders."
+    "The server is split into domain, application and infrastructure projects. Business rules do not depend on the database or the web framework, and architecture tests written with NetArchTest fail if that changes.",
+    "The web and mobile apps share one API client and the same form logic. A separate worker service delivers reminders.",
+    "GitHub Actions runs the tests against a real PostgreSQL database on every push to the main branch. Docker Compose starts the API, worker, web app and database together."
   ],
   "decisions": [
+    {
+      "title": "Sign-in",
+      "text": "Accounts use ASP.NET Core Identity. The API accepts a JWT that lasts 10 minutes, and a refresh token that changes each time it is used. If an old refresh token is used again later, that session is closed."
+    },
     {
       "title": "Reminders that fail",
       "text": "A failed reminder is tried five times over about 15 minutes, then marked as failed. During quiet hours it still appears in the app on time, and the email waits until the period ends."
