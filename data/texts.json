@@ -24,7 +24,7 @@
     "looking_for": "Looking for",
     "about": "About",
     "projects": "Projects",
-    "projects_note": "The source code for the main projects is private, so I describe here how each one is built.",
+    "projects_note": "The main projects are my own work. Their source code is private, so I describe here how each one is built.",
     "in_progress": "In progress",
     "how_it_is_built": "How it is built",
     "more_projects": "More projects",
@@ -57,7 +57,7 @@
     "print": "Print or save as PDF",
     "summary": "Summary",
     "skills": "Skills",
-    "projects": "Projects",
+    "projects": "Personal projects",
     "experience": "Experience",
     "education": "Education",
     "activities": "Activities"
