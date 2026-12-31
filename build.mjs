@@ -304,7 +304,7 @@ ${when(clean(item.period), `              <p class="entry-date">${html(item.peri
 
 function resumeProject(project) {
   const page = clean(project.page);
-  const title = page ? `<a href="projects/${page}.html">${html(project.title)}</a>` : html(project.title);
+  const title = page ? `<a href="${SITE_URL}projects/${page}.html">${html(project.title)}</a>` : html(project.title);
   const state = when(project.in_progress === true, ` <span class="state">(${siteText("home.in_progress").toLowerCase()})</span>`);
   return `            <li class="resume-project">
               <h3>${title}${state}</h3>
