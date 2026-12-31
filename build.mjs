@@ -406,9 +406,6 @@ ${moreProjects.map(moreProject).join("")}        </ul>
     role: `<span class="role-title">${roles[0]}</span>${when(roles.length > 1, ` <span class="role-stack">${roles.slice(1).join(", ")}</span>`)}`,
     photo: portrait,
     contact: `            <li class="resume-email"><a href="mailto:${email}">${email}</a></li>
-            <li>${html(profile.location)}</li>
-`,
-    links: `            <li><a href="${html(contact.linkedin)}">${shortUrl(contact.linkedin)}</a></li>
             <li><a href="${html(contact.github)}">${shortUrl(contact.github)}</a></li>
 `,
     summary: `        <p>${html(profile.resume_summary)}</p>\n`,
