@@ -144,6 +144,11 @@ function loadImage(value, place) {
   return { path, ...size };
 }
 
+const formAddress = clean(contact.form_address);
+if (formAddress && !/^https:\/\/formspree\.io\/f\/[A-Za-z0-9]+$/.test(formAddress)) {
+  problems.push('data/contact.json: "form_address" must look like https://formspree.io/f/abcdwxyz');
+}
+
 const photo = loadImage(contact.photo, "data/contact.json, photo");
 
 const design = load("design") ?? {};
@@ -363,7 +368,9 @@ const pages = {
             <li>${icons.linkedin}<div><span class="muted">${siteText("buttons.linkedin")}</span><a href="${html(contact.linkedin)}" ${newTab}>${shortUrl(contact.linkedin)}${newTabNote}</a></div></li>
             <li>${icons.github}<div><span class="muted">${siteText("buttons.github")}</span><a href="${html(contact.github)}" ${newTab}>${shortUrl(contact.github)}${newTabNote}</a></div></li>
 `,
-    form: `        <form class="contact-form" data-endpoint="" data-email="${email}" novalidate>\n`,
+    form_button: siteText(formAddress ? "contact_form.send_button" : "contact_form.button"),
+    form_note: siteText(formAddress ? "contact_form.send_note" : "contact_form.note"),
+    form: `        <form class="contact-form" data-endpoint="${html(formAddress)}" data-email="${email}" novalidate>\n`,
     headline: `          <p class="lead">${html(profile.headline)}</p>\n`,
     facts: `          <div><dt>${siteText("home.location")}</dt><dd>${html(profile.location)}</dd></div>
           <div><dt>${siteText("home.degree")}</dt><dd>${html(profile.degree)}</dd></div>

@@ -8,7 +8,7 @@ Live site: https://durjanbabu55.github.io/portfolio/
 
 - Works on phones, tablets and desktops
 - Light and dark themes, following the device setting until the visitor chooses one
-- Contact form that opens the visitor's email app with the message filled in
+- Contact form that sends messages through Formspree, or opens the visitor's email app when no form address is set
 - Keyboard navigation and labels for screen readers
 
 ## Built with

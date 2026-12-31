@@ -35,6 +35,7 @@ content:
       - { name: email, label: Email, type: string, required: true, pattern: { regex: '^[^\s@"<>:]+@[^\s@"<>]+\.[^\s@"<>]+$', message: Use an address like name@example.com } }
       - { name: linkedin, label: LinkedIn address, type: string, required: true, pattern: { regex: '^https://[^\s"<>]+$', message: "Start with https://" } }
       - { name: github, label: GitHub address, type: string, required: true, pattern: { regex: '^https://[^\s"<>]+$', message: "Start with https://" } }
+      - { name: form_address, label: Contact form address, type: string, description: "From Formspree, for example: https://formspree.io/f/abcdwxyz. Leave empty to open the visitor's email app instead.", pattern: { regex: '^(https://formspree\.io/f/[A-Za-z0-9]+)?$', message: "Use an address like https://formspree.io/f/abcdwxyz" } }
       - { name: photo, label: Photo, type: image, required: true, description: "JPG or PNG, up to 2 MB. Almost square works best. Remove the location from phone photos first." }
       - { name: photo_text, label: Photo description, type: string, required: true, description: Read aloud to people who cannot see the photo }
 
@@ -260,11 +261,13 @@ content:
         collapsible: { collapsed: true }
         fields:
           - { name: name, label: Name, type: string, required: true }
-          - { name: email, label: Email, type: string, hidden: true }
+          - { name: email, label: Email, type: string, required: true }
           - { name: subject, label: Subject, type: string, required: true }
           - { name: message, label: Message, type: string, required: true }
-          - { name: button, label: Button, type: string, required: true }
-          - { name: note, label: Note, type: text, required: true }
+          - { name: button, label: "Button without a form address", type: string, required: true }
+          - { name: note, label: "Note without a form address", type: text, required: true }
+          - { name: send_button, label: Button, type: string, required: true }
+          - { name: send_note, label: Note, type: text, required: true }
       - name: project_page
         label: Project pages
         type: object
