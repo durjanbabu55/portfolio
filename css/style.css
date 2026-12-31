@@ -219,8 +219,7 @@ main:focus {
 [aria-expanded="true"] .icon-open,
 html:not(.js) .theme-toggle,
 html:not(.js) .contact-form,
-html:not(.js) .copy-button,
-html:not(.js) .print-button {
+html:not(.js) .copy-button {
   display: none;
 }
 

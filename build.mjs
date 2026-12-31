@@ -405,6 +405,7 @@ ${moreProjects.map(moreProject).join("")}        </ul>
     nav: navigation("index.html", "resume.html", "resume"),
     role: `<span class="role-title">${roles[0]}</span>${when(roles.length > 1, ` <span class="role-stack">${roles.slice(1).join(", ")}</span>`)}`,
     photo: portrait,
+    pdf_name: `${html(clean(profile.name).replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, ""))}-Resume.pdf`,
     contact: `            <li class="resume-email"><a href="mailto:${email}">${email}</a></li>
             <li><a href="${html(contact.github)}">${shortUrl(contact.github)}</a></li>
 `,

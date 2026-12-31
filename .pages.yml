@@ -284,7 +284,7 @@ content:
         type: object
         collapsible: { collapsed: true }
         fields:
-          - { name: print, label: Print, type: string, required: true }
+          - { name: download, label: Download button, type: string, required: true }
           - { name: summary, label: Summary, type: string, required: true }
           - { name: skills, label: Skills, type: string, required: true }
           - { name: projects, label: Projects, type: string, required: true }
