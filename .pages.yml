@@ -35,6 +35,16 @@ content:
       - { name: email, label: Email, type: string, required: true, pattern: { regex: '^[^\s@"<>:]+@[^\s@"<>]+\.[^\s@"<>]+$', message: Use an address like name@example.com } }
       - { name: linkedin, label: LinkedIn address, type: string, required: true, pattern: { regex: '^https://[^\s"<>]+$', message: "Start with https://" } }
       - { name: github, label: GitHub address, type: string, required: true, pattern: { regex: '^https://[^\s"<>]+$', message: "Start with https://" } }
+      - name: links
+        label: More links
+        type: object
+        description: "Shown after GitHub on the home page and in the contact section. Everyone can see them, so a WhatsApp link makes your phone number public."
+        list:
+          collapsible:
+            summary: "{fields.label}"
+        fields:
+          - { name: label, label: Name, type: string, required: true, description: "For example: Facebook" }
+          - { name: address, label: Address, type: string, required: true, description: "For example: https://www.facebook.com/yourname", pattern: { regex: '^https://[^\s"<>]+$', message: "Start with https://" } }
       - { name: form_address, label: Contact form address, type: string, description: "From Formspree, for example: https://formspree.io/f/abcdwxyz. Leave empty to open the visitor's email app instead.", pattern: { regex: '^(https://formspree\.io/f/[A-Za-z0-9]+)?$', message: "Use an address like https://formspree.io/f/abcdwxyz" } }
       - { name: photo, label: Photo, type: image, required: true, description: "JPG or PNG, up to 2 MB. Almost square works best. Remove the location from phone photos first." }
       - { name: photo_text, label: Photo description, type: string, required: true, description: Read aloud to people who cannot see the photo }
@@ -201,6 +211,20 @@ content:
             - { value: skills, label: Skills }
             - { value: experience, label: Experience and education }
             - { value: contact, label: Contact }
+      - name: resume_sections
+        label: Résumé sections
+        type: select
+        list: true
+        required: true
+        description: Move a section to change the order. Remove a section to hide it. The PDF changes too.
+        options:
+          values:
+            - { value: summary, label: Summary }
+            - { value: experience, label: Experience }
+            - { value: projects, label: Projects }
+            - { value: skills, label: Skills }
+            - { value: education, label: Education }
+            - { value: activities, label: Activities }
       - { name: share_image, label: Link preview image, type: image, required: true, description: "Shown when the link is shared. 1200 by 630 pixels works best. Your name and title are part of the current picture." }
       - { name: share_text, label: Link preview image description, type: string, required: true }
 
@@ -268,6 +292,25 @@ content:
           - { name: note, label: "Note without a form address", type: text, required: true }
           - { name: send_button, label: Button, type: string, required: true }
           - { name: send_note, label: Note, type: text, required: true }
+      - name: messages
+        label: Contact form messages
+        type: object
+        collapsible: { collapsed: true }
+        fields:
+          - { name: name, label: "Name is empty", type: string, required: true }
+          - { name: email, label: "Email is wrong", type: string, required: true }
+          - { name: subject, label: "Subject is empty", type: string, required: true }
+          - { name: message, label: "Message is too short", type: string, required: true, description: "The shortest message allowed is 10 characters" }
+          - { name: sending, label: "Button while sending", type: string, required: true }
+          - { name: sent, label: "Message sent", type: string, required: true }
+          - { name: failed, label: "Message not sent", type: text, required: true, description: "{email} is replaced with your email address" }
+          - { name: email_app, label: "Email app opened", type: text, required: true, description: "Used only without a form address. {email} is replaced with your email address" }
+          - { name: long, label: "Message too long for the email app", type: text, required: true, description: "Used only without a form address" }
+          - { name: long_copied, label: "Long message copied", type: text, required: true, description: "Used only without a form address" }
+          - { name: copied, label: "Copy button after copying", type: string, required: true }
+          - { name: copied_spoken, label: "Read aloud after copying", type: string, required: true }
+          - { name: not_copied, label: "Copy button when copying fails", type: string, required: true }
+          - { name: not_copied_spoken, label: "Read aloud when copying fails", type: string, required: true }
       - name: project_page
         label: Project pages
         type: object

@@ -5,6 +5,8 @@ import { fileURLToPath } from "node:url";
 const root = dirname(fileURLToPath(import.meta.url));
 const SITE_FOLDERS = ["css", "fonts", "images", "js"];
 const SECTIONS = ["about", "projects", "skills", "experience", "contact"];
+const RESUME_SECTIONS = ["summary", "experience", "projects", "skills", "education", "activities"];
+const MESSAGES = ["name", "email", "subject", "message", "sending", "sent", "failed", "email_app", "long", "long_copied", "copied", "copied_spoken", "not_copied", "not_copied_spoken"];
 const CORNERS = { square: [0, 0, 0], "slightly rounded": [8, 6, 7], round: [16, 12, 15] };
 const SITE_URL = "https://durjanbabu55.github.io/portfolio/";
 
@@ -73,11 +75,23 @@ requireText(contact, ["email", "linkedin", "github", "photo", "photo_text"], "da
 if (clean(contact.email) && !/^[^\s@"<>:]+@[^\s@"<>]+\.[^\s@"<>]+$/.test(clean(contact.email))) {
   problems.push('data/contact.json: "email" is not an email address');
 }
+const webAddress = /^https:\/\/[^\s"<>]+$/;
 for (const name of ["linkedin", "github"]) {
-  if (clean(contact[name]) && !/^https:\/\/[^\s"<>]+$/.test(clean(contact[name]))) {
+  if (clean(contact[name]) && !webAddress.test(clean(contact[name]))) {
     problems.push(`data/contact.json: "${name}" must start with https://`);
   }
 }
+const moreLinks = Array.isArray(contact.links) ? contact.links : [];
+moreLinks.forEach((link, index) => {
+  const place = `data/contact.json, link ${index + 1}`;
+  requireText(link, ["label", "address"], place);
+  if (clean(link?.address) && !webAddress.test(clean(link.address))) problems.push(`${place}: "address" must start with https://`);
+});
+
+requireText(siteTexts.messages, MESSAGES, "data/texts.json, messages");
+const messages = Object.fromEntries(
+  MESSAGES.map((key) => [key, clean(siteTexts.messages?.[key]).replaceAll("{email}", clean(contact.email))])
+);
 
 function pngSize(bytes) {
   return { width: bytes.readUInt32BE(16), height: bytes.readUInt32BE(20) };
@@ -154,12 +168,17 @@ const photo = loadImage(contact.photo, "data/contact.json, photo");
 const design = load("design") ?? {};
 requireText(design, ["colour", "colour_dark", "corners", "share_image", "share_text"], "data/design.json");
 const shareImage = loadImage(design.share_image, "data/design.json, share_image");
-const listedSections = texts(design.sections);
-if (!listedSections.length) problems.push('data/design.json: "sections" is empty');
-if (new Set(listedSections).size !== listedSections.length) problems.push('data/design.json: a section is listed twice');
-listedSections.forEach((section) => {
-  if (!SECTIONS.includes(section)) problems.push(`data/design.json: there is no section "${section}"`);
-});
+function readSections(name, allowed) {
+  const listed = texts(design[name]);
+  if (!listed.length) problems.push(`data/design.json: "${name}" is empty`);
+  if (new Set(listed).size !== listed.length) problems.push(`data/design.json: "${name}" lists a section twice`);
+  listed.forEach((section) => {
+    if (!allowed.includes(section)) problems.push(`data/design.json, ${name}: there is no section "${section}"`);
+  });
+  return listed;
+}
+const listedSections = readSections("sections", SECTIONS);
+const resumeSections = readSections("resume_sections", RESUME_SECTIONS);
 if (clean(design.corners) && !Object.hasOwn(CORNERS, clean(design.corners))) {
   problems.push(`data/design.json: "corners" must be one of: ${Object.keys(CORNERS).join(", ")}`);
 }
@@ -304,6 +323,7 @@ const icons = {
   email: icon('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.500 6 8.500-6"/>'),
   linkedin: icon('<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7.500 10.500v6M7.500 7.500v.01M11.500 16.500v-6M11.500 13c0-1.500 1-2.500 2.500-2.500s2.500 1 2.500 2.500v3.500"/>'),
   github: icon('<path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.500 5l-3 14"/>'),
+  link: icon('<path d="M10 14a4.500 4.500 0 0 0 6.400 0l3-3a4.500 4.500 0 0 0-6.400-6.400l-1 1M14 10a4.500 4.500 0 0 0-6.400 0l-3 3a4.500 4.500 0 0 0 6.400 6.400l1-1"/>'),
 };
 const email = html(contact.email);
 const newTab = 'target="_blank" rel="noopener noreferrer"';
@@ -318,7 +338,7 @@ const person = {
   image: SITE_URL + photo.path,
   jobTitle: texts(profile.roles)[0],
   address: clean(profile.location),
-  sameAs: [clean(contact.linkedin), clean(contact.github)],
+  sameAs: [clean(contact.linkedin), clean(contact.github), ...moreLinks.map((link) => clean(link.address))],
 };
 const personJson = JSON.stringify(person, null, 2).replace(/</g, "\\u003c").replace(/^/gm, "  ");
 
@@ -372,15 +392,15 @@ const pages = {
     profiles: `            <li><a href="mailto:${email}">${icons.email}${siteText("buttons.email")}</a></li>
             <li><a href="${html(contact.linkedin)}" ${newTab}>${icons.linkedin}${siteText("buttons.linkedin")}${newTabNote}</a></li>
             <li><a href="${html(contact.github)}" ${newTab}>${icons.github}${siteText("buttons.github")}${newTabNote}</a></li>
-`,
+${moreLinks.map((link) => `            <li><a href="${html(link.address)}" ${newTab}>${icons.link}${html(link.label)}${newTabNote}</a></li>\n`).join("")}`,
     photo: portrait,
     contact_list: `            <li>${icons.email}<div><span class="muted">${siteText("buttons.email")}</span><a href="mailto:${email}">${email}</a></div><button class="copy-button" type="button" data-copy="${email}" aria-label="Copy email address">${siteText("buttons.copy")}</button><span class="sr-only copy-status" role="status"></span></li>
             <li>${icons.linkedin}<div><span class="muted">${siteText("buttons.linkedin")}</span><a href="${html(contact.linkedin)}" ${newTab}>${shortUrl(contact.linkedin)}${newTabNote}</a></div></li>
             <li>${icons.github}<div><span class="muted">${siteText("buttons.github")}</span><a href="${html(contact.github)}" ${newTab}>${shortUrl(contact.github)}${newTabNote}</a></div></li>
-`,
+${moreLinks.map((link) => `            <li>${icons.link}<div><span class="muted">${html(link.label)}</span><a href="${html(link.address)}" ${newTab}>${shortUrl(link.address)}${newTabNote}</a></div></li>\n`).join("")}`,
     form_button: siteText(formAddress ? "contact_form.send_button" : "contact_form.button"),
     form_note: siteText(formAddress ? "contact_form.send_note" : "contact_form.note"),
-    form: `        <form class="contact-form" data-endpoint="${html(formAddress)}" data-email="${email}" novalidate>\n`,
+    form: `        <form class="contact-form" data-endpoint="${html(formAddress)}" data-email="${email}" data-messages="${html(JSON.stringify(messages))}" novalidate>\n`,
     headline: `          <p class="lead">${html(profile.headline)}</p>\n`,
     facts: `          <div><dt>${siteText("home.location")}</dt><dd>${html(profile.location)}</dd></div>
           <div><dt>${siteText("home.degree")}</dt><dd>${html(profile.degree)}</dd></div>
@@ -429,7 +449,7 @@ function render(file, values) {
   });
 }
 
-function orderSections(page) {
+function orderSections(page, order) {
   const parts = {};
   const pattern = /<!-- section:(\w+) -->\n([\s\S]*?)<!-- \/section:\1 -->\n/g;
   let placed = false;
@@ -437,13 +457,13 @@ function orderSections(page) {
   return page.replace(pattern, () => {
     if (placed) return "";
     placed = true;
-    return sections.map((id) => parts[id]).join("\n");
+    return order.map((id) => parts[id]).join("\n");
   });
 }
 
 const output = new Map();
-output.set("index.html", orderSections(render("home.html", pages["index.html"])));
-output.set("resume.html", render("resume.html", pages["resume.html"]));
+output.set("index.html", orderSections(render("home.html", pages["index.html"]), sections));
+output.set("resume.html", orderSections(render("resume.html", pages["resume.html"]), resumeSections));
 output.set("404.html", render("404.html", {}));
 output.set("favicon.svg", render("favicon.svg", {}));
 

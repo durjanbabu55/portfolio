@@ -92,6 +92,11 @@
 
   document.querySelector("#year").textContent = new Date().getFullYear();
 
+  const form = document.querySelector(".contact-form");
+  if (!form) return;
+
+  const messages = JSON.parse(form.dataset.messages);
+
   const copyButton = document.querySelector(".copy-button");
   if (copyButton) {
     const copyStatus = document.querySelector(".copy-status");
@@ -100,11 +105,11 @@
     copyButton.addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(copyButton.dataset.copy);
-        copyButton.textContent = "Copied";
-        copyStatus.textContent = "Email address copied";
+        copyButton.textContent = messages.copied;
+        copyStatus.textContent = messages.copied_spoken;
       } catch {
-        copyButton.textContent = "Not copied";
-        copyStatus.textContent = "The email address was not copied";
+        copyButton.textContent = messages.not_copied;
+        copyStatus.textContent = messages.not_copied_spoken;
       }
       setTimeout(() => {
         copyButton.textContent = copyText;
@@ -112,9 +117,6 @@
       }, 2500);
     });
   }
-
-  const form = document.querySelector(".contact-form");
-  if (!form) return;
 
   const sendButton = form.querySelector("button");
   const formStatus = form.querySelector(".form-status");
@@ -128,14 +130,14 @@
 
   function findErrors(message) {
     const errors = {
-      name: message.name ? "" : "Enter your name.",
-      subject: message.subject ? "" : "Enter a subject.",
-      message: message.message.length >= 10 ? "" : "Write a message of at least 10 characters.",
+      name: message.name ? "" : messages.name,
+      subject: message.subject ? "" : messages.subject,
+      message: message.message.length >= 10 ? "" : messages.message,
     };
     if (!endpoint) return errors;
     const email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(message.email)
       ? ""
-      : "Enter an email address like name@example.com.";
+      : messages.email;
     return { name: errors.name, email, subject: errors.subject, message: errors.message };
   }
 
@@ -145,10 +147,10 @@
   }
 
   function copyLongMessage(text) {
-    showStatus("Your message is long. Copy it from here and paste it into the email.");
+    showStatus(messages.long);
     if (!navigator.clipboard) return;
     navigator.clipboard.writeText(text).then(
-      () => showStatus("Your message is long, so it was copied. Paste it into the email."),
+      () => showStatus(messages.long_copied),
       () => {}
     );
   }
@@ -161,7 +163,7 @@
     const tooLong = full.length > MAX_MAILTO_LENGTH;
     link.href = tooLong ? start : full;
     if (tooLong) copyLongMessage(body);
-    else showStatus("If your email app did not open, write to " + ownerEmail + ".");
+    else showStatus(messages.email_app);
     link.hidden = true;
     form.append(link);
     link.click();
@@ -170,7 +172,7 @@
 
   async function sendToService(message) {
     sendButton.setAttribute("aria-disabled", "true");
-    sendButton.textContent = "Sending…";
+    sendButton.textContent = messages.sending;
     try {
       const response = await fetch(endpoint, {
         method: "POST",
@@ -180,9 +182,9 @@
       });
       if (!response.ok) throw new Error("Contact request failed: " + response.status);
       form.reset();
-      showStatus("Message sent. Thank you.");
+      showStatus(messages.sent);
     } catch {
-      showStatus("The message was not sent. Try again, or write to " + ownerEmail + ".", true);
+      showStatus(messages.failed, true);
     } finally {
       sendButton.removeAttribute("aria-disabled");
       sendButton.textContent = sendText;

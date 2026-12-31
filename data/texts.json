@@ -45,6 +45,22 @@
     "send_button": "Send message",
     "send_note": "Your details are used only to reply to your message."
   },
+  "messages": {
+    "name": "Enter your name.",
+    "email": "Enter an email address like name@example.com.",
+    "subject": "Enter a subject.",
+    "message": "Write a message of at least 10 characters.",
+    "sending": "Sending…",
+    "sent": "Message sent. Thank you.",
+    "failed": "The message was not sent. Try again, or write to {email}.",
+    "email_app": "If your email app did not open, write to {email}.",
+    "long": "Your message is long. Copy it from here and paste it into the email.",
+    "long_copied": "Your message is long, so it was copied. Paste it into the email.",
+    "copied": "Copied",
+    "copied_spoken": "Email address copied",
+    "not_copied": "Not copied",
+    "not_copied_spoken": "The email address was not copied"
+  },
   "project_page": {
     "all_projects": "All projects",
     "how_it_is_built": "How it is built",

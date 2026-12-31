@@ -9,6 +9,14 @@
     "experience",
     "contact"
   ],
+  "resume_sections": [
+    "summary",
+    "experience",
+    "projects",
+    "skills",
+    "education",
+    "activities"
+  ],
   "share_image": "/images/share-card.jpg",
   "share_text": "Md. Durjan Babu, Software Developer, C#, .NET, ASP.NET Core"
 }
