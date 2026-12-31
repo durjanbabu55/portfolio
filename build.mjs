@@ -273,8 +273,8 @@ const entry = (item) => `              <li>
                 <div>
                   <h4>${html(item.title)}</h4>
                   <p>${html(item.organisation)}</p>
-${when(clean(item.description), `                  <p class="entry-note">${html(item.description)}</p>\n`)}                </div>
-${when(clean(item.period), `                <p class="muted">${html(item.period)}</p>\n`)}              </li>
+                </div>
+${when(clean(item.period), `                <p class="muted">${html(item.period)}</p>\n`)}${when(clean(item.description), `                <p class="entry-note">${html(item.description)}</p>\n`)}              </li>
 `;
 
 const resumeEntry = (item) => `            <li class="resume-entry">

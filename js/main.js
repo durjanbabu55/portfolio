@@ -56,6 +56,11 @@
     if (!event.target.closest(".site-header")) setMenu(false);
   });
 
+  document.querySelector(".site-header").addEventListener("focusout", (event) => {
+    const next = event.relatedTarget;
+    if (next && !event.currentTarget.contains(next)) setMenu(false);
+  });
+
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && nav.classList.contains("open")) {
       setMenu(false);
@@ -167,7 +172,7 @@
   }
 
   async function sendToService(message) {
-    sendButton.disabled = true;
+    sendButton.setAttribute("aria-disabled", "true");
     sendButton.textContent = "Sending…";
     try {
       const response = await fetch(endpoint, {
@@ -182,7 +187,7 @@
     } catch {
       showStatus("The message was not sent. Try again, or write to " + ownerEmail + ".", true);
     } finally {
-      sendButton.disabled = false;
+      sendButton.removeAttribute("aria-disabled");
       sendButton.textContent = sendText;
     }
   }
@@ -195,7 +200,7 @@
 
   form.addEventListener("submit", (event) => {
     event.preventDefault();
-    if (sendButton.disabled) return;
+    if (sendButton.getAttribute("aria-disabled") === "true") return;
 
     const message = Object.fromEntries(
       [...new FormData(form)].map(([name, value]) => [name, value.trim()])
