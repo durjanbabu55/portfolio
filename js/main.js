@@ -7,9 +7,10 @@
 
   function updateThemeLabel() {
     const next = root.dataset.theme === "dark" ? "light" : "dark";
-    themeButton.setAttribute("aria-label", "Use " + next + " theme");
+    themeButton.setAttribute("aria-label", themeButton.dataset[next]);
+    const background = getComputedStyle(root).getPropertyValue("--bg").trim();
     document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => {
-      meta.content = next === "light" ? "#10161f" : "#ffffff";
+      meta.content = background;
     });
   }
 

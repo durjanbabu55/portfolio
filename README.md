@@ -31,7 +31,7 @@ If a required field is empty, the build stops and the published site stays as it
 
 | Path | Contents |
 | --- | --- |
-| `data/` | All text, contact details, project pages, colours, and section order of the home page and résumé |
+| `data/` | All text, contact details, project pages, own sections, colours, spacing, text size, and the order of sections, buttons and links |
 | `templates/` | HTML layout of each page |
 | `css/style.css` | Layout, colours and both themes |
 | `js/main.js` | Menu, theme switch, copy button, and contact form |

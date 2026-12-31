@@ -19,9 +19,16 @@ content:
       - { name: name, label: Your name, type: string, required: true }
       - { name: roles, label: Title under your name, type: string, list: true, required: true, description: "First your job title, then your main skills" }
       - { name: headline, label: Sentence under your title, type: string, required: true }
-      - { name: location, label: Location, type: string, required: true, description: "City first, for example: Rajshahi, Bangladesh" }
-      - { name: degree, label: Degree, type: string, required: true }
-      - { name: looking_for, label: Looking for, type: string, required: true }
+      - name: facts
+        label: Facts under your photo
+        type: object
+        description: "For example: Location, Degree, Looking for. Three or four fit best."
+        list:
+          collapsible:
+            summary: "{fields.label}"
+        fields:
+          - { name: label, label: Label, type: string, required: true }
+          - { name: text, label: Text, type: string, required: true }
       - { name: about, label: About paragraphs, type: text, list: true, required: true }
       - { name: resume_summary, label: Résumé summary, type: text, required: true }
       - { name: activities, label: Résumé activities, type: text, required: true }
@@ -172,6 +179,30 @@ content:
       - { name: summary, label: Summary, type: text, required: true }
       - { name: tools, label: Tools, type: string }
 
+  - name: own-sections
+    label: My own sections
+    type: file
+    operations: { delete: false }
+    path: data/own-sections.json
+    list: true
+    fields:
+      - { name: title, label: Section heading, type: string, required: true, description: "For example: Certificates. Shown on the home page. To move or hide these sections, open Design and change Home page sections." }
+      - { name: in_menu, label: Show in the menu, type: boolean, default: false }
+      - { name: text, label: Introduction, type: text }
+      - name: items
+        label: Items
+        type: object
+        list:
+          collapsible:
+            summary: "{fields.title}"
+        fields:
+          - { name: title, label: Title, type: string, required: true }
+          - { name: subtitle, label: Second line, type: string, description: "For example: the issuer of a certificate" }
+          - { name: period, label: Date, type: string }
+          - { name: text, label: Text, type: text }
+          - { name: link, label: Link, type: string, pattern: { regex: '^(https://[^\s"<>]+)?$', message: "Start with https://" } }
+          - { name: link_text, label: Text on the link button, type: string }
+
   - name: design
     label: Design
     type: file
@@ -192,6 +223,22 @@ content:
         description: A light colour, so that text and buttons are easy to read
         options:
           presets: ["#a3c2ee", "#8fd6cc", "#9fd8b0", "#d9b3ea", "#f0aab4", "#c5ccd6"]
+      - { name: background, label: "Background, light theme", type: color, required: true, description: "A very light colour" }
+      - { name: text, label: "Text, light theme", type: color, required: true, description: "A dark colour. If the text is hard to read, the change is not published." }
+      - { name: background_dark, label: "Background, dark theme", type: color, required: true, description: "A very dark colour" }
+      - { name: text_dark, label: "Text, dark theme", type: color, required: true, description: "A light colour. If the text is hard to read, the change is not published." }
+      - name: spacing
+        label: Space between parts of the page
+        type: select
+        required: true
+        options:
+          values: [compact, normal, roomy]
+      - name: text_size
+        label: Text size
+        type: select
+        required: true
+        options:
+          values: [small, normal, large]
       - name: corners
         label: Corners of boxes and buttons
         type: select
@@ -210,6 +257,18 @@ content:
             - { value: projects, label: Projects }
             - { value: skills, label: Skills }
             - { value: experience, label: Experience and education }
+            - { value: own, label: My own sections }
+            - { value: contact, label: Contact }
+      - name: home_buttons
+        label: Home page buttons
+        type: select
+        list: true
+        required: true
+        description: "The first button is filled. Move a button to change the order. Remove a button to hide it."
+        options:
+          values:
+            - { value: projects, label: Projects }
+            - { value: resume, label: Résumé }
             - { value: contact, label: Contact }
       - name: resume_sections
         label: Résumé sections
@@ -225,6 +284,20 @@ content:
             - { value: skills, label: Skills }
             - { value: education, label: Education }
             - { value: activities, label: Activities }
+      - name: resume_links
+        label: Links at the top of the résumé
+        type: select
+        list: true
+        required: true
+        description: Move a link to change the order. Remove a link to hide it. The PDF changes too.
+        options:
+          values:
+            - { value: email, label: Email }
+            - { value: linkedin, label: LinkedIn }
+            - { value: github, label: GitHub }
+            - { value: website, label: This website }
+      - { name: pdf_name, label: Name of the résumé PDF file, type: string, description: "Without .pdf. Leave empty to use your name.", pattern: { regex: '^[A-Za-z0-9 _-]*$', message: "Use only letters, numbers, spaces, - and _" } }
+      - { name: icon_letters, label: Letters on the browser tab icon, type: string, required: true, description: One or two letters }
       - { name: share_image, label: Link preview image, type: image, required: true, description: "Shown when the link is shared. 1200 by 630 pixels works best. Your name and title are part of the current picture." }
       - { name: share_text, label: Link preview image description, type: string, required: true }
 
@@ -264,9 +337,6 @@ content:
         type: object
         collapsible: { collapsed: true }
         fields:
-          - { name: location, label: Location, type: string, required: true }
-          - { name: degree, label: Degree, type: string, required: true }
-          - { name: looking_for, label: Looking for, type: string, required: true }
           - { name: about, label: About, type: string, required: true }
           - { name: projects, label: Projects, type: string, required: true }
           - { name: projects_note, label: Projects note, type: text, required: true }
@@ -311,6 +381,18 @@ content:
           - { name: copied_spoken, label: "Read aloud after copying", type: string, required: true }
           - { name: not_copied, label: "Copy button when copying fails", type: string, required: true }
           - { name: not_copied_spoken, label: "Read aloud when copying fails", type: string, required: true }
+      - name: spoken
+        label: Texts for screen readers
+        type: object
+        description: Read aloud to people who cannot see the page
+        collapsible: { collapsed: true }
+        fields:
+          - { name: main_menu, label: "Menu area", type: string, required: true, description: "Name of the list of links at the top" }
+          - { name: menu_button, label: "Menu button", type: string, required: true, description: "On phones" }
+          - { name: dark_theme, label: "Theme button in the light theme", type: string, required: true, description: "Pressing it turns on the dark theme" }
+          - { name: light_theme, label: "Theme button in the dark theme", type: string, required: true, description: "Pressing it turns on the light theme" }
+          - { name: new_tab, label: "Links that open a new tab", type: string, required: true, description: "Added after the link text" }
+          - { name: copy_email, label: "Copy button", type: string, required: true, description: "Beside the email address" }
       - name: project_page
         label: Project pages
         type: object

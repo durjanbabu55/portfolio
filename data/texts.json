@@ -19,9 +19,6 @@
     "copy": "Copy"
   },
   "home": {
-    "location": "Location",
-    "degree": "Degree",
-    "looking_for": "Looking for",
     "about": "About",
     "projects": "Projects",
     "projects_note": "The main projects are my own work. Their source code is private, so I describe here how each one is built.",
@@ -60,6 +57,14 @@
     "copied_spoken": "Email address copied",
     "not_copied": "Not copied",
     "not_copied_spoken": "The email address was not copied"
+  },
+  "spoken": {
+    "main_menu": "Main",
+    "menu_button": "Menu",
+    "dark_theme": "Use dark theme",
+    "light_theme": "Use light theme",
+    "new_tab": "opens in a new tab",
+    "copy_email": "Copy email address"
   },
   "project_page": {
     "all_projects": "All projects",

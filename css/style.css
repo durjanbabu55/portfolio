@@ -235,6 +235,10 @@ html:not(.js) .copy-button {
   padding-top: calc(clamp(2rem, 4.5vw, 3.25rem) * var(--space));
 }
 
+.hero:not(:has(.facts)) {
+  padding-bottom: calc(clamp(2rem, 4.5vw, 3.25rem) * var(--space));
+}
+
 .hero-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
@@ -363,7 +367,7 @@ body:has(.not-found) {
 
 .facts {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
   gap: 1rem 2.5rem;
   margin-top: calc(clamp(1.75rem, 3.5vw, 2.5rem) * var(--space));
   padding-block: calc(1.25rem * var(--space));
@@ -675,6 +679,14 @@ body:has(.not-found) {
   grid-column: 1 / -1;
 }
 
+.entries .button {
+  grid-column: 1 / -1;
+  justify-self: start;
+  min-height: 2.75rem;
+  margin-top: 0.5rem;
+}
+
+.entries h3,
 .entries h4 {
   font-size: 1.0625rem;
   line-height: 1.4;
@@ -762,7 +774,7 @@ body:has(.not-found) {
   background: var(--surface);
   color: var(--text);
   font: inherit;
-  font-size: 1rem;
+  font-size: max(16px, 1rem);
   line-height: 1.5;
 }
 
@@ -1273,7 +1285,7 @@ body:has(.not-found) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .facts > :last-child {
+  .facts > :last-child:nth-child(odd) {
     grid-column: 1 / -1;
   }
 
