@@ -65,11 +65,14 @@
           <div class="resume-photo">
 {{photo}}          </div>
         </header>
+<!-- section:summary -->
 <!-- if:summary -->
         <section>
           <h2>{{texts.resume.summary}}</h2>
 {{summary}}        </section>
 <!-- /if:summary -->
+<!-- /section:summary -->
+<!-- section:experience -->
 <!-- if:experience -->
         <section>
           <h2>{{texts.resume.experience}}</h2>
@@ -77,6 +80,8 @@
 {{experience}}          </ul>
         </section>
 <!-- /if:experience -->
+<!-- /section:experience -->
+<!-- section:projects -->
 <!-- if:main_projects -->
         <section>
           <h2>{{texts.resume.projects}}</h2>
@@ -84,6 +89,8 @@
 {{main_projects}}          </ul>
         </section>
 <!-- /if:main_projects -->
+<!-- /section:projects -->
+<!-- section:skills -->
 <!-- if:skills -->
         <section>
           <h2>{{texts.resume.skills}}</h2>
@@ -91,6 +98,8 @@
 {{skills}}          </dl>
         </section>
 <!-- /if:skills -->
+<!-- /section:skills -->
+<!-- section:education -->
 <!-- if:education -->
         <section>
           <h2>{{texts.resume.education}}</h2>
@@ -98,11 +107,14 @@
 {{education}}          </ul>
         </section>
 <!-- /if:education -->
+<!-- /section:education -->
+<!-- section:activities -->
 <!-- if:activities -->
         <section>
           <h2>{{texts.resume.activities}}</h2>
 {{activities}}        </section>
 <!-- /if:activities -->
+<!-- /section:activities -->
       </div>
     </div>
   </main>
