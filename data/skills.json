@@ -40,7 +40,9 @@
       "Git",
       "GitHub",
       "Visual Studio",
-      "xUnit"
+      "xUnit",
+      "Vitest",
+      "Playwright"
     ]
   },
   {
