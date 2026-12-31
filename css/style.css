@@ -880,7 +880,7 @@ html:not(.js) .print-button {
 .resume-head {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-rows: 1fr auto auto;
+  grid-template-rows: 1fr auto;
   align-items: end;
   column-gap: 2rem;
   padding-bottom: 1.5rem;
@@ -941,11 +941,10 @@ html:not(.js) .print-button {
   color: var(--muted);
 }
 
-.resume-contact,
-.resume-links {
+.resume-contact {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.1rem 1.75rem;
+  gap: 0.1rem 1.5rem;
   min-width: 0;
   font-size: 0.9375em;
   line-height: 1.6;
@@ -957,14 +956,7 @@ html:not(.js) .print-button {
   margin-top: 0.75rem;
 }
 
-.resume-links {
-  grid-column: 1 / -1;
-  grid-row: 3;
-  margin-top: 0.85rem;
-}
-
-.resume-contact li,
-.resume-links li {
+.resume-contact li {
   min-width: 0;
 }
 
@@ -1081,23 +1073,16 @@ html:not(.js) .print-button {
 }
 
 @media screen and (max-width: 52rem) {
-  .resume-contact,
-  .resume-links {
+  .resume-contact {
     row-gap: 0;
     margin-top: 0.4rem;
   }
 
-  .resume-links {
-    margin-top: 0;
-  }
-
-  .resume-contact li,
-  .resume-links li {
+  .resume-contact li {
     padding-block: 0.4rem;
   }
 
   .resume-contact a,
-  .resume-links a,
   .resume-project a {
     display: inline-block;
     margin-block: -0.4rem;
@@ -1131,8 +1116,7 @@ html:not(.js) .print-button {
     width: 4.5rem;
   }
 
-  .resume-contact,
-  .resume-links {
+  .resume-contact {
     grid-column: 1 / -1;
     flex-direction: column;
   }
@@ -1393,7 +1377,6 @@ html:not(.js) .print-button {
   }
 
   .resume-photo {
-    grid-row: 1 / 4;
     width: 18mm;
     border: 0.5pt solid var(--line);
     border-radius: 1.5mm;
@@ -1422,19 +1405,13 @@ html:not(.js) .print-button {
     margin-left: 1.5mm;
   }
 
-  .resume-contact,
-  .resume-links {
+  .resume-contact {
     gap: 0 5mm;
     line-height: 1.35;
   }
 
   .resume-contact {
     margin-top: 0.6mm;
-  }
-
-  .resume-links {
-    grid-column: 1;
-    margin-top: 0;
   }
 
   .sheet section {
