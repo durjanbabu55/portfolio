@@ -130,7 +130,8 @@
           <ul class="contact-list">
 {{contact_list}}          </ul>
         </div>
-{{form}}            <div class="field">
+{{form}}            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" hidden>
+            <div class="field">
               <label for="name">{{texts.contact_form.name}}</label>
               <input id="name" name="name" type="text" maxlength="100" autocomplete="name" required aria-describedby="name-error">
               <p class="error" id="name-error"></p>

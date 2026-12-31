@@ -194,7 +194,8 @@
   form.addEventListener("input", (event) => {
     const { name } = event.target;
     event.target.removeAttribute("aria-invalid");
-    form.querySelector("#" + name + "-error").textContent = "";
+    const error = form.querySelector("#" + name + "-error");
+    if (error) error.textContent = "";
   });
 
   form.addEventListener("submit", (event) => {
