@@ -92,9 +92,6 @@
 
   document.querySelector("#year").textContent = new Date().getFullYear();
 
-  const printButton = document.querySelector(".print-button");
-  if (printButton) printButton.addEventListener("click", () => window.print());
-
   const copyButton = document.querySelector(".copy-button");
   if (copyButton) {
     const copyStatus = document.querySelector(".copy-status");
