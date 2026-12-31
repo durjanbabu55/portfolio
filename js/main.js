@@ -80,7 +80,7 @@
     }
     if (atBottom) current = sections[sections.length - 1];
     navLinks.forEach((link) => {
-      if (current && link.hash === "#" + current.id) link.setAttribute("aria-current", "true");
+      if (current && decodeURIComponent(link.hash) === "#" + current.id) link.setAttribute("aria-current", "true");
       else link.removeAttribute("aria-current");
     });
   }

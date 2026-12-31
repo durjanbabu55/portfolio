@@ -430,7 +430,7 @@ const shared = {
 function navigation(home, resume, current) {
   const links = sections.flatMap((section) =>
     section === "own"
-      ? ownSections.filter((own) => own.in_menu === true).map((own) => ({ id: own.id, href: `${home}#${own.id}`, text: html(own.title) }))
+      ? ownSections.filter((own) => own.in_menu === true).map((own) => ({ id: own.id, href: `${home}#${own.id}`, text: rich(own.title) }))
       : [{ id: section, href: `${home}#${section}`, text: siteText("menu." + section) }]
   );
   const contactAt = links.findIndex((link) => link.id === "contact");
@@ -462,16 +462,16 @@ ${facts.map((fact) => `          <div><dt>${html(fact.label)}</dt><dd>${text(fac
 
 const ownItem = (item) => `              <li>
                 <div>
-                  <h3>${html(item.title)}</h3>
-${when(clean(item.subtitle), `                  <p>${html(item.subtitle)}</p>\n`)}                </div>
-${when(clean(item.period), `                <p class="muted">${html(item.period)}</p>\n`)}${when(clean(item.text), `                <p class="entry-note">${html(item.text)}</p>\n`)}${when(clean(item.link), `                <a class="button" href="${html(item.link)}" ${newTab}>${html(item.link_text) || shortUrl(item.link)}${newTabNote}</a>\n`)}              </li>
+                  <h3>${rich(item.title)}</h3>
+${when(clean(item.subtitle), `                  <p>${rich(item.subtitle)}</p>\n`)}                </div>
+${when(clean(item.period), `                <p class="muted">${rich(item.period)}</p>\n`)}${when(clean(item.text), `                <p class="entry-note">${rich(item.text)}</p>\n`)}${when(clean(item.link), `                <a class="button" href="${html(item.link)}" ${newTab}>${html(item.link_text) || shortUrl(item.link)}${newTabNote}</a>\n`)}              </li>
 `;
 
 const ownSection = (section) => `    <section class="section" id="${html(section.id)}">
       <div class="container split">
-        <h2>${html(section.title)}</h2>
+        <h2>${rich(section.title)}</h2>
         <div class="prose">
-${when(clean(section.text), `          <p>${html(section.text)}</p>\n`)}${when(section.items.length, `          <ul class="entries">
+${when(clean(section.text), `          <p>${rich(section.text)}</p>\n`)}${when(section.items.length, `          <ul class="entries">
 ${section.items.map(ownItem).join("")}          </ul>
 `)}        </div>
       </div>
