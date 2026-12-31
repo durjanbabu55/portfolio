@@ -33,7 +33,7 @@
   <link rel="preload" href="fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body class="resume-page">
   <a class="skip-link" href="#main">{{texts.menu.skip}}</a>
 
   <header class="site-header">
@@ -50,56 +50,58 @@
 
   <main id="main" class="resume" tabindex="-1">
     <div class="container">
-      <div class="resume-head">
-        <div>
-          <h1>{{name}}</h1>
-          <p class="role">{{role_line}}</p>
-        </div>
+      <div class="resume-tools">
         <button class="button primary print-button" type="button">{{texts.resume.print}}</button>
       </div>
-      <ul class="resume-contact">
-{{contact}}        <li><a href="{{site_url}}">{{site_text}}</a></li>
-      </ul>
-
-      <section>
-        <h2>{{texts.resume.summary}}</h2>
-{{summary}}      </section>
-
-<!-- if:skills -->
-      <section>
-        <h2>{{texts.resume.skills}}</h2>
-        <dl class="resume-skills">
-{{skills}}        </dl>
-      </section>
-
-<!-- /if:skills -->
-<!-- if:main_projects -->
-      <section>
-        <h2>{{texts.resume.projects}}</h2>
-        <ul class="resume-list">
-{{main_projects}}        </ul>
-      </section>
-
-<!-- /if:main_projects -->
+      <div class="sheet">
+        <header class="resume-head">
+          <div>
+            <h1>{{name}}</h1>
+            <p class="resume-role">{{role}}</p>
+          </div>
+          <ul class="resume-contact">
+{{contact}}            <li><a href="{{site_url}}">{{site_text}}</a></li>
+          </ul>
+        </header>
+<!-- if:summary -->
+        <section>
+          <h2>{{texts.resume.summary}}</h2>
+{{summary}}        </section>
+<!-- /if:summary -->
 <!-- if:experience -->
-      <section>
-        <h2>{{texts.resume.experience}}</h2>
-        <ul class="resume-list dated">
-{{experience}}        </ul>
-      </section>
-
+        <section>
+          <h2>{{texts.resume.experience}}</h2>
+          <ul class="resume-list">
+{{experience}}          </ul>
+        </section>
 <!-- /if:experience -->
+<!-- if:main_projects -->
+        <section>
+          <h2>{{texts.resume.projects}}</h2>
+          <ul class="resume-list">
+{{main_projects}}          </ul>
+        </section>
+<!-- /if:main_projects -->
+<!-- if:skills -->
+        <section>
+          <h2>{{texts.resume.skills}}</h2>
+          <dl class="resume-skills">
+{{skills}}          </dl>
+        </section>
+<!-- /if:skills -->
 <!-- if:education -->
-      <section>
-        <h2>{{texts.resume.education}}</h2>
-        <ul class="resume-list dated">
-{{education}}        </ul>
-      </section>
-
+        <section>
+          <h2>{{texts.resume.education}}</h2>
+          <ul class="resume-list">
+{{education}}          </ul>
+        </section>
 <!-- /if:education -->
-      <section>
-        <h2>{{texts.resume.activities}}</h2>
-{{activities}}      </section>
+<!-- if:activities -->
+        <section>
+          <h2>{{texts.resume.activities}}</h2>
+{{activities}}        </section>
+<!-- /if:activities -->
+      </div>
     </div>
   </main>
 
