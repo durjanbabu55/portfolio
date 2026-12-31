@@ -1176,6 +1176,17 @@ html:not(.js) .print-button {
     gap: 0.25rem;
   }
 
+  .resume-list.dated li > div {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    gap: 0 0.6rem;
+  }
+
+  .resume-list.dated h3 + p + p {
+    flex-basis: 100%;
+  }
+
   .resume-skills {
     gap: 0.1rem;
   }

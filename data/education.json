@@ -1,5 +1,17 @@
 [
-  { "title": "B.Sc. in Computer Science and Engineering", "organisation": "Dhaka University of Engineering & Technology (DUET), Gazipur", "period": "" },
-  { "title": "Diploma in Computer Technology", "organisation": "Chapainawabganj Polytechnic Institute", "period": "" },
-  { "title": "SSC, Science", "organisation": "Huzrapur Model Academy", "period": "" }
+  {
+    "title": "B.Sc. in Computer Science and Engineering",
+    "organisation": "Dhaka University of Engineering & Technology (DUET), Gazipur",
+    "period": "Nov 2024"
+  },
+  {
+    "title": "Diploma in Computer Technology",
+    "organisation": "Chapainawabganj Polytechnic Institute",
+    "period": ""
+  },
+  {
+    "title": "SSC, Science",
+    "organisation": "Huzrapur Model Academy",
+    "period": ""
+  }
 ]
