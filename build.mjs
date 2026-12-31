@@ -361,6 +361,8 @@ const heroButtons = [
   sections.includes("contact") && ["#contact", siteText("buttons.contact")],
 ].filter(Boolean);
 
+const portrait = `          <img src="${photo.path}" width="${photo.width}" height="${photo.height}" alt="${html(contact.photo_text)}">\n`;
+
 const pages = {
   "index.html": {
     nav: navigation("", "resume.html"),
@@ -371,7 +373,7 @@ const pages = {
             <li><a href="${html(contact.linkedin)}" ${newTab}>${icons.linkedin}${siteText("buttons.linkedin")}${newTabNote}</a></li>
             <li><a href="${html(contact.github)}" ${newTab}>${icons.github}${siteText("buttons.github")}${newTabNote}</a></li>
 `,
-    photo: `          <img src="${photo.path}" width="${photo.width}" height="${photo.height}" alt="${html(contact.photo_text)}">\n`,
+    photo: portrait,
     contact_list: `            <li>${icons.email}<div><span class="muted">${siteText("buttons.email")}</span><a href="mailto:${email}">${email}</a></div><button class="copy-button" type="button" data-copy="${email}" aria-label="Copy email address">${siteText("buttons.copy")}</button><span class="sr-only copy-status" role="status"></span></li>
             <li>${icons.linkedin}<div><span class="muted">${siteText("buttons.linkedin")}</span><a href="${html(contact.linkedin)}" ${newTab}>${shortUrl(contact.linkedin)}${newTabNote}</a></div></li>
             <li>${icons.github}<div><span class="muted">${siteText("buttons.github")}</span><a href="${html(contact.github)}" ${newTab}>${shortUrl(contact.github)}${newTabNote}</a></div></li>
@@ -401,6 +403,7 @@ ${moreProjects.map(moreProject).join("")}        </ul>
   },
   "resume.html": {
     nav: navigation("index.html", "resume.html", "resume"),
+    photo: portrait,
     role: `<span class="role-title">${roles[0]}</span>${when(roles.length > 1, ` <span class="role-stack">${roles.slice(1).join(", ")}</span>`)}`,
     contact: `        <li>${html(profile.location)}</li>
         <li><a href="mailto:${email}">${email}</a></li>
