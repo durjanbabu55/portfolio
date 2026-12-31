@@ -1,0 +1,56 @@
+{
+  "title": "All-in-One Workspace",
+  "description": "How All-in-One Workspace is built: live editing with Yjs and WebSocket, offline pages, Next.js and PostgreSQL.",
+  "lead": "A block-based workspace for notes, to-dos and tables that several people can edit at the same time, with Bangla typing built in.",
+  "facts": [
+    {
+      "label": "Platform",
+      "text": "Web"
+    },
+    {
+      "label": "Main tools",
+      "text": "TypeScript, Next.js, Yjs, WebSocket, PostgreSQL"
+    },
+    {
+      "label": "Tests",
+      "text": "Unit and API tests with Vitest, and browser tests with Playwright"
+    }
+  ],
+  "screenshot": "",
+  "screenshot_text": "",
+  "how_it_is_built": [
+    "An open page is a Yjs document, a format that can merge edits from several people. The browser keeps its own copy in IndexedDB.",
+    "The server merges the edits and saves the page and its blocks in one database transaction. A WebSocket passes edits and cursors to everyone else on the page."
+  ],
+  "decisions": [
+    {
+      "title": "Editing together",
+      "text": "Edits are sent in batches every 500 milliseconds, and each person sees the others’ cursors."
+    },
+    {
+      "title": "Editing offline",
+      "text": "A page that has been opened stays editable without a connection, also after a reload. The changes are sent when the connection returns."
+    },
+    {
+      "title": "Moving a block",
+      "text": "Each block has a position number. A moved block gets a number between its new neighbours, so the other blocks do not need to be saved again."
+    },
+    {
+      "title": "Tables",
+      "text": "Changes are saved one cell at a time, so two people can edit different cells of the same row."
+    },
+    {
+      "title": "Private items",
+      "text": "A vault encrypts private items in the browser with AES-256-GCM. The server never receives the passphrase, so a forgotten one cannot be reset."
+    },
+    {
+      "title": "Bangla typing",
+      "text": "Typing “ami” becomes আমি when the word is finished. Voice typing works in Bangla and English in Chrome and Edge."
+    }
+  ],
+  "limits": [
+    "It runs as one server process, because live edits are not shared between servers.",
+    "Creating or renaming a page needs a connection.",
+    "Tables have no version history."
+  ]
+}

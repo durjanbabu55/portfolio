@@ -20,6 +20,9 @@
   --diagram: #eaeff6;
   --portrait: #dbe4ef;
   --danger: #b3261e;
+  --radius: 8px;
+  --radius-small: 6px;
+  --radius-inner: 7px;
   --font: "Hanken Grotesk", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
 }
 
@@ -198,7 +201,7 @@ main:focus {
   width: 2.75rem;
   height: 2.75rem;
   border: 1px solid var(--line);
-  border-radius: 6px;
+  border-radius: var(--radius-small);
   background: transparent;
   color: var(--text);
   cursor: pointer;
@@ -276,7 +279,7 @@ html:not(.js) .print-button {
   min-height: 3rem;
   padding: 0.5rem 1.4rem;
   border: 1px solid var(--accent);
-  border-radius: 6px;
+  border-radius: var(--radius-small);
   background: transparent;
   color: var(--accent);
   font: inherit;
@@ -330,7 +333,7 @@ html:not(.js) .print-button {
 .portrait {
   overflow: hidden;
   isolation: isolate;
-  border-radius: 8px;
+  border-radius: var(--radius);
   background: var(--portrait);
 }
 
@@ -402,7 +405,7 @@ html:not(.js) .print-button {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 25rem;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--radius);
   background: var(--surface);
 }
 
@@ -482,6 +485,17 @@ html:not(.js) .print-button {
   font-weight: 500;
 }
 
+.screenshot {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 40rem;
+  margin: 1.5rem auto 2.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
 .case-built {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 27rem;
@@ -521,7 +535,7 @@ html:not(.js) .print-button {
   align-content: center;
   padding: 1.75rem;
   border-left: 1px solid var(--line);
-  border-radius: 0 7px 7px 0;
+  border-radius: 0 var(--radius-inner) var(--radius-inner) 0;
   background: var(--diagram);
 }
 
@@ -559,7 +573,7 @@ html:not(.js) .print-button {
   min-width: 0;
   padding: 0.6rem 0.75rem;
   border: 1px solid var(--line);
-  border-radius: 6px;
+  border-radius: var(--radius-small);
   background: var(--surface);
   line-height: 1.3;
   text-align: center;
@@ -697,7 +711,7 @@ html:not(.js) .print-button {
   max-width: 27rem;
   padding: 1.5rem;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--radius);
   background: var(--surface);
 }
 
@@ -717,7 +731,7 @@ html:not(.js) .print-button {
   width: 100%;
   padding: 0.55rem 0.75rem;
   border: 1px solid var(--field);
-  border-radius: 6px;
+  border-radius: var(--radius-small);
   background: var(--surface);
   color: var(--text);
   font: inherit;
@@ -787,9 +801,13 @@ html:not(.js) .print-button {
   gap: 0.5rem 2rem;
 }
 
+.case-built > :only-child {
+  grid-column: 1 / -1;
+}
+
 .case-built .build {
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--radius);
 }
 
 .copy-button {
@@ -797,7 +815,7 @@ html:not(.js) .print-button {
   margin-left: auto;
   padding: 0.25rem 0.8rem;
   border: 1px solid var(--field);
-  border-radius: 6px;
+  border-radius: var(--radius-small);
   background: transparent;
   color: var(--text);
   font: inherit;
@@ -1008,7 +1026,7 @@ html:not(.js) .print-button {
   .build {
     border-top: 1px solid var(--line);
     border-left: 0;
-    border-radius: 0 0 7px 7px;
+    border-radius: 0 0 var(--radius-inner) var(--radius-inner);
   }
 
   .project:has(.case-link) .build {
@@ -1029,6 +1047,15 @@ html:not(.js) .print-button {
 }
 
 @media (max-width: 36rem) {
+  .role span {
+    white-space: normal;
+  }
+
+  .resume-list.dated li {
+    flex-direction: column;
+    gap: 0;
+  }
+
   .actions {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));

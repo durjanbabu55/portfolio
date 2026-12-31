@@ -1,0 +1,46 @@
+{
+  "title": "Notes",
+  "description": "How Notes is built: one shared Blazor interface for .NET MAUI and the web, with SQLite and optional Google Drive copies.",
+  "lead": "A notes app for text and images, organised by date, with one shared interface for Android, iOS and the web.",
+  "facts": [
+    {
+      "label": "Platforms",
+      "text": "Android, iOS and the web"
+    },
+    {
+      "label": "Main tools",
+      "text": "C#, .NET MAUI, Blazor, EF Core, SQLite"
+    },
+    {
+      "label": "Storage",
+      "text": "SQLite, with optional copies in Google Drive"
+    }
+  ],
+  "screenshot": "",
+  "screenshot_text": "",
+  "how_it_is_built": [
+    "The screens, the models and the SQLite data layer are in one shared project. The .NET MAUI app shows those screens on a phone, and a Blazor web app shows the same ones in a browser.",
+    "The mobile app keeps its notes in a database on the device. The web app keeps them in a database on the server."
+  ],
+  "decisions": [
+    {
+      "title": "One interface for two apps",
+      "text": "Each screen is written once as a Razor component and used by both the mobile app and the web app."
+    },
+    {
+      "title": "Images",
+      "text": "Images are resized to 1600 pixels at most and stored in the database with the note."
+    },
+    {
+      "title": "Limited access to Google Drive",
+      "text": "The app asks only for permission to files it created, so it cannot see anything else in the user’s Drive."
+    },
+    {
+      "title": "Keeping copies up to date",
+      "text": "Editing a note replaces its copy in Drive. Deleting a note moves its copy to the Drive trash."
+    }
+  ],
+  "limits": [
+    "The web app has no user accounts, and one Google Drive is connected for the whole server."
+  ]
+}

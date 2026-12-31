@@ -1,0 +1,72 @@
+{
+  "menu": {
+    "about": "About",
+    "projects": "Projects",
+    "skills": "Skills",
+    "experience": "Experience",
+    "resume": "Résumé",
+    "contact": "Contact",
+    "skip": "Skip to content",
+    "top": "Back to top"
+  },
+  "buttons": {
+    "projects": "View projects",
+    "resume": "Résumé",
+    "contact": "Contact me",
+    "email": "Email",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "copy": "Copy"
+  },
+  "home": {
+    "location": "Location",
+    "degree": "Degree",
+    "looking_for": "Looking for",
+    "about": "About",
+    "projects": "Projects",
+    "projects_note": "The source code for the main projects is private, so I describe here how each one is built.",
+    "in_progress": "In progress",
+    "how_it_is_built": "How it is built",
+    "more_projects": "More projects",
+    "skills": "Skills",
+    "experience_and_education": "Experience and education",
+    "experience": "Experience",
+    "education": "Education",
+    "contact": "Contact",
+    "contact_intro": "Have a role or a project in mind? Send me a message, or use any of these."
+  },
+  "contact_form": {
+    "name": "Your name",
+    "email": "Your email",
+    "subject": "Subject",
+    "message": "Message",
+    "button": "Continue in email app",
+    "note": "This opens your email app with the message filled in. You send it from there."
+  },
+  "project_page": {
+    "all_projects": "All projects",
+    "how_it_is_built": "How it is built",
+    "decisions": "Design decisions",
+    "limits": "Current limits",
+    "question": "Questions about this project?",
+    "next": "Next project"
+  },
+  "resume": {
+    "print": "Print or save as PDF",
+    "summary": "Summary",
+    "skills": "Skills",
+    "projects": "Projects",
+    "experience": "Experience",
+    "education": "Education",
+    "activities": "Activities"
+  },
+  "not_found": {
+    "title": "Page not found",
+    "text": "This address does not match any page on the site.",
+    "link": "Go to the home page"
+  },
+  "google": {
+    "home": "Portfolio of Md. Durjan Babu, a software developer building web applications, REST APIs and cross-platform apps with C# and .NET.",
+    "resume": "Résumé of Md. Durjan Babu, a software developer working with C#, .NET and ASP.NET Core."
+  }
+}

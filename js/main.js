@@ -93,6 +93,7 @@
   const copyButton = document.querySelector(".copy-button");
   if (copyButton) {
     const copyStatus = document.querySelector(".copy-status");
+    const copyText = copyButton.textContent;
     copyButton.hidden = !navigator.clipboard;
     copyButton.addEventListener("click", async () => {
       try {
@@ -104,7 +105,7 @@
         copyStatus.textContent = "The email address was not copied";
       }
       setTimeout(() => {
-        copyButton.textContent = "Copy";
+        copyButton.textContent = copyText;
         copyStatus.textContent = "";
       }, 2500);
     });

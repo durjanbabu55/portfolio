@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Page not found | Md. Durjan Babu</title>
+  <title>{{texts.not_found.title}} | {{name}}</title>
   <link rel="icon" href="/portfolio/favicon.svg" type="image/svg+xml">
   <style>
     :root { color-scheme: light dark; }
     body { min-height: 100vh; margin: 0; display: grid; place-content: center; padding: 1.5rem; box-sizing: border-box; font: 1.0625rem/1.6 "Segoe UI", system-ui, sans-serif; background: light-dark(#ffffff, #10161f); color: light-dark(#141d2b, #e9eef5); }
-    a { color: light-dark(#1c3d6e, #a3c2ee); }
+    a { color: light-dark({{colour}}, {{colour_dark}}); }
   </style>
 </head>
 <body>
   <main>
-    <h1>Page not found</h1>
-    <p>This address does not match any page on the site.</p>
-    <p><a href="/portfolio/">Go to the home page</a></p>
+    <h1>{{texts.not_found.title}}</h1>
+    <p>{{texts.not_found.text}}</p>
+    <p><a href="/portfolio/">{{texts.not_found.link}}</a></p>
   </main>
 </body>
 </html>

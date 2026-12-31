@@ -1,0 +1,51 @@
+{
+  "title": "LifeHub",
+  "description": "How LifeHub is built: an ASP.NET Core API, a Blazor web app, a .NET MAUI mobile app and PostgreSQL.",
+  "lead": "A household organiser for tasks, calendar, reminders, notes, expenses, bills, warranties and documents.",
+  "facts": [
+    {
+      "label": "Platforms",
+      "text": "Web, Android and iOS"
+    },
+    {
+      "label": "Main tools",
+      "text": "C#, ASP.NET Core, Blazor, .NET MAUI, EF Core, PostgreSQL"
+    },
+    {
+      "label": "Tests",
+      "text": "Unit, integration, API and architecture tests with xUnit"
+    }
+  ],
+  "screenshot": "",
+  "screenshot_text": "",
+  "how_it_is_built": [
+    "The server is split into domain, application and infrastructure projects. Business rules do not depend on the database or the web framework, and architecture tests fail if that changes.",
+    "The web and mobile apps share one API client and the same form logic. A separate worker service delivers reminders."
+  ],
+  "decisions": [
+    {
+      "title": "Reminders that fail",
+      "text": "A failed reminder is tried five times over about 15 minutes, then marked as failed. During quiet hours it still appears in the app on time, and the email waits until the period ends."
+    },
+    {
+      "title": "Working without a connection",
+      "text": "The mobile app keeps an encrypted copy of recent data. Tasks can be added, edited and completed offline, and are sent when the connection returns. If a task also changed somewhere else, the user chooses which version to keep."
+    },
+    {
+      "title": "Dates at the end of a month",
+      "text": "A monthly bill due on 31 January is next due on 28 February, then on 31 March. It keeps its original day instead of moving to the 28th."
+    },
+    {
+      "title": "Imports that are safe to repeat",
+      "text": "A CSV import first shows what will be added, what already exists and what cannot be read. It never changes an existing item, and sending the same request twice adds nothing."
+    },
+    {
+      "title": "Private documents",
+      "text": "Files are stored under random names, and their content must match the file type. A download link works for five minutes."
+    }
+  ],
+  "limits": [
+    "Push notifications are planned and not built yet.",
+    "Family spaces can share tasks and events only."
+  ]
+}
