@@ -4,29 +4,53 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{texts.not_found.title}} | {{name}}</title>
-  <link rel="icon" href="/portfolio/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="{{base}}favicon.svg" type="image/svg+xml">
   <script>
     (function () {
+      const root = document.documentElement;
       let theme = null;
       try { theme = localStorage.getItem("theme"); } catch {}
       if (theme !== "dark" && theme !== "light") {
         theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
       }
-      document.documentElement.dataset.theme = theme;
+      root.dataset.theme = theme;
+      root.classList.add("js");
     })();
   </script>
-  <link rel="stylesheet" href="/portfolio/css/style.css">
+  <link rel="stylesheet" href="{{base}}css/style.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">{{texts.menu.skip}}</a>
+
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="/portfolio/">{{name}}</a>
+      <a class="brand" href="{{base}}">{{name}}</a>
+      <nav class="nav" id="nav" aria-label="{{texts.spoken.main_menu}}">
+        <ul>
+{{nav}}        </ul>
+      </nav>
+      <button class="icon-button theme-toggle" type="button" aria-label="{{texts.spoken.dark_theme}}" data-dark="{{texts.spoken.dark_theme}}" data-light="{{texts.spoken.light_theme}}"><svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg><svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg></button>
+      <button class="icon-button nav-toggle" type="button" aria-label="{{texts.spoken.menu_button}}" aria-expanded="false" aria-controls="nav"><svg class="icon icon-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
     </div>
   </header>
-  <main class="container not-found">
+
+  <main id="main" class="container not-found" tabindex="-1">
     <h1>{{texts.not_found.title}}</h1>
     <p>{{texts.not_found.text}}</p>
-    <a class="button primary" href="/portfolio/">{{texts.not_found.link}}</a>
+    <div class="actions">
+      <a class="button primary" href="{{base}}">{{texts.not_found.link}}</a>
+{{projects_button}}    </div>
   </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year">2026</span> {{name}}</p>
+      <ul class="footer-links">
+{{footer_links}}      </ul>
+      <a href="#main">{{texts.menu.top}}</a>
+    </div>
+  </footer>
+
+  <script src="{{base}}js/main.js"></script>
 </body>
 </html>

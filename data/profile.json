@@ -7,9 +7,11 @@
     "ASP.NET Core"
   ],
   "headline": "Mobile app developer at Kernel Coders Lab. I build .NET MAUI apps, web applications and REST APIs in C#.",
-  "location": "Rajshahi, Bangladesh",
-  "degree": "B.Sc. in Computer Science and Engineering, DUET",
-  "looking_for": "C# and .NET developer role",
+  "facts": [
+    { "label": "Location", "text": "Rajshahi, Bangladesh" },
+    { "label": "Degree", "text": "B.Sc. in Computer Science and Engineering, DUET" },
+    { "label": "Looking for", "text": "C# and .NET developer role" }
+  ],
   "about": [
     "I am a mobile app developer at Kernel Coders Lab in Rajshahi, where I build .NET MAUI apps and publish them to Google Play and the App Store. In my own projects I build web applications and REST APIs with ASP.NET Core, and I enjoy making practical apps that are simple to use.",
     "I have a B.Sc. in Computer Science and Engineering from Dhaka University of Engineering & Technology (DUET), Gazipur. There I was an executive member of the Robotics Club and a volunteer at CSE Fest, Techfest and ICPC DUET. I also have a background in networking."

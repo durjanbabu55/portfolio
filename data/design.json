@@ -1,12 +1,24 @@
 {
   "colour": "#1c3d6e",
   "colour_dark": "#a3c2ee",
+  "background": "#ffffff",
+  "text": "#141d2b",
+  "background_dark": "#10161f",
+  "text_dark": "#e9eef5",
+  "spacing": "normal",
+  "text_size": "normal",
   "corners": "slightly rounded",
   "sections": [
     "about",
     "experience",
     "projects",
     "skills",
+    "own",
+    "contact"
+  ],
+  "home_buttons": [
+    "projects",
+    "resume",
     "contact"
   ],
   "resume_sections": [
@@ -17,6 +29,13 @@
     "education",
     "activities"
   ],
+  "resume_links": [
+    "email",
+    "github",
+    "website"
+  ],
+  "pdf_name": "",
+  "icon_letters": "D",
   "share_image": "/images/share-card.jpg",
   "share_text": "Md. Durjan Babu, Software Developer, C#, .NET, ASP.NET Core"
 }

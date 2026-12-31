@@ -14,8 +14,8 @@
   <meta property="og:image:height" content="{{share_height}}">
   <meta property="og:image:alt" content="{{share_text}}">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#10161f" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="{{background}}" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="{{background_dark}}" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="{{site_url}}projects/{{slug}}.html">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <script>
@@ -39,12 +39,12 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="../index.html">{{name}}</a>
-      <nav class="nav" id="nav" aria-label="Main">
+      <nav class="nav" id="nav" aria-label="{{texts.spoken.main_menu}}">
         <ul>
 {{nav}}        </ul>
       </nav>
-      <button class="icon-button theme-toggle" type="button" aria-label="Use dark theme"><svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg><svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg></button>
-      <button class="icon-button nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="icon icon-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      <button class="icon-button theme-toggle" type="button" aria-label="{{texts.spoken.dark_theme}}" data-dark="{{texts.spoken.dark_theme}}" data-light="{{texts.spoken.light_theme}}"><svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg><svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg></button>
+      <button class="icon-button nav-toggle" type="button" aria-label="{{texts.spoken.menu_button}}" aria-expanded="false" aria-controls="nav"><svg class="icon icon-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
     </div>
   </header>
 
@@ -75,6 +75,8 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <p>© <span id="year">2026</span> {{name}}</p>
+      <ul class="footer-links">
+{{footer_links}}      </ul>
       <a href="#main">{{texts.menu.top}}</a>
     </div>
   </footer>

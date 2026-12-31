@@ -4,11 +4,18 @@ import { fileURLToPath } from "node:url";
 
 const root = dirname(fileURLToPath(import.meta.url));
 const SITE_FOLDERS = ["css", "fonts", "images", "js"];
-const SECTIONS = ["about", "projects", "skills", "experience", "contact"];
+const SECTIONS = ["about", "projects", "skills", "experience", "own", "contact"];
+const HOME_BUTTONS = ["projects", "resume", "contact"];
+const RESUME_LINKS = ["email", "linkedin", "github", "website"];
+const SPACING = { compact: 0.75, normal: 1, roomy: 1.35 };
+const TEXT_SIZES = { small: 94, normal: 100, large: 108 };
+const LIGHT = { background: "#ffffff", text: "#141d2b", tint: "#f3f5f8", surface: "#ffffff" };
+const DARK = { background: "#10161f", text: "#e9eef5", tint: "#161e29", surface: "#1c2634" };
 const RESUME_SECTIONS = ["summary", "experience", "projects", "skills", "education", "activities"];
 const MESSAGES = ["name", "email", "subject", "message", "sending", "sent", "failed", "email_app", "long", "long_copied", "copied", "copied_spoken", "not_copied", "not_copied_spoken"];
 const CORNERS = { square: [0, 0, 0], "slightly rounded": [8, 6, 7], round: [16, 12, 15] };
 const SITE_URL = "https://durjanbabu55.github.io/portfolio/";
+const BASE = new URL(SITE_URL).pathname;
 
 const problems = [];
 const clean = (value) =>
@@ -64,11 +71,14 @@ function siteText(path) {
 const profile = load("profile") ?? {};
 requireText(
   profile,
-  ["name", "headline", "location", "degree", "looking_for", "resume_summary", "activities"],
+  ["name", "headline", "resume_summary", "activities"],
   "data/profile.json"
 );
 if (!texts(profile.roles).length) problems.push('data/profile.json: "roles" is empty');
 if (!texts(profile.about).length) problems.push('data/profile.json: "about" is empty');
+
+const profileFacts = Array.isArray(profile.facts) ? profile.facts : [];
+profileFacts.forEach((fact, index) => requireText(fact, ["label", "text"], `data/profile.json, fact ${index + 1}`));
 
 const contact = load("contact") ?? {};
 requireText(contact, ["email", "linkedin", "github", "photo", "photo_text"], "data/contact.json");
@@ -166,21 +176,29 @@ if (formAddress && !/^https:\/\/formspree\.io\/f\/[A-Za-z0-9]+$/.test(formAddres
 const photo = loadImage(contact.photo, "data/contact.json, photo");
 
 const design = load("design") ?? {};
-requireText(design, ["colour", "colour_dark", "corners", "share_image", "share_text"], "data/design.json");
+requireText(design, ["colour", "colour_dark", "background", "text", "background_dark", "text_dark", "spacing", "text_size", "corners", "icon_letters", "share_image", "share_text"], "data/design.json");
 const shareImage = loadImage(design.share_image, "data/design.json, share_image");
 function readSections(name, allowed) {
   const listed = texts(design[name]);
   if (!listed.length) problems.push(`data/design.json: "${name}" is empty`);
-  if (new Set(listed).size !== listed.length) problems.push(`data/design.json: "${name}" lists a section twice`);
+  if (new Set(listed).size !== listed.length) problems.push(`data/design.json: "${name}" lists something twice`);
   listed.forEach((section) => {
-    if (!allowed.includes(section)) problems.push(`data/design.json, ${name}: there is no section "${section}"`);
+    if (!allowed.includes(section)) problems.push(`data/design.json, ${name}: there is no option "${section}"`);
   });
   return listed;
 }
 const listedSections = readSections("sections", SECTIONS);
 const resumeSections = readSections("resume_sections", RESUME_SECTIONS);
-if (clean(design.corners) && !Object.hasOwn(CORNERS, clean(design.corners))) {
-  problems.push(`data/design.json: "corners" must be one of: ${Object.keys(CORNERS).join(", ")}`);
+const listedButtons = readSections("home_buttons", HOME_BUTTONS);
+const resumeLinks = readSections("resume_links", RESUME_LINKS);
+if ([...clean(design.icon_letters)].length > 2) problems.push('data/design.json: "icon_letters" can have one or two letters');
+if (!/^[\p{L}\p{M}\p{N} _-]*$/u.test(clean(design.pdf_name))) {
+  problems.push('data/design.json: "pdf_name" can have only letters, numbers, spaces, - and _');
+}
+for (const [name, options] of [["corners", CORNERS], ["spacing", SPACING], ["text_size", TEXT_SIZES]]) {
+  if (clean(design[name]) && !Object.hasOwn(options, clean(design[name]))) {
+    problems.push(`data/design.json: "${name}" must be one of: ${Object.keys(options).join(", ")}`);
+  }
 }
 
 const channels = (colour) => [1, 3, 5].map((at) => parseInt(colour.slice(at, at + 2), 16));
@@ -197,18 +215,49 @@ function contrast(first, second) {
   const [light, dark] = [brightness(first), brightness(second)].sort((x, y) => y - x);
   return (light + 0.05) / (dark + 0.05);
 }
-function readColour(name, background, advice) {
+function readHex(name) {
   const colour = clean(design[name]).toLowerCase();
-  if (!colour) return "#000000";
-  if (!/^#[0-9a-f]{6}$/.test(colour)) {
-    problems.push(`data/design.json: "${name}" must look like #1c3d6e`);
-    return "#000000";
+  if (!colour) return null;
+  if (/^#[0-9a-f]{6}$/.test(colour)) return colour;
+  problems.push(`data/design.json: "${name}" must look like #1c3d6e`);
+  return null;
+}
+function readPalette(standard, suffix, share) {
+  const background = readHex("background" + suffix) ?? standard.background;
+  const text = readHex("text" + suffix) ?? standard.text;
+  const changed = background !== standard.background || text !== standard.text;
+  const blend = (part) => mix(background, text, part);
+  const palette = { ...standard, background, text, changed };
+  if (!changed) return palette;
+  Object.assign(palette, {
+    tint: blend(share.tint),
+    surface: blend(share.surface),
+    muted: blend(0.72),
+    line: blend(0.15),
+    field: blend(0.55),
+  });
+  const light = standard === LIGHT;
+  if (light ? brightness(background) < 0.75 : brightness(background) > 0.05) {
+    problems.push(`data/design.json: "background${suffix}" must be a very ${light ? "light" : "dark"} colour`);
+  } else {
+    const hardest = light ? palette.tint : palette.surface;
+    if (contrast(text, hardest) < 7 || contrast(palette.muted, hardest) < 4.5) {
+      problems.push(`data/design.json: "text${suffix}" is hard to read, choose a ${light ? "darker" : "lighter"} colour`);
+    }
   }
+  return palette;
+}
+const light = readPalette(LIGHT, "", { tint: 0.045, surface: 0 });
+const dark = readPalette(DARK, "_dark", { tint: 0.03, surface: 0.06 });
+
+function readColour(name, background, advice) {
+  const colour = readHex(name);
+  if (!colour) return "#000000";
   if (contrast(colour, background) < 4.5) problems.push(`data/design.json: "${name}" is hard to read, choose a ${advice} colour`);
   return colour;
 }
-const colour = readColour("colour", "#f3f5f8", "darker");
-const colourDark = readColour("colour_dark", "#1c2634", "lighter");
+const colour = readColour("colour", light.tint, "darker");
+const colourDark = readColour("colour_dark", dark.surface, "lighter");
 
 const pagesFolder = join(root, "data", "project-pages");
 const projectPages = (existsSync(pagesFolder) ? readdirSync(pagesFolder) : [])
@@ -230,6 +279,18 @@ const experience = loadList("experience", ["title", "organisation"]);
 const education = loadList("education", ["title", "organisation"]);
 const mainProjects = loadList("main-projects", ["title", "summary", "tools", "resume_summary"]);
 const moreProjects = loadList("more-projects", ["title", "summary"]);
+const ownSections = loadList("own-sections", ["title"]).map((section, index) => {
+  const place = `data/own-sections.json, section ${index + 1}`;
+  const items = Array.isArray(section?.items) ? section.items : [];
+  items.forEach((item, at) => {
+    requireText(item, ["title"], `${place}, item ${at + 1}`);
+    if (clean(item?.link) && !webAddress.test(clean(item.link))) problems.push(`${place}, item ${at + 1}: "link" must start with https://`);
+  });
+  if (!items.length && !clean(section?.text)) problems.push(`${place}: add some text or an item`);
+  const slug = clean(section?.title).toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu, "-").replace(/^-|-$/g, "");
+  return { ...section, items, id: "section-" + (slug || index + 1) };
+});
+if (new Set(ownSections.map(({ id }) => id)).size !== ownSections.length) problems.push("data/own-sections.json: two sections have the same title");
 mainProjects.forEach((project) => {
   const page = clean(project?.page);
   if (page && !projectPages.some(({ slug }) => slug === page)) {
@@ -275,7 +336,8 @@ ${points.map((point) => `                <li>${html(point)}</li>\n`).join("")}  
             <div class="project-main">
               <h3>${html(project.title)}${when(project.in_progress === true, ` <span class="state">${siteText("home.in_progress")}</span>`)}</h3>
               <p>${html(project.summary)}</p>
-${when(points.length, list)}${when(page || !build, `              <p class="tech">${html(project.tools)}</p>\n`)}${when(page, `              <a class="button case-link" href="projects/${page}.html">${html(linkText)}</a>\n`)}            </div>
+${when(points.length, list)}              <p class="tech">${html(project.tools)}</p>
+${when(page, `              <a class="button case-link" href="projects/${page}.html">${html(linkText)}</a>\n`)}            </div>
 ${build}          </article>
 `;
 }
@@ -327,7 +389,7 @@ const icons = {
 };
 const email = html(contact.email);
 const newTab = 'target="_blank" rel="noopener noreferrer"';
-const newTabNote = '<span class="sr-only"> (opens in a new tab)</span>';
+const newTabNote = `<span class="sr-only"> (${siteText("spoken.new_tab")})</span>`;
 const shortUrl = (url) => html(clean(url).replace(/^https:\/\/(www\.)?/, "").replace(/\/$/, ""));
 
 const person = {
@@ -337,7 +399,6 @@ const person = {
   url: SITE_URL,
   image: SITE_URL + photo.path,
   jobTitle: texts(profile.roles)[0],
-  address: clean(profile.location),
   sameAs: [clean(contact.linkedin), clean(contact.github), ...moreLinks.map((link) => clean(link.address))],
 };
 const personJson = JSON.stringify(person, null, 2).replace(/</g, "\\u003c").replace(/^/gm, "  ");
@@ -346,6 +407,7 @@ const emptySections = {
   projects: !mainProjects.length && !moreProjects.length,
   skills: !skills.length,
   experience: !experience.length && !education.length,
+  own: !ownSections.length,
 };
 const sections = listedSections.filter((section) => !emptySections[section]);
 
@@ -361,31 +423,75 @@ const shared = {
   share_height: shareImage.height,
   share_text: html(design.share_text),
   colour,
-  colour_dark: colourDark,
+  background: light.background,
+  background_dark: dark.background,
 };
 
 function navigation(home, resume, current) {
-  const links = sections.map((section) => ({ id: section, href: `${home}#${section}` }));
+  const links = sections.flatMap((section) =>
+    section === "own"
+      ? ownSections.filter((own) => own.in_menu === true).map((own) => ({ id: own.id, href: `${home}#${own.id}`, text: html(own.title) }))
+      : [{ id: section, href: `${home}#${section}`, text: siteText("menu." + section) }]
+  );
   const contactAt = links.findIndex((link) => link.id === "contact");
-  links.splice(contactAt < 0 ? links.length : contactAt, 0, { id: "resume", href: resume });
+  links.splice(contactAt < 0 ? links.length : contactAt, 0, { id: "resume", href: resume, text: siteText("menu.resume") });
   const mark = { resume: ' aria-current="page"', projects: ' aria-current="true"' };
   return links
-    .map(({ id, href }) => `          <li><a href="${href}"${when(id === current, mark[id])}>${siteText("menu." + id)}</a></li>\n`)
+    .map(({ id, href, text }) => `          <li><a href="${href}"${when(id === current, mark[id])}>${text}</a></li>\n`)
     .join("");
 }
 
+const footerLinks = (resume) => `        <li><a href="mailto:${email}">${siteText("buttons.email")}</a></li>
+        <li><a href="${html(contact.linkedin)}" ${newTab}>${siteText("buttons.linkedin")}${newTabNote}</a></li>
+        <li><a href="${html(contact.github)}" ${newTab}>${siteText("buttons.github")}${newTabNote}</a></li>
+        <li><a href="${resume}">${siteText("buttons.resume")}</a></li>
+`;
+
 const button = (href, text, first) => `            <a class="button${when(first, " primary")}" href="${href}">${text}</a>\n`;
-const heroButtons = [
-  sections.includes("projects") && ["#projects", siteText("buttons.projects")],
-  ["resume.html", siteText("buttons.resume")],
-  sections.includes("contact") && ["#contact", siteText("buttons.contact")],
-].filter(Boolean);
+const heroButtons = listedButtons
+  .filter((id) => id === "resume" || sections.includes(id))
+  .map((id) => [id === "resume" ? "resume.html" : "#" + id, siteText("buttons." + id)]);
+
+const factList = (facts, text) =>
+  when(
+    facts.length,
+    `        <dl class="facts">
+${facts.map((fact) => `          <div><dt>${html(fact.label)}</dt><dd>${text(fact.text)}</dd></div>\n`).join("")}        </dl>
+`
+  );
+
+const ownItem = (item) => `              <li>
+                <div>
+                  <h3>${html(item.title)}</h3>
+${when(clean(item.subtitle), `                  <p>${html(item.subtitle)}</p>\n`)}                </div>
+${when(clean(item.period), `                <p class="muted">${html(item.period)}</p>\n`)}${when(clean(item.text), `                <p class="entry-note">${html(item.text)}</p>\n`)}${when(clean(item.link), `                <a class="button" href="${html(item.link)}" ${newTab}>${html(item.link_text) || shortUrl(item.link)}${newTabNote}</a>\n`)}              </li>
+`;
+
+const ownSection = (section) => `    <section class="section" id="${html(section.id)}">
+      <div class="container split">
+        <h2>${html(section.title)}</h2>
+        <div class="prose">
+${when(clean(section.text), `          <p>${html(section.text)}</p>\n`)}${when(section.items.length, `          <ul class="entries">
+${section.items.map(ownItem).join("")}          </ul>
+`)}        </div>
+      </div>
+    </section>
+`;
+
+const resumeLink = {
+  email: `            <li class="resume-email"><a href="mailto:${email}">${email}</a></li>\n`,
+  linkedin: `            <li><a href="${html(contact.linkedin)}">${shortUrl(contact.linkedin)}</a></li>\n`,
+  github: `            <li><a href="${html(contact.github)}">${shortUrl(contact.github)}</a></li>\n`,
+  website: `            <li><a href="${SITE_URL}">${shortUrl(SITE_URL)}</a></li>\n`,
+};
+const pdfName = clean(design.pdf_name) || `${clean(profile.name).replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "")}-Resume`;
 
 const portrait = `          <img src="${photo.path}" width="${photo.width}" height="${photo.height}" alt="${html(contact.photo_text)}">\n`;
 
 const pages = {
   "index.html": {
     nav: navigation("", "resume.html"),
+    footer_links: footerLinks("resume.html"),
     roles: roles.map((role) => `<span>${role}</span>`).join(' <span aria-hidden="true">|</span> '),
     hero_buttons: heroButtons.map(([href, text], index) => button(href, text, index === 0)).join(""),
     person: `  <script type="application/ld+json">\n${personJson}\n  </script>\n`,
@@ -394,7 +500,7 @@ const pages = {
             <li><a href="${html(contact.github)}" ${newTab}>${icons.github}${siteText("buttons.github")}${newTabNote}</a></li>
 ${moreLinks.map((link) => `            <li><a href="${html(link.address)}" ${newTab}>${icons.link}${html(link.label)}${newTabNote}</a></li>\n`).join("")}`,
     photo: portrait,
-    contact_list: `            <li>${icons.email}<div><span class="muted">${siteText("buttons.email")}</span><a href="mailto:${email}">${email}</a></div><button class="copy-button" type="button" data-copy="${email}" aria-label="Copy email address">${siteText("buttons.copy")}</button><span class="sr-only copy-status" role="status"></span></li>
+    contact_list: `            <li>${icons.email}<div><span class="muted">${siteText("buttons.email")}</span><a href="mailto:${email}">${email}</a></div><button class="copy-button" type="button" data-copy="${email}" aria-label="${siteText("spoken.copy_email")}">${siteText("buttons.copy")}</button><span class="sr-only copy-status" role="status"></span></li>
             <li>${icons.linkedin}<div><span class="muted">${siteText("buttons.linkedin")}</span><a href="${html(contact.linkedin)}" ${newTab}>${shortUrl(contact.linkedin)}${newTabNote}</a></div></li>
             <li>${icons.github}<div><span class="muted">${siteText("buttons.github")}</span><a href="${html(contact.github)}" ${newTab}>${shortUrl(contact.github)}${newTabNote}</a></div></li>
 ${moreLinks.map((link) => `            <li>${icons.link}<div><span class="muted">${html(link.label)}</span><a href="${html(link.address)}" ${newTab}>${shortUrl(link.address)}${newTabNote}</a></div></li>\n`).join("")}`,
@@ -402,10 +508,8 @@ ${moreLinks.map((link) => `            <li>${icons.link}<div><span class="muted"
     form_note: siteText(formAddress ? "contact_form.send_note" : "contact_form.note"),
     form: `        <form class="contact-form" data-endpoint="${html(formAddress)}" data-email="${email}" data-messages="${html(JSON.stringify(messages))}" novalidate>\n`,
     headline: `          <p class="lead">${html(profile.headline)}</p>\n`,
-    facts: `          <div><dt>${siteText("home.location")}</dt><dd>${html(profile.location)}</dd></div>
-          <div><dt>${siteText("home.degree")}</dt><dd>${html(profile.degree)}</dd></div>
-          <div><dt>${siteText("home.looking_for")}</dt><dd>${html(profile.looking_for)}</dd></div>
-`,
+    facts: factList(profileFacts, html),
+    own_sections: ownSections.map(ownSection).join("\n"),
     about: texts(profile.about)
       .map((text, index) => `          <p${when(index === 0, ' class="large"')}>${html(text)}</p>\n`)
       .join(""),
@@ -423,18 +527,23 @@ ${moreProjects.map(moreProject).join("")}        </ul>
   },
   "resume.html": {
     nav: navigation("index.html", "resume.html", "resume"),
+    footer_links: footerLinks("resume.html"),
     role: `<span class="role-title">${roles[0]}</span>${when(roles.length > 1, ` <span class="role-stack">${roles.slice(1).join(", ")}</span>`)}`,
     photo: portrait,
-    pdf_name: `${html(clean(profile.name).replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, ""))}-Resume.pdf`,
-    contact: `            <li class="resume-email"><a href="mailto:${email}">${email}</a></li>
-            <li><a href="${html(contact.github)}">${shortUrl(contact.github)}</a></li>
-`,
+    pdf_name: `${html(pdfName)}.pdf`,
+    contact: resumeLinks.map((id) => resumeLink[id]).join(""),
     summary: `        <p>${html(profile.resume_summary)}</p>\n`,
     skills: skillRows,
     main_projects: mainProjects.map(resumeProject).join(""),
     experience: experience.map(resumeEntry).join(""),
     education: education.map(resumeEntry).join(""),
     activities: `        <p>${html(profile.activities)}</p>\n`,
+  },
+  "404.html": {
+    base: BASE,
+    nav: navigation(BASE, `${BASE}resume.html`),
+    footer_links: footerLinks(`${BASE}resume.html`),
+    projects_button: when(sections.includes("projects"), `      <a class="button" href="${BASE}#projects">${siteText("buttons.projects")}</a>\n`),
   },
 };
 
@@ -464,8 +573,13 @@ function orderSections(page, order) {
 const output = new Map();
 output.set("index.html", orderSections(render("home.html", pages["index.html"]), sections));
 output.set("resume.html", orderSections(render("resume.html", pages["resume.html"]), resumeSections));
-output.set("404.html", render("404.html", {}));
-output.set("favicon.svg", render("favicon.svg", {}));
+output.set("404.html", render("404.html", pages["404.html"]));
+const letters = clean(design.icon_letters);
+const iconMark =
+  letters === "D"
+    ? '<path d="M10 8h5.500c5 0 8 3 8 8s-3 8-8 8H10zm4 3.600v8.800h1.400c2.600 0 4-1.600 4-4.400s-1.400-4.400-4-4.400z" fill="#fff"/>'
+    : `<text x="16" y="16.500" fill="#fff" font-family="Arial, sans-serif" font-size="${[...letters].length > 1 ? 15 : 21}" font-weight="700" text-anchor="middle" dominant-baseline="central">${html(letters)}</text>`;
+output.set("favicon.svg", render("favicon.svg", { icon_mark: iconMark }));
 
 const linkedPages = [...new Set(mainProjects.map((project) => clean(project.page)).filter(Boolean))];
 const orderedPages = [
@@ -483,18 +597,14 @@ function projectPage(page, index) {
   const imageText = clean(page.screenshot_text) || `Screenshot of ${clean(page.title)}`;
   const values = {
     nav: navigation("../index.html", "../resume.html", "projects"),
+    footer_links: footerLinks("../resume.html"),
     all_projects: sections.includes("projects") ? "../index.html#projects" : "../index.html",
     contact_link: sections.includes("contact") ? "../index.html#contact" : `mailto:${email}`,
     slug: page.slug,
     title: html(page.title),
     description: html(page.description),
     lead: rich(page.lead),
-    facts: when(
-      facts.length,
-      `        <dl class="facts">
-${facts.map((fact) => `          <div><dt>${html(fact.label)}</dt><dd>${rich(fact.text)}</dd></div>\n`).join("")}        </dl>
-`
-    ),
+    facts: factList(facts, rich),
     screenshot: when(
       page.image,
       `        <img class="screenshot" src="../${page.image?.path}" width="${page.image?.width}" height="${page.image?.height}" alt="${html(imageText)}">\n`
@@ -550,19 +660,25 @@ ${addresses.map((address) => `  <url><loc>${SITE_URL}${address}</loc></url>\n`).
 `
 );
 
-function theme(selector, main, hover, text, diagram) {
-  return `${selector} { --accent: ${main}; --accent-hover: ${hover}; --accent-text: ${text}; --diagram: ${diagram}; }\n`;
-}
 const readable = (background) => (contrast("#ffffff", background) >= contrast("#10203a", background) ? "#ffffff" : "#10203a");
+const rule = (selector, values) =>
+  `${selector} { ${Object.entries(values).map(([name, value]) => `--${name}: ${value};`).join(" ")} }\n`;
+const accent = (colour, hover, diagram) => ({ accent: colour, "accent-hover": hover, "accent-text": readable(colour), diagram });
+const base = ({ background, text, tint, surface, muted, line, field }) => ({ bg: background, text, tint, surface, muted, line, field });
+const DARK_THEME = ':root[data-theme="dark"]';
 let styles = "";
-if (colour !== "#1c3d6e") {
-  const values = [colour, mix(colour, "#000000", 0.25), readable(colour), mix(colour, "#ffffff", 0.92)];
-  styles += theme(":root", ...values) + `@media print { ${theme(':root[data-theme="dark"]', ...values).trim()} }\n`;
+if (light.changed) styles += `@media screen { ${rule(":root", base(light)).trim()} }\n`;
+if (light.changed || colour !== "#1c3d6e") {
+  const values = accent(colour, mix(colour, "#000000", 0.25), mix(colour, light.background, 0.92));
+  styles += rule(":root", values) + `@media print { ${rule(DARK_THEME, values).trim()} }\n`;
 }
-if (colourDark !== "#a3c2ee") {
-  const values = [colourDark, mix(colourDark, "#ffffff", 0.35), readable(colourDark), "#151c27"];
-  styles += `@media screen { ${theme(':root[data-theme="dark"]', ...values).trim()} }\n`;
+if (dark.changed) styles += `@media screen { ${rule(DARK_THEME, base(dark)).trim()} }\n`;
+if (dark.changed || colourDark !== "#a3c2ee") {
+  const values = accent(colourDark, mix(colourDark, "#ffffff", 0.35), dark.changed ? dark.tint : "#151c27");
+  styles += `@media screen { ${rule(DARK_THEME, values).trim()} }\n`;
 }
+if (clean(design.spacing) !== "normal") styles += `:root { --space: ${SPACING[clean(design.spacing)]}; }\n`;
+if (clean(design.text_size) !== "normal") styles += `@media screen { html { font-size: ${TEXT_SIZES[clean(design.text_size)]}%; } }\n`;
 const [radius, radiusSmall, radiusInner] = CORNERS[clean(design.corners)];
 if (radius !== 8) styles += `:root { --radius: ${radius}px; --radius-small: ${radiusSmall}px; --radius-inner: ${radiusInner}px; }\n`;
 
