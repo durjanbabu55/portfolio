@@ -39,7 +39,7 @@ content:
     operations: { delete: false }
     path: data/contact.json
     fields:
-      - { name: email, label: Email, type: string, required: true, pattern: { regex: '^[^\s@"<>:]+@[^\s@"<>]+\.[^\s@"<>]+$', message: Use an address like name@example.com } }
+      - { name: email, label: Email, type: string, required: true, pattern: { regex: '^[^\s@"<>:?&%$#]+@[^\s@"<>?&%$#]+\.[^\s@"<>?&%$#]+$', message: Use an address like name@example.com } }
       - { name: linkedin, label: LinkedIn address, type: string, required: true, pattern: { regex: '^https://[^\s"<>]+$', message: "Start with https://" } }
       - { name: github, label: GitHub address, type: string, required: true, pattern: { regex: '^https://[^\s"<>]+$', message: "Start with https://" } }
       - name: links
@@ -188,7 +188,7 @@ content:
     fields:
       - { name: title, label: Section heading, type: string, required: true, description: "For example: Certificates. Shown on the home page. To move or hide these sections, open Design and change Home page sections." }
       - { name: in_menu, label: Show in the menu, type: boolean, default: false }
-      - { name: text, label: Introduction, type: text }
+      - { name: text, label: Introduction, type: text, description: Write an introduction or add at least one item }
       - name: items
         label: Items
         type: object
@@ -309,7 +309,7 @@ content:
             - { value: github, label: GitHub }
             - { value: website, label: This website }
       - { name: pdf_name, label: Name of the résumé PDF file, type: string, description: "Without .pdf. Leave empty to use your name.", pattern: { regex: '^[A-Za-z0-9 _-]*$', message: "Use only letters, numbers, spaces, - and _" } }
-      - { name: icon_letters, label: Letters on the browser tab icon, type: string, required: true, description: One or two letters }
+      - { name: icon_letters, label: Letters on the browser tab icon, type: string, required: true, description: One or two letters, pattern: { regex: '^([A-Za-z0-9]{1,2}|[^A-Za-z0-9]+)$', message: Use one or two letters } }
       - { name: share_image, label: Link preview image, type: image, required: true, description: "Shown when the link is shared. 1200 by 630 pixels works best. Your name and title are part of the current picture." }
       - { name: share_text, label: Link preview image description, type: string, required: true }
 
