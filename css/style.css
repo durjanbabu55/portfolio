@@ -1012,9 +1012,9 @@ body:has(.not-found) {
 }
 
 .resume-contact {
-  display: grid;
-  justify-items: start;
-  gap: 0.1rem;
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: 0.1rem;
   min-width: 0;
   font-size: 0.9375em;
   line-height: 1.6;
@@ -1030,8 +1030,18 @@ body:has(.not-found) {
   min-width: 0;
 }
 
+.resume-contact li + li::before {
+  content: "·";
+  margin-inline: 0.5em;
+  color: var(--muted);
+}
+
 .resume-email {
-  font-weight: 650;
+  font-weight: 600;
+}
+
+.resume-place {
+  color: var(--muted);
 }
 
 .sheet section {
@@ -1192,7 +1202,13 @@ body:has(.not-found) {
   }
 
   .resume-contact {
+    display: grid;
     grid-column: 1 / -1;
+    justify-items: start;
+  }
+
+  .resume-contact li + li::before {
+    content: none;
   }
 
   .resume-entry {

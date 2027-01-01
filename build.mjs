@@ -545,7 +545,7 @@ ${moreProjects.map(moreProject).join("")}        </ul>
     role: `<span class="role-title">${roles[0]}</span>${when(roles.length > 1, ` <span class="role-stack">${roles.slice(1).join(", ")}</span>`)}`,
     photo: portrait,
     pdf_name: `${html(pdfName)}.pdf`,
-    contact: resumeLinks.map((id) => resumeLink[id]).join(""),
+    contact: resumeLinks.map((id) => resumeLink[id]).join("") + when(clean(profile.resume_place), `            <li class="resume-place">${html(profile.resume_place)}</li>\n`),
     summary: `        <p>${html(profile.resume_summary)}</p>\n`,
     skills: skillRows,
     main_projects: mainProjects.map(resumeProject).join(""),
