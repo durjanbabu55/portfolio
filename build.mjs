@@ -82,7 +82,7 @@ profileFacts.forEach((fact, index) => requireText(fact, ["label", "text"], `data
 
 const contact = load("contact") ?? {};
 requireText(contact, ["email", "linkedin", "github", "photo", "photo_text"], "data/contact.json");
-if (clean(contact.email) && !/^[^\s@"<>:]+@[^\s@"<>]+\.[^\s@"<>]+$/.test(clean(contact.email))) {
+if (clean(contact.email) && !/^[^\s@"<>:?&%$#]+@[^\s@"<>?&%$#]+\.[^\s@"<>?&%$#]+$/.test(clean(contact.email))) {
   problems.push('data/contact.json: "email" is not an email address');
 }
 const webAddress = /^https:\/\/[^\s"<>]+$/;
@@ -100,7 +100,7 @@ moreLinks.forEach((link, index) => {
 
 requireText(siteTexts.messages, MESSAGES, "data/texts.json, messages");
 const messages = Object.fromEntries(
-  MESSAGES.map((key) => [key, clean(siteTexts.messages?.[key]).replaceAll("{email}", clean(contact.email))])
+  MESSAGES.map((key) => [key, clean(siteTexts.messages?.[key]).replaceAll("{email}", () => clean(contact.email))])
 );
 
 function pngSize(bytes) {
@@ -192,7 +192,9 @@ const resumeSections = readSections("resume_sections", RESUME_SECTIONS);
 const listedButtons = readSections("home_buttons", HOME_BUTTONS);
 const resumeLinks = readSections("resume_links", RESUME_LINKS);
 const resumeEndLinks = readSections("resume_end_links", RESUME_LINKS, true);
-if ([...clean(design.icon_letters)].length > 2) problems.push('data/design.json: "icon_letters" can have one or two letters');
+const letters = clean(design.icon_letters);
+const letterCount = [...new Intl.Segmenter().segment(letters)].length;
+if (letterCount > 2) problems.push('data/design.json: "icon_letters" can have one or two letters');
 if (!/^[\p{L}\p{M}\p{N} _-]*$/u.test(clean(design.pdf_name))) {
   problems.push('data/design.json: "pdf_name" can have only letters, numbers, spaces, - and _');
 }
@@ -280,6 +282,7 @@ const experience = loadList("experience", ["title", "organisation"]);
 const education = loadList("education", ["title", "organisation"]);
 const mainProjects = loadList("main-projects", ["title", "summary", "tools", "resume_summary"]);
 const moreProjects = loadList("more-projects", ["title", "summary"]);
+const ownIds = new Set();
 const ownSections = loadList("own-sections", ["title"]).map((section, index) => {
   const place = `data/own-sections.json, section ${index + 1}`;
   const items = Array.isArray(section?.items) ? section.items : [];
@@ -289,9 +292,12 @@ const ownSections = loadList("own-sections", ["title"]).map((section, index) => 
   });
   if (!items.length && !clean(section?.text)) problems.push(`${place}: add some text or an item`);
   const slug = clean(section?.title).toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu, "-").replace(/^-|-$/g, "");
-  return { ...section, items, id: "section-" + (slug || index + 1) };
+  const base = "section-" + (slug || index + 1);
+  let id = base;
+  for (let copy = 2; ownIds.has(id); copy++) id = `${base}-${copy}`;
+  ownIds.add(id);
+  return { ...section, items, id };
 });
-if (new Set(ownSections.map(({ id }) => id)).size !== ownSections.length) problems.push("data/own-sections.json: two sections have the same title");
 mainProjects.forEach((project) => {
   const page = clean(project?.page);
   if (page && !projectPages.some(({ slug }) => slug === page)) {
@@ -415,6 +421,7 @@ const sections = listedSections.filter((section) => !emptySections[section]);
 const name = html(profile.name);
 const roles = texts(profile.roles).map(html);
 const shared = {
+  year: new Date().getFullYear(),
   name,
   role_line: roles.join(", "),
   site_url: SITE_URL,
@@ -491,7 +498,7 @@ const resumeLink = {
   github: `            <li><a href="${html(contact.github)}">${shortUrl(contact.github)}</a></li>\n`,
   website: `            <li><a href="${SITE_URL}">${shortUrl(SITE_URL)}</a></li>\n`,
 };
-const pdfName = clean(design.pdf_name) || `${clean(profile.name).replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "")}-Resume`;
+const pdfName = clean(design.pdf_name) || `${clean(profile.name).replace(/[^\p{L}\p{M}\p{N}]+/gu, "-").replace(/^-|-$/g, "")}-Resume`;
 
 const portrait = `          <img src="${photo.path}" width="${photo.width}" height="${photo.height}" alt="${html(contact.photo_text)}">\n`;
 
@@ -585,11 +592,10 @@ const output = new Map();
 output.set("index.html", orderSections(render("home.html", pages["index.html"]), sections));
 output.set("resume.html", orderSections(render("resume.html", pages["resume.html"]), resumeSections));
 output.set("404.html", render("404.html", pages["404.html"]));
-const letters = clean(design.icon_letters);
 const iconMark =
   letters === "D"
     ? '<path d="M10 8h5.500c5 0 8 3 8 8s-3 8-8 8H10zm4 3.600v8.800h1.400c2.600 0 4-1.600 4-4.400s-1.400-4.400-4-4.400z" fill="#fff"/>'
-    : `<text x="16" y="16.500" fill="#fff" font-family="Arial, sans-serif" font-size="${[...letters].length > 1 ? 15 : 21}" font-weight="700" text-anchor="middle" dominant-baseline="central">${html(letters)}</text>`;
+    : `<text x="16" y="16.500" fill="#fff" font-family="Arial, sans-serif" font-size="${letterCount > 1 ? 15 : 21}" font-weight="700" text-anchor="middle" dominant-baseline="central">${html(letters)}</text>`;
 output.set("favicon.svg", render("favicon.svg", { icon_mark: iconMark }));
 
 const linkedPages = [...new Set(mainProjects.map((project) => clean(project.page)).filter(Boolean))];

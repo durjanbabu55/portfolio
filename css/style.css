@@ -299,6 +299,10 @@ html:not(.js) .copy-button {
   background: var(--tint);
 }
 
+.case-end .button:not(.primary):hover {
+  background: var(--surface);
+}
+
 .button.primary {
   background: var(--accent);
   color: var(--accent-text);
@@ -682,8 +686,10 @@ body:has(.not-found) {
 .entries .button {
   grid-column: 1 / -1;
   justify-self: start;
+  max-width: 100%;
   min-height: 2.75rem;
   margin-top: 0.5rem;
+  overflow-wrap: anywhere;
 }
 
 .entries h3,
@@ -1205,39 +1211,6 @@ body:has(.not-found) {
 }
 
 @media (max-width: 60rem) {
-  .hero-grid {
-    grid-template-columns: minmax(0, 1fr) 16rem;
-    gap: 2rem;
-  }
-
-  .case-built {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .project {
-    grid-template-columns: minmax(0, 1fr) 21rem;
-  }
-
-  .more > li {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
-  }
-
-  .more > li > :last-child {
-    grid-column: 2;
-  }
-
-  .split,
-  .contact-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .contact-form {
-    justify-self: start;
-    max-width: 34rem;
-  }
-}
-
-@media (max-width: 48rem) {
   .js .nav-toggle {
     display: grid;
   }
@@ -1278,6 +1251,43 @@ body:has(.not-found) {
     flex-wrap: wrap;
   }
 
+  html:not(.js) .site-header {
+    position: static;
+  }
+
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr) 16rem;
+    gap: 2rem;
+  }
+
+  .case-built {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .project {
+    grid-template-columns: minmax(0, 1fr) 21rem;
+  }
+
+  .more > li {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  }
+
+  .more > li > :last-child {
+    grid-column: 2;
+  }
+
+  .split,
+  .contact-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contact-form {
+    justify-self: start;
+    max-width: 34rem;
+  }
+}
+
+@media (max-width: 48rem) {
   .project {
     grid-template-columns: minmax(0, 1fr);
   }

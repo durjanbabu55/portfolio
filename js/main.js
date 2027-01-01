@@ -4,6 +4,8 @@
   const navButton = document.querySelector(".nav-toggle");
   const nav = document.querySelector(".nav");
   const navLinks = [...nav.querySelectorAll("a")];
+  const deviceDark = window.matchMedia("(prefers-color-scheme: dark)");
+  let themePicked = false;
 
   function updateThemeLabel() {
     const next = root.dataset.theme === "dark" ? "light" : "dark";
@@ -16,6 +18,7 @@
 
   themeButton.addEventListener("click", () => {
     root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+    themePicked = true;
     try {
       localStorage.setItem("theme", root.dataset.theme);
     } catch {}
@@ -23,20 +26,24 @@
   });
   updateThemeLabel();
 
-  function applySavedTheme() {
+  function applyTheme() {
     let saved = null;
     try {
       saved = localStorage.getItem("theme");
     } catch {}
-    if (saved !== "dark" && saved !== "light") return;
+    if (saved !== "dark" && saved !== "light") {
+      if (themePicked) return;
+      saved = deviceDark.matches ? "dark" : "light";
+    }
     root.dataset.theme = saved;
     updateThemeLabel();
   }
 
   window.addEventListener("pageshow", (event) => {
-    if (event.persisted) applySavedTheme();
+    if (event.persisted) applyTheme();
   });
-  window.addEventListener("storage", applySavedTheme);
+  window.addEventListener("storage", applyTheme);
+  deviceDark.addEventListener("change", applyTheme);
 
   function setMenu(open) {
     nav.classList.toggle("open", open);
@@ -53,7 +60,7 @@
     if (event.target.closest("a")) setMenu(false);
   });
 
-  document.addEventListener("click", (event) => {
+  document.addEventListener("pointerdown", (event) => {
     if (!event.target.closest(".site-header")) setMenu(false);
   });
 
@@ -71,6 +78,9 @@
 
   const sections = [...document.querySelectorAll("main section[id]")];
 
+  const sectionFor = (link) => sections.find((section) => encodeURI("#" + section.id) === link.hash);
+  let chosen = sectionFor(window.location);
+
   function updateCurrentLink() {
     const atBottom = window.innerHeight + window.scrollY >= root.scrollHeight - 2;
     const line = window.innerHeight * 0.25;
@@ -78,7 +88,7 @@
     for (const section of sections) {
       if (section.getBoundingClientRect().top <= line) current = section;
     }
-    if (atBottom) current = sections[sections.length - 1];
+    if (atBottom) current = chosen ?? sections[sections.length - 1];
     navLinks.forEach((link) => {
       if (current && decodeURIComponent(link.hash) === "#" + current.id) link.setAttribute("aria-current", "true");
       else link.removeAttribute("aria-current");
@@ -86,6 +96,14 @@
   }
 
   if (sections.length) {
+    for (const type of ["wheel", "touchmove", "keydown", "pointerdown"]) {
+      document.addEventListener(type, () => (chosen = undefined), { passive: true });
+    }
+    document.addEventListener("click", (event) => {
+      const link = event.target.closest('a[href^="#"]');
+      if (link) chosen = sectionFor(link);
+      updateCurrentLink();
+    });
     document.addEventListener("scroll", updateCurrentLink, { passive: true });
     window.addEventListener("resize", updateCurrentLink);
     updateCurrentLink();
