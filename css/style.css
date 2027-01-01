@@ -1498,7 +1498,7 @@ body:has(.not-found) {
   .sheet section {
     grid-template-columns: 27mm minmax(0, 1fr);
     column-gap: 6mm;
-    padding-block: 1.9mm;
+    padding-block: 1.75mm;
   }
 
   .resume-list {
@@ -1531,5 +1531,5 @@ body:has(.not-found) {
 }
 
 @page {
-  margin: 12mm;
+  margin: 10mm 12mm;
 }
