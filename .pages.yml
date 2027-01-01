@@ -30,6 +30,7 @@ content:
           - { name: label, label: Label, type: string, required: true }
           - { name: text, label: Text, type: string, required: true }
       - { name: about, label: About paragraphs, type: text, list: true, required: true }
+      - { name: resume_place, label: Place on the résumé, type: string, description: "Shown beside the email. Leave empty to hide it." }
       - { name: resume_summary, label: Résumé summary, type: text, required: true }
       - { name: activities, label: Résumé activities, type: text, required: true }
 
