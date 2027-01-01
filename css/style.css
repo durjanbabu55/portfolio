@@ -691,6 +691,17 @@ body:has(.not-found) {
   grid-column: 1 / -1;
 }
 
+.points {
+  padding-left: 1.1em;
+  list-style: disc;
+}
+
+.entries .points li {
+  display: list-item;
+  padding: 0;
+  border: 0;
+}
+
 .entries .button {
   grid-column: 1 / -1;
   justify-self: start;

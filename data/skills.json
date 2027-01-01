@@ -32,8 +32,7 @@
     "items": [
       "SQL Server",
       "PostgreSQL",
-      "SQLite",
-      "MySQL"
+      "SQLite"
     ]
   },
   {
@@ -57,11 +56,13 @@
       "Python",
       "PHP",
       "Java",
-      "Django"
+      "Django",
+      "MySQL"
     ]
   },
   {
     "group": "Networking",
+    "hide_on_resume": true,
     "items": [
       "LAN",
       "WAN",
