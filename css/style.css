@@ -5,6 +5,14 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Noto Sans Bengali";
+  src: url("../fonts/noto-sans-bengali.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+  unicode-range: U+0951-0952, U+0964-0965, U+0980-09FE, U+200C-200D, U+25CC;
+}
+
 :root {
   color-scheme: light;
   --bg: #ffffff;
@@ -25,7 +33,7 @@
   --radius: 8px;
   --radius-small: 6px;
   --radius-inner: 7px;
-  --font: "Hanken Grotesk", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --font: "Hanken Grotesk", "Noto Sans Bengali", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
 }
 
 :root[data-theme="dark"] {

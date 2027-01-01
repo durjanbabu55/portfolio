@@ -36,7 +36,7 @@ If a required field is empty, the build stops and the published site stays as it
 | `css/style.css` | Layout, colours and both themes |
 | `js/main.js` | Menu, theme switch, copy button, and contact form |
 | `images/` | Photo, screenshots and link-preview image |
-| `fonts/` | Hanken Grotesk, under the SIL Open Font License |
+| `fonts/` | Hanken Grotesk, and Noto Sans Bengali for Bangla text, both under the SIL Open Font License |
 | `build.mjs` | Fills the templates from `data/` and writes the site to `_site/` |
 | `pdf.mjs` | Prints the built résumé page to `_site/resume.pdf` with Chrome or Edge |
 | `.pages.yml` | Forms shown in Pages CMS |
