@@ -27,10 +27,13 @@
     "projects",
     "skills",
     "education",
-    "activities"
+    "activities",
+    "links"
   ],
   "resume_links": [
-    "email",
+    "email"
+  ],
+  "resume_end_links": [
     "github",
     "website"
   ],

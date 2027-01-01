@@ -11,7 +11,7 @@ const SPACING = { compact: 0.75, normal: 1, roomy: 1.35 };
 const TEXT_SIZES = { small: 94, normal: 100, large: 108 };
 const LIGHT = { background: "#ffffff", text: "#141d2b", tint: "#f3f5f8", surface: "#ffffff" };
 const DARK = { background: "#10161f", text: "#e9eef5", tint: "#161e29", surface: "#1c2634" };
-const RESUME_SECTIONS = ["summary", "experience", "projects", "skills", "education", "activities"];
+const RESUME_SECTIONS = ["summary", "experience", "projects", "skills", "education", "activities", "links"];
 const MESSAGES = ["name", "email", "subject", "message", "sending", "sent", "failed", "email_app", "long", "long_copied", "copied", "copied_spoken", "not_copied", "not_copied_spoken"];
 const CORNERS = { square: [0, 0, 0], "slightly rounded": [8, 6, 7], round: [16, 12, 15] };
 const SITE_URL = "https://durjanbabu55.github.io/portfolio/";
@@ -178,9 +178,9 @@ const photo = loadImage(contact.photo, "data/contact.json, photo");
 const design = load("design") ?? {};
 requireText(design, ["colour", "colour_dark", "background", "text", "background_dark", "text_dark", "spacing", "text_size", "corners", "icon_letters", "share_image", "share_text"], "data/design.json");
 const shareImage = loadImage(design.share_image, "data/design.json, share_image");
-function readSections(name, allowed) {
+function readSections(name, allowed, optional = false) {
   const listed = texts(design[name]);
-  if (!listed.length) problems.push(`data/design.json: "${name}" is empty`);
+  if (!listed.length && !optional) problems.push(`data/design.json: "${name}" is empty`);
   if (new Set(listed).size !== listed.length) problems.push(`data/design.json: "${name}" lists something twice`);
   listed.forEach((section) => {
     if (!allowed.includes(section)) problems.push(`data/design.json, ${name}: there is no option "${section}"`);
@@ -191,6 +191,7 @@ const listedSections = readSections("sections", SECTIONS);
 const resumeSections = readSections("resume_sections", RESUME_SECTIONS);
 const listedButtons = readSections("home_buttons", HOME_BUTTONS);
 const resumeLinks = readSections("resume_links", RESUME_LINKS);
+const resumeEndLinks = readSections("resume_end_links", RESUME_LINKS, true);
 if ([...clean(design.icon_letters)].length > 2) problems.push('data/design.json: "icon_letters" can have one or two letters');
 if (!/^[\p{L}\p{M}\p{N} _-]*$/u.test(clean(design.pdf_name))) {
   problems.push('data/design.json: "pdf_name" can have only letters, numbers, spaces, - and _');
@@ -478,6 +479,12 @@ ${section.items.map(ownItem).join("")}          </ul>
     </section>
 `;
 
+const resumeEndLink = {
+  email: [siteText("buttons.email"), `mailto:${email}`, email],
+  linkedin: [siteText("buttons.linkedin"), html(contact.linkedin), shortUrl(contact.linkedin)],
+  github: [siteText("buttons.github"), html(contact.github), shortUrl(contact.github)],
+  website: [siteText("resume.website"), SITE_URL, shortUrl(SITE_URL)],
+};
 const resumeLink = {
   email: `            <li class="resume-email"><a href="mailto:${email}">${email}</a></li>\n`,
   linkedin: `            <li><a href="${html(contact.linkedin)}">${shortUrl(contact.linkedin)}</a></li>\n`,
@@ -538,6 +545,10 @@ ${moreProjects.map(moreProject).join("")}        </ul>
     experience: experience.map(resumeEntry).join(""),
     education: education.map(resumeEntry).join(""),
     activities: `        <p>${html(profile.activities)}</p>\n`,
+    links: resumeEndLinks
+      .map((id) => resumeEndLink[id])
+      .map(([label, href, text]) => `            <div><dt>${label}</dt><dd><a href="${href}">${text}</a></dd></div>\n`)
+      .join(""),
   },
   "404.html": {
     base: BASE,
