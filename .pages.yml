@@ -284,12 +284,24 @@ content:
             - { value: skills, label: Skills }
             - { value: education, label: Education }
             - { value: activities, label: Activities }
+            - { value: links, label: Links }
       - name: resume_links
         label: Links at the top of the résumé
         type: select
         list: true
         required: true
         description: Move a link to change the order. Remove a link to hide it. The PDF changes too.
+        options:
+          values:
+            - { value: email, label: Email }
+            - { value: linkedin, label: LinkedIn }
+            - { value: github, label: GitHub }
+            - { value: website, label: This website }
+      - name: resume_end_links
+        label: Links section of the résumé
+        type: select
+        list: true
+        description: "Shown where Links stands in the résumé sections. Move a link to change the order. Remove a link to hide it. The PDF changes too."
         options:
           values:
             - { value: email, label: Email }
@@ -416,6 +428,8 @@ content:
           - { name: experience, label: Experience, type: string, required: true }
           - { name: education, label: Education, type: string, required: true }
           - { name: activities, label: Activities, type: string, required: true }
+          - { name: links, label: Links, type: string, required: true }
+          - { name: website, label: Name of the website link, type: string, required: true }
       - name: not_found
         label: Page for a wrong address
         type: object

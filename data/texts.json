@@ -81,7 +81,9 @@
     "projects": "Personal projects",
     "experience": "Experience",
     "education": "Education",
-    "activities": "Activities"
+    "activities": "Activities",
+    "links": "Links",
+    "website": "Portfolio"
   },
   "not_found": {
     "title": "Page not found",

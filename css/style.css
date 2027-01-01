@@ -1143,6 +1143,7 @@ body:has(.not-found) {
   }
 
   .resume-contact a,
+  .resume-links a,
   .resume-project a {
     display: inline-block;
     margin-block: -0.4rem;
