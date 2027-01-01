@@ -12,6 +12,7 @@
   {
     "title": "SSC, Science",
     "organisation": "Huzrapur Model Academy",
-    "period": "2014"
+    "period": "2014",
+    "hide_on_resume": true
   }
 ]

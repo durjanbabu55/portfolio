@@ -357,18 +357,26 @@ ${when(clean(project.kind), `              <p class="muted">${html(project.kind)
 ${when(clean(project.tools), `            <p class="muted">${html(project.tools)}</p>\n`)}          </li>
 `;
 
+const onResume = (item) => item.hide_on_resume !== true;
+
+function description(value, name, indent) {
+  const lines = String(value ?? "").split(/\r?\n/).map(html).filter(Boolean);
+  if (lines.length < 2) return when(lines.length, `${indent}<p class="${name}">${lines[0]}</p>\n`);
+  return `${indent}<ul class="${name} points">\n${lines.map((line) => `${indent}  <li>${line}</li>\n`).join("")}${indent}</ul>\n`;
+}
+
 const entry = (item) => `              <li>
                 <div>
                   <h4>${html(item.title)}</h4>
                   <p>${html(item.organisation)}</p>
                 </div>
-${when(clean(item.period), `                <p class="muted">${html(item.period)}</p>\n`)}${when(clean(item.description), `                <p class="entry-note">${html(item.description)}</p>\n`)}              </li>
+${when(clean(item.period), `                <p class="muted">${html(item.period)}</p>\n`)}${description(item.description, "entry-note", " ".repeat(16))}              </li>
 `;
 
 const resumeEntry = (item) => `            <li class="resume-entry">
               <h3>${html(item.title)}</h3>
               <p>${html(item.organisation)}</p>
-${when(clean(item.period), `              <p class="entry-date">${html(item.period)}</p>\n`)}${when(clean(item.description), `              <p class="entry-detail">${html(item.description)}</p>\n`)}            </li>
+${when(clean(item.period), `              <p class="entry-date">${html(item.period)}</p>\n`)}${description(item.description, "entry-detail", " ".repeat(14))}            </li>
 `;
 
 function resumeProject(project) {
@@ -383,7 +391,7 @@ function resumeProject(project) {
 `;
 }
 
-const skillRows = skills
+const skillRows = (list) => list
   .map((skill) => `          <div><dt>${html(skill.group)}</dt><dd>${html(texts(skill.items).join(", "))}</dd></div>\n`)
   .join("");
 
@@ -535,7 +543,7 @@ ${moreLinks.map((link) => `            <li>${icons.link}<div><span class="muted"
 ${moreProjects.map(moreProject).join("")}        </ul>
 `
     ),
-    skills: skillRows,
+    skills: skillRows(skills),
     experience: experience.map(entry).join(""),
     education: education.map(entry).join(""),
   },
@@ -547,10 +555,10 @@ ${moreProjects.map(moreProject).join("")}        </ul>
     pdf_name: `${html(pdfName)}.pdf`,
     contact: resumeLinks.map((id) => resumeLink[id]).join("") + when(clean(profile.resume_place), `            <li class="resume-place">${html(profile.resume_place)}</li>\n`),
     summary: `        <p>${html(profile.resume_summary)}</p>\n`,
-    skills: skillRows,
+    skills: skillRows(skills.filter(onResume)),
     main_projects: mainProjects.map(resumeProject).join(""),
-    experience: experience.map(resumeEntry).join(""),
-    education: education.map(resumeEntry).join(""),
+    experience: experience.filter(onResume).map(resumeEntry).join(""),
+    education: education.filter(onResume).map(resumeEntry).join(""),
     activities: `        <p>${html(profile.activities)}</p>\n`,
     links: resumeEndLinks
       .map((id) => resumeEndLink[id])

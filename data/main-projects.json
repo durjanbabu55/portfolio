@@ -11,7 +11,7 @@
       "Unit, integration, API and architecture tests with xUnit"
     ],
     "tools": "C#, ASP.NET Core, Blazor, .NET MAUI, EF Core, PostgreSQL",
-    "resume_summary": "A household organiser for the web, Android and iOS, with offline tasks on mobile, reminders by email, and unit, integration, API and architecture tests.",
+    "resume_summary": "A household organiser for the web, Android and iOS, with offline tasks on mobile and reminders by email. The ASP.NET Core API uses JWT sign-in and runs with Docker Compose. xUnit tests run in GitHub Actions on every push to the main branch.",
     "page": "lifehub",
     "page_link_text": "How LifeHub works",
     "diagram": [
@@ -31,7 +31,7 @@
       "Phonetic Bangla typing and voice typing"
     ],
     "tools": "TypeScript, Next.js, Yjs, WebSocket, PostgreSQL",
-    "resume_summary": "A block-based workspace that several people can edit at the same time. Opened pages stay editable without a connection.",
+    "resume_summary": "A block-based workspace that several people can edit at the same time. Opened pages stay editable without a connection. Tested with Vitest and Playwright.",
     "page": "workspace",
     "page_link_text": "How the workspace works",
     "diagram": [
@@ -69,7 +69,7 @@
       "Unit and integration tests with xUnit"
     ],
     "tools": "C#, ASP.NET Core, EF Core, SQL Server",
-    "resume_summary": "Shared shopping lists and budgets for households in Bangladesh. The API for accounts and sign-in is built.",
+    "resume_summary": "Shared shopping lists and budgets for households in Bangladesh. Built so far: the sign-in and accounts API, with unit and integration tests in xUnit.",
     "page": "",
     "page_link_text": "",
     "diagram": [
