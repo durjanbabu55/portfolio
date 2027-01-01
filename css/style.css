@@ -1496,8 +1496,8 @@ body:has(.not-found) {
   }
 
   .sheet section {
-    grid-template-columns: 27mm minmax(0, 1fr);
-    column-gap: 6mm;
+    grid-template-columns: 29mm minmax(0, 1fr);
+    column-gap: 4mm;
     padding-block: 1.75mm;
   }
 

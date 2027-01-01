@@ -70,8 +70,19 @@ const { targetId } = await send("Target.createTarget", { url: `http://127.0.0.1:
 const { sessionId } = await send("Target.attachToTarget", { targetId, flatten: true });
 const READY = `location.pathname === "/resume.html" && document.readyState === "complete" && document.fonts.ready.then(() => true)`;
 while (!(await send("Runtime.evaluate", { expression: READY, awaitPromise: true, returnByValue: true }, sessionId)).result.value) await sleep(100);
-const { data } = await send("Page.printToPDF", { preferCSSPageSize: true, paperWidth: 8.27, paperHeight: 11.69, generateTaggedPDF: true }, sessionId);
-writeFileSync(join(site, "resume.pdf"), Buffer.from(data, "base64"));
+async function print(scale) {
+  const { data } = await send("Page.printToPDF", { scale, preferCSSPageSize: true, paperWidth: 8.27, paperHeight: 11.69, generateTaggedPDF: true }, sessionId);
+  const file = Buffer.from(data, "base64");
+  return { file, scale, pages: (file.toString("latin1").match(/\/Type\s*\/Page\b/g) ?? []).length };
+}
+const fullSize = await print(1);
+let printed = fullSize;
+for (const scale of [0.98, 0.96, 0.94, 0.92, 0.9]) {
+  if (printed.pages === 1) break;
+  printed = await print(scale);
+}
+if (printed.pages > 1) printed = fullSize;
+writeFileSync(join(site, "resume.pdf"), printed.file);
 
 const exited = child.exitCode === null ? new Promise((done) => child.on("exit", done)) : undefined;
 send("Browser.close").catch(() => {});
@@ -85,7 +96,7 @@ try {
   console.log(`Could not remove ${userData}.`);
 }
 
-const pages = (Buffer.from(data, "base64").toString("latin1").match(/\/Type\s*\/Page\b/g) ?? []).length;
-console.log(`Wrote _site/resume.pdf, ${pages} page${pages === 1 ? "" : "s"}.`);
+const { pages, scale } = printed;
+console.log(`Wrote _site/resume.pdf, ${pages} page${pages === 1 ? "" : "s"} at ${scale * 100}% size.`);
 if (pages > 1) console.log("::warning::The résumé PDF is longer than one page.");
 process.exit();
